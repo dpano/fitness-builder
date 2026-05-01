@@ -1,77 +1,104 @@
-import { useState } from 'react';
-import exerciseData from './data/exercises.json'; // Load the JSON file
-import './App.css'; // Optional: for basic styling
+import { useState, useMemo } from 'react';
+import exerciseData from './data/exercises.json';
+import './App.css';
 
-
-
-function App() {
-  // Function to convert the source data into your target format
 const formatExerciseForExport = (source) => {
-  // Helper to capitalize the first letter of a word (e.g., "strength" -> "Strength")
   const capitalize = (text) => {
     if (!text) return "";
     return text.charAt(0).toUpperCase() + text.slice(1);
   };
 
   return {
-    // Convert "Alternating_Floor_Press" to "alternating-floor-press"
     id: source.id.toLowerCase().replace(/_/g, '-'), 
     name: source.name,
     type: capitalize(source.category),
-    
-    // Take the first primary muscle and capitalize it, or default to "Full Body"
     muscleGroup: source.primaryMuscles && source.primaryMuscles.length > 0 
       ? capitalize(source.primaryMuscles[0]) 
       : "Full Body",
-      
     equipment: capitalize(source.equipment),
     difficulty: capitalize(source.level),
-    
-    // Prepend /exercises/ and change .jpg to .webp based on your target example
     imageUrl: source.images 
-      ? source.images.map((imgPath) => `/exercises/${imgPath.replace('.jpg', '.webp')}`)
+      ? source.images.map((imgPath) => `/exercises/${imgPath}`)
       : [],
-      
-    // Defaulting to "reps" as shown in your target schema
-    executionType: "reps", 
+    executionType: "[REPLACE]", 
     instructions: source.instructions || []
   };
 };
 
-  // 1. State for the search input
+function App() {
   const [searchTerm, setSearchTerm] = useState('');
+  const [selectedMuscle, setSelectedMuscle] = useState('');
+  const [selectedLevel, setSelectedLevel] = useState('');
+  const [selectedEquipment, setSelectedEquipment] = useState('');
+  // --- NEW: State for force filter ---
+  const [selectedForce, setSelectedForce] = useState('');
   
-  // 2. State to keep track of which exercise IDs are selected
   const [selectedIds, setSelectedIds] = useState(new Set());
 
-  // 3. Filter the list based on what the user types
-  const filteredExercises = exerciseData.filter((exercise) =>
-    exercise.name.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const filterOptions = useMemo(() => {
+    const muscles = new Set();
+    const levels = new Set();
+    const equipments = new Set();
+    const forces = new Set(); // --- NEW: Set to hold unique forces ---
 
-  // 4. Function to check or uncheck an exercise
+    exerciseData.forEach((ex) => {
+      if (ex.level) levels.add(ex.level);
+      if (ex.equipment) equipments.add(ex.equipment);
+      if (ex.force) forces.add(ex.force); // --- NEW: Add force if it exists ---
+      if (ex.primaryMuscles) {
+        ex.primaryMuscles.forEach(m => muscles.add(m));
+      }
+    });
+
+    return {
+      muscles: Array.from(muscles).sort(),
+      levels: Array.from(levels).sort(),
+      equipments: Array.from(equipments).sort(),
+      forces: Array.from(forces).sort(), // --- NEW: Return sorted forces ---
+    };
+  }, []);
+
+  const filteredExercises = exerciseData.filter((exercise) => {
+    const matchesSearch = exercise.name.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesMuscle = selectedMuscle === '' || (exercise.primaryMuscles && exercise.primaryMuscles.includes(selectedMuscle));
+    const matchesLevel = selectedLevel === '' || exercise.level === selectedLevel;
+    const matchesEquipment = selectedEquipment === '' || exercise.equipment === selectedEquipment;
+    // --- NEW: Check if the exercise matches the selected force ---
+    const matchesForce = selectedForce === '' || exercise.force === selectedForce;
+
+    // --- NEW: Include matchesForce in the final return ---
+    return matchesSearch && matchesMuscle && matchesLevel && matchesEquipment && matchesForce;
+  });
+
   const toggleSelection = (id) => {
     const newSelectedIds = new Set(selectedIds);
     if (newSelectedIds.has(id)) {
-      newSelectedIds.delete(id); // Uncheck
+      newSelectedIds.delete(id);
     } else {
-      newSelectedIds.add(id); // Check
+      newSelectedIds.add(id);
     }
     setSelectedIds(newSelectedIds);
   };
 
-  // 5. Function to export the selected items as a new JSON file
+  const handleSelectFiltered = () => {
+    const newSelectedIds = new Set(selectedIds);
+    filteredExercises.forEach((exercise) => {
+      newSelectedIds.add(exercise.id);
+    });
+    setSelectedIds(newSelectedIds);
+  };
+
+  const handleClearAll = () => {
+    setSelectedIds(new Set()); 
+  };
+
   const handleExport = () => {
-    // 1. Get the original data for the selected exercises
     const selectedExercises = exerciseData.filter((exercise) =>
       selectedIds.has(exercise.id)
     );
 
-    // 2. Transform the data into the new target format
     const formattedExercises = selectedExercises.map(formatExerciseForExport);
 
-    // 3. Create a downloadable file in the browser
-    // We are directly stringifying the formatted list to match your exact target structure
     const blob = new Blob([JSON.stringify(formattedExercises, null, 2)], {
       type: 'application/json',
     });
@@ -79,60 +106,98 @@ const formatExerciseForExport = (source) => {
     
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'formatted_workout_plan.json'; // The downloaded file name
+    link.download = 'formatted_workout_plan.json';
     link.click();
-    
-    // Clean up the URL to free memory
     URL.revokeObjectURL(url);
   };
 
   return (
-    <div style={{ maxWidth: '600px', margin: '0 auto', padding: '20px' }}>
+    <div style={{ maxWidth: '800px', margin: '0 auto', padding: '20px' }}>
       <h1>Fitness Exercise Builder</h1>
 
-      {/* Search Input */}
-      <input
-        type="text"
-        placeholder="Search exercises..."
-        value={searchTerm}
-        onChange={(e) => setSearchTerm(e.target.value)}
-        style={{ width: '100%', padding: '10px', marginBottom: '20px' }}
-      />
+      {/* Filters Section */}
+      <div style={{ display: 'flex', gap: '10px', marginBottom: '20px', flexWrap: 'wrap' }}>
+        <input
+          type="text"
+          placeholder="Search exercises..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          style={{ flex: '1 1 200px', padding: '10px' }}
+        />
+        <select value={selectedMuscle} onChange={(e) => setSelectedMuscle(e.target.value)} style={{ padding: '10px', textTransform: 'capitalize' }}>
+          <option value="">All Muscles</option>
+          {filterOptions.muscles.map(m => <option key={m} value={m}>{m}</option>)}
+        </select>
+        
+        {/* --- NEW: Force Dropdown --- */}
+        <select value={selectedForce} onChange={(e) => setSelectedForce(e.target.value)} style={{ padding: '10px', textTransform: 'capitalize' }}>
+          <option value="">All Forces</option>
+          {filterOptions.forces.map(f => <option key={f} value={f}>{f}</option>)}
+        </select>
 
-      {/* Export Button */}
-      <button 
-        onClick={handleExport} 
-        disabled={selectedIds.size === 0}
-        style={{ marginBottom: '20px', padding: '10px', cursor: selectedIds.size === 0 ? 'not-allowed' : 'pointer' }}
-      >
-        Export Selected ({selectedIds.size})
-      </button>
+        <select value={selectedLevel} onChange={(e) => setSelectedLevel(e.target.value)} style={{ padding: '10px', textTransform: 'capitalize' }}>
+          <option value="">All Levels</option>
+          {filterOptions.levels.map(l => <option key={l} value={l}>{l}</option>)}
+        </select>
+        <select value={selectedEquipment} onChange={(e) => setSelectedEquipment(e.target.value)} style={{ padding: '10px', textTransform: 'capitalize' }}>
+          <option value="">All Equipment</option>
+          {filterOptions.equipments.map(eq => <option key={eq} value={eq}>{eq}</option>)}
+        </select>
+      </div>
+
+      {/* Action Buttons Row */}
+      <div style={{ display: 'flex', gap: '10px', marginBottom: '20px', flexWrap: 'wrap' }}>
+        <button 
+          onClick={handleExport} 
+          disabled={selectedIds.size === 0}
+          style={{ padding: '10px', cursor: selectedIds.size === 0 ? 'not-allowed' : 'pointer', backgroundColor: '#4CAF50', color: 'white', border: 'none', borderRadius: '4px' }}
+        >
+          Export Selected ({selectedIds.size})
+        </button>
+
+        <button 
+          onClick={handleSelectFiltered} 
+          disabled={filteredExercises.length === 0}
+          style={{ padding: '10px', cursor: filteredExercises.length === 0 ? 'not-allowed' : 'pointer' }}
+        >
+          Check Filtered
+        </button>
+
+        <button 
+          onClick={handleClearAll} 
+          disabled={selectedIds.size === 0}
+          style={{ padding: '10px', cursor: selectedIds.size === 0 ? 'not-allowed' : 'pointer' }}
+        >
+          Clear All
+        </button>
+      </div>
 
       {/* List of Exercises */}
-      <div style={{ border: '1px solid #ccc', borderRadius: '5px', padding: '10px' }}>
+      <div style={{ border: '1px solid #ccc', borderRadius: '5px', padding: '10px', maxHeight: '500px', overflowY: 'auto' }}>
         {filteredExercises.length > 0 ? (
           filteredExercises.map((exercise) => (
-            <div 
-              key={exercise.id} 
-              style={{ display: 'flex', alignItems: 'center', marginBottom: '10px' }}
-            >
+            <div key={exercise.id} style={{ display: 'flex', alignItems: 'flex-start', marginBottom: '15px', paddingBottom: '10px', borderBottom: '1px solid #eee' }}>
               <input
                 type="checkbox"
                 id={`exercise-${exercise.id}`}
                 checked={selectedIds.has(exercise.id)}
                 onChange={() => toggleSelection(exercise.id)}
-                style={{ marginRight: '10px' }}
+                style={{ marginRight: '10px', marginTop: '5px' }}
               />
-              <label htmlFor={`exercise-${exercise.id}`} style={{ cursor: 'pointer' }}>
-                <strong>{exercise.name}</strong> - {exercise.category} 
-                <span style={{ fontSize: '0.8em', color: 'gray', marginLeft: '5px' }}>
-                  ({exercise.difficulty})
-                </span>
+              <label htmlFor={`exercise-${exercise.id}`} style={{ cursor: 'pointer', display: 'block' }}>
+                <div style={{ fontSize: '1.1em', fontWeight: 'bold' }}>{exercise.name}</div>
+                <div style={{ fontSize: '0.85em', color: '#555', marginTop: '4px' }}>
+                  <span style={{ marginRight: '10px' }}>💪 {exercise.primaryMuscles?.join(', ')}</span>
+                  <span style={{ marginRight: '10px' }}>🏋️‍♂️ {exercise.equipment}</span>
+                  {/* --- NEW: Display the force --- */}
+                  {exercise.force && <span style={{ marginRight: '10px', textTransform: 'capitalize' }}>🔄 {exercise.force}</span>}
+                  <span>⭐ {exercise.level}</span>
+                </div>
               </label>
             </div>
           ))
         ) : (
-          <p>No exercises found.</p>
+          <p>No exercises match your filters.</p>
         )}
       </div>
     </div>
