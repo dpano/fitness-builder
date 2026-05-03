@@ -6120,16 +6120,14 @@
     "id": "Dumbbell_Lying_Supination"
   },
   {
-    "name": "Dumbbell One-Arm Shoulder Press",
-    "force": "push",
-    "level": "intermediate",
-    "mechanic": "compound",
+    "id": "Dumbbell_One-Arm_Shoulder_Press",
+    "name": "Dumbbell One Arm Shoulder Press",
+    "category": "strength",
     "equipment": "dumbbell",
+    "level": "intermediate",
+    "force": "push",
     "primaryMuscles": [
       "shoulders"
-    ],
-    "secondaryMuscles": [
-      "triceps"
     ],
     "instructions": [
       "Grab a dumbbell and either sit on a military press bench or a utility bench that has a back support on it as you place the dumbbells upright on top of your thighs or stand up straight.",
@@ -6139,12 +6137,10 @@
       "After a second pause, slowly come down back to the starting position as you inhale.",
       "Repeat for the recommended amount of repetitions and then switch arms."
     ],
-    "category": "strength",
     "images": [
       "Dumbbell_One-Arm_Shoulder_Press/0.jpg",
       "Dumbbell_One-Arm_Shoulder_Press/1.jpg"
-    ],
-    "id": "Dumbbell_One-Arm_Shoulder_Press"
+    ]
   },
   {
     "name": "Dumbbell One-Arm Triceps Extension",
@@ -16393,15 +16389,15 @@
     "id": "Seated_Dumbbell_Inner_Biceps_Curl"
   },
   {
-    "name": "Seated Dumbbell Palms-Down Wrist Curl",
-    "force": "pull",
-    "level": "beginner",
-    "mechanic": "isolation",
+    "id": "Seated_Dumbbell_Palms-Down_Wrist_Curl",
+    "name": "Seated Dumbbell Palms Down Wrist Curl",
+    "category": "strength",
     "equipment": "dumbbell",
+    "level": "beginner",
+    "force": "pull",
     "primaryMuscles": [
       "forearms"
     ],
-    "secondaryMuscles": [],
     "instructions": [
       "Start out by placing two dumbbells on the floor in front of a flat bench.",
       "Sit down on the edge of the flat bench with your legs at about shoulder width apart. Make sure to keep your feet on the floor.",
@@ -16411,23 +16407,21 @@
       "Repeat for the recommended amount of repetitions.",
       "When finished, simply lower the dumbbells to the floor."
     ],
-    "category": "strength",
     "images": [
       "Seated_Dumbbell_Palms-Down_Wrist_Curl/0.jpg",
       "Seated_Dumbbell_Palms-Down_Wrist_Curl/1.jpg"
-    ],
-    "id": "Seated_Dumbbell_Palms-Down_Wrist_Curl"
+    ]
   },
   {
-    "name": "Seated Dumbbell Palms-Up Wrist Curl",
-    "force": "pull",
-    "level": "beginner",
-    "mechanic": "isolation",
+    "id": "Seated_Dumbbell_Palms-Up_Wrist_Curl",
+    "name": "Seated Dumbbell Palms Up Wrist Curl",
+    "category": "strength",
     "equipment": "dumbbell",
+    "level": "beginner",
+    "force": "pull",
     "primaryMuscles": [
       "forearms"
     ],
-    "secondaryMuscles": [],
     "instructions": [
       "Start out by placing two dumbbells on the floor in front of a flat bench.",
       "Sit down on the edge of the flat bench with your legs at about shoulder width apart. Make sure to keep your feet on the floor.",
@@ -16437,12 +16431,10 @@
       "Repeat for the recommended amount of repetitions.",
       "When finished, simply lower the dumbbells to the floor."
     ],
-    "category": "strength",
     "images": [
       "Seated_Dumbbell_Palms-Up_Wrist_Curl/0.jpg",
       "Seated_Dumbbell_Palms-Up_Wrist_Curl/1.jpg"
-    ],
-    "id": "Seated_Dumbbell_Palms-Up_Wrist_Curl"
+    ]
   },
   {
     "name": "Seated Dumbbell Press",
