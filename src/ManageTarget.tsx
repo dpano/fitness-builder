@@ -13,7 +13,7 @@ interface TargetExercise {
 }
 
 const MUSCLE_GROUPS = ["Chest", "Back", "Shoulders", "Arms", "Legs", "Core", "Full Body"];
-const EQUIPMENT = ["Dumbbell", "Barbell", "Kettlebell", "Machine", "Bodyweight", "Resistance Band", "Pull Up Bar"];
+const EQUIPMENT = ["Dumbbell", "Barbell", "Kettlebell", "Machine", "Bodyweight", "Resistance Band", "Pull-Up Bar"];
 const DIFFICULTIES = ["Beginner", "Intermediate", "Advanced"];
 const TYPES = ["Strength", "Cardio", "Warmup", "Cooldown"];
 const EXECUTION_TYPES = ["Reps", "Time"];

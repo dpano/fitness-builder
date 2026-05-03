@@ -8,9 +8,36 @@ interface Exercise {
   level: string;
   force?: string;
   primaryMuscles?: string[];
+  executionType?: string; // <-- Added execution type
   images?: string[];
   instructions?: string[];
 }
+// Target Enum Options: "Dumbbell", "Barbell", "Kettlebell", "Machine", "Bodyweight", "Resistance Band", "Pull Up Bar"
+
+const mapEquipmentToTarget = (sourceEquipment?: string): string => {
+  if (!sourceEquipment) return "Bodyweight"; // Safe default
+
+  const mapper: Record<string, string> = {
+    "dumbbell": "Dumbbell",
+    "dumbbells": "Dumbbell", 
+    "bodyweight": "Bodyweight",
+    "body only": "Bodyweight", 
+    "bands": "Resistance Band",
+    "band": "Resistance Band",
+    "resistance band": "Resistance Band",
+    "barbell": "Barbell",
+    "kettlebell": "Kettlebell",
+    "kettlebells": "Kettlebell",
+    "machine": "Machine",
+    "cable": "Machine", 
+    "pull up bar": "Pull Up Bar"
+  };
+
+  const normalizedSource = sourceEquipment.toLowerCase().trim();
+  
+  // Return the mapped equipment, or default to "Bodyweight" if it's completely unrecognized
+  return mapper[normalizedSource] || "Bodyweight"; 
+};
 
 const mapMuscleToGroup = (sourceMuscle?: string): string => {
   if (!sourceMuscle) return "Full Body";
@@ -36,12 +63,12 @@ const formatExerciseForExport = (source: Exercise) => {
     muscleGroup: source.primaryMuscles && source.primaryMuscles.length > 0 
       ? mapMuscleToGroup(source.primaryMuscles[0]) 
       : "Full Body",
-    equipment: capitalize(source.equipment),
+    equipment: mapEquipmentToTarget(source.equipment),
     difficulty: capitalize(source.level),
     imageUrl: source.images 
       ? source.images.map((imgPath) => `/exercises/${imgPath}`)
       : [],
-    executionType: "Reps", 
+    executionType: source.executionType || "reps", // <-- Now passes the dynamic value!
     instructions: source.instructions || []
   };
 };
@@ -49,8 +76,6 @@ const formatExerciseForExport = (source: Exercise) => {
 function ManageSource() {
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [targetIds, setTargetIds] = useState<Set<string>>(new Set());
-  
-  // --- NEW: Modal visibility state ---
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   
@@ -61,8 +86,9 @@ function ManageSource() {
   const [selectedForce, setSelectedForce] = useState('');
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
 
+  // Added executionType to state, defaulting to 'Reps'
   const [formData, setFormData] = useState({
-    id: '', name: '', category: '', equipment: '', level: '', force: '', primaryMuscles: '', instructions: '', images: [] as string[] 
+    id: '', name: '', category: '', equipment: '', level: '', force: '', primaryMuscles: '', executionType: 'reps', instructions: '', images: [] as string[] 
   });
   const [newImages, setNewImages] = useState<{ file: File; preview: string }[]>([]);
 
@@ -153,7 +179,7 @@ function ManageSource() {
     }
   };
 
-  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
   };
@@ -214,7 +240,7 @@ function ManageSource() {
 
   // --- NEW: Open Add Modal ---
   const handleAddNew = () => {
-    setFormData({ id: '', name: '', category: '', equipment: '', level: '', force: '', primaryMuscles: '', instructions: '', images: [] });
+    setFormData({ id: '', name: '', category: '', equipment: '', level: '', force: '', primaryMuscles: '', executionType: 'Reps', instructions: '', images: [] });
     newImages.forEach(img => URL.revokeObjectURL(img.preview));
     setNewImages([]);
     setIsEditing(false);
@@ -231,6 +257,7 @@ function ManageSource() {
       level: exercise.level,
       force: exercise.force || '',
       primaryMuscles: exercise.primaryMuscles ? exercise.primaryMuscles.join(', ') : '',
+      executionType: exercise.executionType || 'reps', // <-- Load existing or default to Reps
       instructions: exercise.instructions ? exercise.instructions.join('\n') : '',
       images: exercise.images || [] 
     });
@@ -252,7 +279,7 @@ function ManageSource() {
 
   // --- NEW: Close Modal on Reset ---
   const resetForm = () => {
-    setFormData({ id: '', name: '', category: '', equipment: '', level: '', force: '', primaryMuscles: '', instructions: '', images: [] });
+    setFormData({ id: '', name: '', category: '', equipment: '', level: '', force: '', primaryMuscles: '', executionType: 'Reps', instructions: '', images: [] });
     newImages.forEach(img => URL.revokeObjectURL(img.preview));
     setNewImages([]);
     setIsEditing(false);
@@ -349,6 +376,15 @@ function ManageSource() {
                 <div><label style={{ display: 'block', fontSize: '0.9em', fontWeight: 'bold' }}>Level</label><input name="level" value={formData.level} onChange={handleChange} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }} /></div>
                 <div><label style={{ display: 'block', fontSize: '0.9em', fontWeight: 'bold' }}>Force</label><input name="force" value={formData.force} onChange={handleChange} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }} /></div>
                 <div><label style={{ display: 'block', fontSize: '0.9em', fontWeight: 'bold' }}>Muscles (comma separated)</label><input name="primaryMuscles" value={formData.primaryMuscles} onChange={handleChange} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }} /></div>
+                
+                {/* --- NEW EXECUTION TYPE DROPDOWN --- */}
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.9em', fontWeight: 'bold' }}>Execution Type</label>
+                  <select name="executionType" value={formData.executionType} onChange={handleChange} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }}>
+                    <option value="Reps">reps</option>
+                    <option value="Time">time</option>
+                  </select>
+                </div>
               </div>
 
               <div style={{ marginBottom: '15px' }}>
