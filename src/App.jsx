@@ -1,27 +1,30 @@
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
-import Builder from './Builder.jsx';      
-import ManageSource from './ManageSource.jsx'; 
+import Builder from './Builder';      
+import ManageSource from './ManageSource'; 
+import ManageTarget from './ManageTarget'; // <-- Add the new import
 
 function App() {
   return (
     <Router>
       <div>
-        {/* Simple Navigation Bar */}
         <nav style={{ backgroundColor: '#333', padding: '15px', marginBottom: '20px' }}>
           <div style={{ maxWidth: '800px', margin: '0 auto', display: 'flex', gap: '20px' }}>
             <Link to="/" style={{ color: 'white', textDecoration: 'none', fontWeight: 'bold' }}>
-              🏋️ Workout Builder
+              🏋️ Builder
             </Link>
-            <Link to="/manage" style={{ color: 'white', textDecoration: 'none', fontWeight: 'bold' }}>
-              ⚙️ Manage Library
+            <Link to="/source" style={{ color: 'white', textDecoration: 'none', fontWeight: 'bold' }}>
+              ⚙️ Manage Source
+            </Link>
+            <Link to="/target" style={{ color: 'white', textDecoration: 'none', fontWeight: 'bold' }}>
+              🎯 Target Library
             </Link>
           </div>
         </nav>
 
-        {/* The Router swapping between your pages */}
         <Routes>
           <Route path="/" element={<Builder />} />
-          <Route path="/manage" element={<ManageSource />} />
+          <Route path="/source" element={<ManageSource />} />
+          <Route path="/target" element={<ManageTarget />} />
         </Routes>
       </div>
     </Router>

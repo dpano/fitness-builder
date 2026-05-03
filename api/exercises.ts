@@ -96,8 +96,9 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(200).json({ message: "Exercise updated successfully" });
     }
 
+    // DELETE: Remove an exercise and its image folder
     if (method === "DELETE") {
-      const exerciseId = req.query.id;
+      const exerciseId = req.query.id as string;
       if (!exerciseId) return res.status(400).json({ error: "Exercise ID is required." });
 
       let library = readLibrary();
@@ -108,8 +109,16 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
         return res.status(404).json({ error: "Exercise not found." });
       }
 
+      // --- NEW: Delete the associated image folder ---
+      const dirPath = path.join(process.cwd(), "public", "exercises", exerciseId);
+      if (fs.existsSync(dirPath)) {
+        // recursive: true deletes the folder and everything inside it
+        // force: true ensures it doesn't throw an error if the folder is empty
+        fs.rmSync(dirPath, { recursive: true, force: true });
+      }
+
       writeLibrary(library);
-      return res.status(200).json({ message: "Exercise deleted successfully" });
+      return res.status(200).json({ message: "Exercise and images deleted successfully" });
     }
 
     return res.status(405).json({ error: "Method not allowed" });
