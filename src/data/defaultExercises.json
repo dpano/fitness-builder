@@ -1,23 +1,6 @@
 {
-  "version": "1.4",
+  "version": "1.5",
   "exercises": [
-    {
-      "id": "alt-chest-expansions",
-      "name": "Alt Chest Expansions",
-      "type": "Strength",
-      "muscleGroup": "Chest",
-      "equipment": "Bodyweight",
-      "difficulty": "Beginner",
-      "executionType": "Reps",
-      "instructions": [
-        "Raise one arm straight up and the other straight down.",
-        "Swing them simultaneously so the top arm goes down and the bottom arm goes up in an alternating motion."
-      ],
-      "imageUrl": [
-        "/exercises/Alternating_Deltoid_Raise/0.jpg",
-        "/exercises/Alternating_Deltoid_Raise/1.jpg"
-      ]
-    },
     {
       "id": "arm-circles",
       "name": "Arm Circles",
@@ -1449,6 +1432,684 @@
       ],
       "executionType": "Reps",
       "instructions": []
+    },
+    {
+      "id": "band-assisted-pull-up",
+      "name": "Band Assisted Pull-Up",
+      "type": "Strength",
+      "muscleGroup": "Back",
+      "equipment": "Pull-Up Bar",
+      "difficulty": "Beginner",
+      "imageUrl": [
+        "/exercises/Band_Assisted_Pull-Up/0.jpg",
+        "/exercises/Band_Assisted_Pull-Up/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "Choke the band around the center of the pullup bar. You can use different bands to provide varying levels of assistance.",
+        "Pull the end of the band down, and place one bent knee into the loop, ensuring it won't slip out. Take a medium to wide grip on the bar. This will be your starting position.",
+        "Pull yourself upward by contracting the lats as you flex the elbow. The elbow should be driven to your side. Pull to the front, attempting to get your chin over the bar. Avoid swinging or jerking movements.",
+        "After a brief pause, return to the starting position."
+      ]
+    },
+    {
+      "id": "pullups",
+      "name": "Pullups",
+      "type": "Strength",
+      "muscleGroup": "Back",
+      "equipment": "Pull-Up Bar",
+      "difficulty": "Beginner",
+      "imageUrl": [
+        "/exercises/Pullups/0.jpg",
+        "/exercises/Pullups/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "Grab the pull-up bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than your shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
+        "As you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.",
+        "Pull your torso up until the bar touches your upper chest by drawing the shoulders and the upper arms down and back. Exhale as you perform this portion of the movement. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary as it moves through space and only the arms should move. The forearms should do no other work other than hold the bar.",
+        "After a second on the contracted position, start to inhale and slowly lower your torso back to the starting position when your arms are fully extended and the lats are fully stretched.",
+        "Repeat this motion for the prescribed amount of repetitions."
+      ]
+    },
+    {
+      "id": "rocky-pull-ups-pulldowns",
+      "name": "Rocky Pull-Ups/Pulldowns",
+      "type": "Strength",
+      "muscleGroup": "Back",
+      "equipment": "Pull-Up Bar",
+      "difficulty": "Intermediate",
+      "executionType": "reps",
+      "instructions": [
+        "Grab the pull-up bar with the palms facing forward using a wide grip.",
+        "As you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.",
+        "Pull your torso up until the bar touches your upper chest by drawing the shoulders and the upper arms down and back. Exhale as you perform this portion of the movement. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary as it moves through space and only the arms should move. The forearms should do no other work other than hold the bar.",
+        "After a second on the contracted position, start to inhale and slowly lower your torso back to the starting position when your arms are fully extended and the lats are fully stretched.",
+        "Now repeat the same movements as described above except this time your torso will remain straight as you go up and the bar will touch the back of the neck instead of the upper chest. Tip: Use the head to lean forward slightly as it will help you properly execute this portion of the exercise.",
+        "Once you have lowered yourself back down to the starting position, repeat the exercise for the prescribed amount of repetitions in your program."
+      ],
+      "imageUrl": [
+        "/exercises/Rocky_Pull-Ups_Pulldowns/0.jpg",
+        "/exercises/Rocky_Pull-Ups_Pulldowns/1.jpg"
+      ]
+    },
+    {
+      "id": "scapular-pull-up",
+      "name": "Scapular Pull-Up",
+      "type": "Strength",
+      "muscleGroup": "Back",
+      "equipment": "Pull-Up Bar",
+      "difficulty": "Beginner",
+      "imageUrl": [
+        "/exercises/Scapular_Pull-Up/0.jpg",
+        "/exercises/Scapular_Pull-Up/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "Take a pronated grip on a pull-up bar.",
+        "From a hanging position, raise yourself a few inches without using your arms. Do this by depressing your shoulder girdle in a reverse shrugging motion.",
+        "Pause at the completion of the movement, and then slowly return to the starting position before performing more repetitions."
+      ]
+    },
+    {
+      "id": "wide-grip-rear-pull-up",
+      "name": "Wide-Grip Rear Pull-Up",
+      "type": "Strength",
+      "muscleGroup": "Back",
+      "equipment": "Pull-Up Bar",
+      "difficulty": "Intermediate",
+      "imageUrl": [
+        "/exercises/Wide-Grip_Rear_Pull-Up/0.jpg",
+        "/exercises/Wide-Grip_Rear_Pull-Up/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "Grab the pull-up bar with the palms facing forward using a wide grip.",
+        "As you have both arms extended in front of you holding the bar, bring your torso forward and head so that there is an imaginary line from the pull-up bar to the back of your neck. This is your starting position.",
+        "Pull your torso up until the bar is near the back of your neck. To do this, draw the shoulders and upper arms down and back while slightly leaning your head forward. Exhale as you perform this portion of the movement. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary as it moves through space and only the arms should move. The forearms should do no other work other than hold the bar.",
+        "After a second on the contracted position, start to inhale and slowly lower your torso back to the starting position when your arms are fully extended and the lats are fully stretched.",
+        "Repeat this motion for the prescribed amount of repetitions."
+      ]
+    },
+    {
+      "id": "around-the-worlds",
+      "name": "Around The Worlds",
+      "type": "Strength",
+      "muscleGroup": "Chest",
+      "equipment": "Dumbbell",
+      "difficulty": "Intermediate",
+      "imageUrl": [
+        "/exercises/Around_The_Worlds/0.jpg",
+        "/exercises/Around_The_Worlds/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "Lay down on a flat bench holding a dumbbell in each hand with the palms of the hands facing towards the ceiling. Tip: Your arms should be parallel to the floor and next to your thighs. To avoid injury, make sure that you keep your elbows slightly bent. This will be your starting position.",
+        "Now move the dumbbells by creating a semi-circle as you displace them from the initial position to over the head. All of the movement should happen with the arms parallel to the floor at all times. Breathe in as you perform this portion of the movement.",
+        "Reverse the movement to return the weight to the starting position as you exhale."
+      ]
+    },
+    {
+      "id": "dumbbell-bench-press",
+      "name": "Dumbbell Bench Press",
+      "type": "Strength",
+      "muscleGroup": "Chest",
+      "equipment": "Dumbbell",
+      "difficulty": "Beginner",
+      "imageUrl": [
+        "/exercises/Dumbbell_Bench_Press/0.jpg",
+        "/exercises/Dumbbell_Bench_Press/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "Lie down on a flat bench with a dumbbell in each hand resting on top of your thighs. The palms of your hands will be facing each other.",
+        "Then, using your thighs to help raise the dumbbells up, lift the dumbbells one at a time so that you can hold them in front of you at shoulder width.",
+        "Once at shoulder width, rotate your wrists forward so that the palms of your hands are facing away from you. The dumbbells should be just to the sides of your chest, with your upper arm and forearm creating a 90 degree angle. Be sure to maintain full control of the dumbbells at all times. This will be your starting position.",
+        "Then, as you breathe out, use your chest to push the dumbbells up. Lock your arms at the top of the lift and squeeze your chest, hold for a second and then begin coming down slowly. Tip: Ideally, lowering the weight should take about twice as long as raising it.",
+        "Repeat the movement for the prescribed amount of repetitions of your training program."
+      ]
+    },
+    {
+      "id": "dumbbell-bench-press-with-neutral-grip",
+      "name": "Dumbbell Bench Press with Neutral Grip",
+      "type": "Strength",
+      "muscleGroup": "Chest",
+      "equipment": "Dumbbell",
+      "difficulty": "Beginner",
+      "imageUrl": [
+        "/exercises/Dumbbell_Bench_Press_with_Neutral_Grip/0.jpg",
+        "/exercises/Dumbbell_Bench_Press_with_Neutral_Grip/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "Take a dumbbell in each hand and lay back onto a flat bench. Your feet should be flat on the floor and your shoulder blades retracted.",
+        "Maintaining a neutral grip, palms facing each other, begin with your arms extended directly above you, perpendicular to the floor. This will be your starting position.",
+        "Begin the movement by flexing the elbow, lowering the upper arms to the side. Descend until the dumbbells are to your torso.",
+        "Pause, then extend the elbow and return to the starting position."
+      ]
+    },
+    {
+      "id": "dumbbell-flyes",
+      "name": "Dumbbell Flyes",
+      "type": "Strength",
+      "muscleGroup": "Chest",
+      "equipment": "Dumbbell",
+      "difficulty": "Beginner",
+      "imageUrl": [
+        "/exercises/Dumbbell_Flyes/0.jpg",
+        "/exercises/Dumbbell_Flyes/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "Lie down on a flat bench with a dumbbell on each hand resting on top of your thighs. The palms of your hand will be facing each other.",
+        "Then using your thighs to help raise the dumbbells, lift the dumbbells one at a time so you can hold them in front of you at shoulder width with the palms of your hands facing each other. Raise the dumbbells up like you're pressing them, but stop and hold just before you lock out. This will be your starting position.",
+        "With a slight bend on your elbows in order to prevent stress at the biceps tendon, lower your arms out at both sides in a wide arc until you feel a stretch on your chest. Breathe in as you perform this portion of the movement. Tip: Keep in mind that throughout the movement, the arms should remain stationary; the movement should only occur at the shoulder joint.",
+        "Return your arms back to the starting position as you squeeze your chest muscles and breathe out. Tip: Make sure to use the same arc of motion used to lower the weights.",
+        "Hold for a second at the contracted position and repeat the movement for the prescribed amount of repetitions."
+      ]
+    },
+    {
+      "id": "straight-arm-dumbbell-pullover",
+      "name": "Straight-Arm Dumbbell Pullover",
+      "type": "Strength",
+      "muscleGroup": "Chest",
+      "equipment": "Dumbbell",
+      "difficulty": "Intermediate",
+      "imageUrl": [
+        "/exercises/Straight-Arm_Dumbbell_Pullover/0.jpg",
+        "/exercises/Straight-Arm_Dumbbell_Pullover/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "Place a dumbbell standing up on a flat bench.",
+        "Ensuring that the dumbbell stays securely placed at the top of the bench, lie perpendicular to the bench (torso across it as in forming a cross) with only your shoulders lying on the surface. Hips should be below the bench and legs bent with feet firmly on the floor. The head will be off the bench as well.",
+        "Grasp the dumbbell with both hands and hold it straight over your chest at arms length. Both palms should be pressing against the underside one of the sides of the dumbbell. This will be your starting position.\nCaution: Always ensure that the dumbbell used for this exercise is secure. Using a dumbbell with loose plates can result in the dumbbell falling apart and falling on your face.",
+        "While keeping your arms straight, lower the weight slowly in an arc behind your head while breathing in until you feel a stretch on the chest.",
+        "At that point, bring the dumbbell back to the starting position using the arc through which the weight was lowered and exhale as you perform this movement.",
+        "Hold the weight on the initial position for a second and repeat the motion for the prescribed number of repetitions."
+      ]
+    },
+    {
+      "id": "rocket-jump",
+      "name": "Rocket Jump",
+      "type": "Cardio",
+      "muscleGroup": "Legs",
+      "equipment": "Bodyweight",
+      "difficulty": "Beginner",
+      "executionType": "reps",
+      "instructions": [
+        "Begin in a relaxed stance with your feet shoulder width apart and hold your arms close to the body.",
+        "To initiate the move, squat down halfway and explode back up as high as possible.",
+        "Fully extend your entire body, reaching overhead as far as possible. As you land, absorb your impact through the legs."
+      ],
+      "imageUrl": [
+        "/exercises/Rocket_Jump/0.jpg",
+        "/exercises/Rocket_Jump/1.jpg"
+      ]
+    },
+    {
+      "id": "scissors-jump",
+      "name": "Scissors Jump",
+      "type": "Cardio",
+      "muscleGroup": "Legs",
+      "equipment": "Bodyweight",
+      "difficulty": "Beginner",
+      "executionType": "reps",
+      "instructions": [
+        "Assume a lunge stance position with one foot forward with the knee bent, and the rear knee nearly touching the ground.",
+        "Ensure that the front knee is over the midline of the foot. Extending through both legs, jump as high as possible, swinging your arms to gain lift.",
+        "As you jump as high as you can, switch the position of your legs, moving your front leg to the back and the rear leg to the front.",
+        "As you land, absorb the impact through the legs by adopting the lunge position, and repeat."
+      ],
+      "imageUrl": [
+        "/exercises/Scissors_Jump/0.jpg",
+        "/exercises/Scissors_Jump/1.jpg"
+      ]
+    },
+    {
+      "id": "split-jump",
+      "name": "Split Jump",
+      "type": "Cardio",
+      "muscleGroup": "Legs",
+      "equipment": "Bodyweight",
+      "difficulty": "Beginner",
+      "executionType": "reps",
+      "instructions": [
+        "Assume a lunge stance position with one foot forward with the knee bent, and the rear knee nearly touching the ground.",
+        "Ensure that the front knee is over the midline of the foot.",
+        "Extending through both legs, jump as high as possible, swinging your arms to gain lift.",
+        "As you jump, bring your feet together, and move them back to their initial positions as you land.",
+        "Absorb the impact by reverting back to the starting position."
+      ],
+      "imageUrl": [
+        "/exercises/Split_Jump/0.jpg",
+        "/exercises/Split_Jump/1.jpg"
+      ]
+    },
+    {
+      "id": "standing-long-jump",
+      "name": "Standing Long Jump",
+      "type": "Cardio",
+      "muscleGroup": "Legs",
+      "equipment": "Bodyweight",
+      "difficulty": "Beginner",
+      "executionType": "reps",
+      "instructions": [
+        "This drill is best done in sand or other soft landing surface. Ensure that you are able to measure distance. Stand in a partial squat stance with feet shoulder width apart.",
+        "Utilizing a big arm swing and a countermovement of the legs, jump forward as far as you can.",
+        "Attempt to land with your feet out in front you, reaching as far as possible with your legs.",
+        "Measure the distance from your landing point to the starting point and track results."
+      ],
+      "imageUrl": [
+        "/exercises/Standing_Long_Jump/0.jpg",
+        "/exercises/Standing_Long_Jump/1.jpg"
+      ]
+    },
+    {
+      "id": "star-jump",
+      "name": "Star Jump",
+      "type": "Cardio",
+      "muscleGroup": "Legs",
+      "equipment": "Bodyweight",
+      "difficulty": "Beginner",
+      "executionType": "reps",
+      "instructions": [
+        "Begin in a relaxed stance with your feet shoulder width apart and hold your arms close to the body.",
+        "To initiate the move, squat down halfway and explode back up as high as possible. Fully extend your entire body, spreading your legs and arms away from the body.",
+        "As you land, bring your limbs back in and absorb your impact through the legs."
+      ],
+      "imageUrl": [
+        "/exercises/Star_Jump/0.jpg",
+        "/exercises/Star_Jump/1.jpg"
+      ]
+    },
+    {
+      "id": "back-flyes---with-bands",
+      "name": "Back Flyes - With Bands",
+      "type": "Strength",
+      "muscleGroup": "Shoulders",
+      "equipment": "Resistance Band",
+      "difficulty": "Beginner",
+      "imageUrl": [
+        "/exercises/Back_Flyes_-_With_Bands/0.jpg",
+        "/exercises/Back_Flyes_-_With_Bands/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "Run a band around a stationary post like that of a squat rack.",
+        "Grab the band by the handles and stand back so that the tension in the band rises.",
+        "Extend and lift the arms straight in front of you. Tip: Your arms should be straight and parallel to the floor while perpendicular to your torso. Your feet should be firmly planted on the floor spread at shoulder width. This will be your starting position.",
+        "As you exhale, move your arms to the sides and back. Keep your arms extended and parallel to the floor. Continue the movement until the arms are extended to your sides.",
+        "After a pause, go back to the original position as you inhale.",
+        "Repeat for the recommended amount of repetitions."
+      ]
+    },
+    {
+      "id": "band-good-morning",
+      "name": "Band Good Morning",
+      "type": "Powerlifting",
+      "muscleGroup": "Legs",
+      "equipment": "Resistance Band",
+      "difficulty": "Beginner",
+      "imageUrl": [
+        "/exercises/Band_Good_Morning/0.jpg",
+        "/exercises/Band_Good_Morning/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "Using a 41 inch band, stand on one end, spreading your feet a small amount. Bend at the hips to loop the end of the band behind your neck. This will be your starting position.",
+        "Keeping your legs straight, extend through the hips to come to a near vertical position.",
+        "Ensure that you do not round your back as you go down back to the starting position."
+      ]
+    },
+    {
+      "id": "band-good-morning-pull-through",
+      "name": "Band Good Morning (Pull Through)",
+      "type": "Powerlifting",
+      "muscleGroup": "Legs",
+      "equipment": "Resistance Band",
+      "difficulty": "Beginner",
+      "imageUrl": [
+        "/exercises/Band_Good_Morning_Pull_Through/0.jpg",
+        "/exercises/Band_Good_Morning_Pull_Through/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "Loop the band around a post. Standing a little ways away, loop the opposite end around the neck. Your hands can help hold the band in position.",
+        "Begin by bending at the hips, getting your butt back as far as possible. Keep your back flat and bend forward to about 90 degrees. Your knees should be only slightly bent.",
+        "Return to the starting position be driving through with the hips to come back to a standing position."
+      ]
+    },
+    {
+      "id": "band-hip-adductions",
+      "name": "Band Hip Adductions",
+      "type": "Strength",
+      "muscleGroup": "Legs",
+      "equipment": "Resistance Band",
+      "difficulty": "Beginner",
+      "imageUrl": [
+        "/exercises/Band_Hip_Adductions/0.jpg",
+        "/exercises/Band_Hip_Adductions/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "Anchor a band around a solid post or other object.",
+        "Stand with your left side to the post, and put your right foot through the band, getting it around the ankle.",
+        "Stand up straight and hold onto the post if needed. This will be your starting position.",
+        "Keeping the knee straight, raise your right legs out to the side as far as you can.",
+        "Return to the starting position and repeat for the desired rep count.",
+        "Switch sides."
+      ]
+    },
+    {
+      "id": "band-pull-apart",
+      "name": "Band Pull Apart",
+      "type": "Strength",
+      "muscleGroup": "Shoulders",
+      "equipment": "Resistance Band",
+      "difficulty": "Beginner",
+      "imageUrl": [
+        "/exercises/Band_Pull_Apart/0.jpg",
+        "/exercises/Band_Pull_Apart/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "Begin with your arms extended straight out in front of you, holding the band with both hands.",
+        "Initiate the movement by performing a reverse fly motion, moving your hands out laterally to your sides.",
+        "Keep your elbows extended as you perform the movement, bringing the band to your chest. Ensure that you keep your shoulders back during the exercise.",
+        "Pause as you complete the movement, returning to the starting position under control."
+      ]
+    },
+    {
+      "id": "band-skull-crusher",
+      "name": "Band Skull Crusher",
+      "type": "Strength",
+      "muscleGroup": "Arms",
+      "equipment": "Resistance Band",
+      "difficulty": "Beginner",
+      "imageUrl": [
+        "/exercises/Band_Skull_Crusher/0.jpg",
+        "/exercises/Band_Skull_Crusher/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "Secure a band to the base of a rack or the bench. Lay on the bench so that the band is lined up with your head.",
+        "Take hold of the band, raising your elbows so that the upper arm is perpendicular to the floor. With the elbow flexed, the band should be above your head. This will be your starting position.",
+        "Extend through the elbow to straighten your arm, keeping your upper arm in place. Pause at the top of the motion, and return to the starting position."
+      ]
+    },
+    {
+      "id": "bench-press---with-bands",
+      "name": "Bench Press - With Bands",
+      "type": "Strength",
+      "muscleGroup": "Chest",
+      "equipment": "Resistance Band",
+      "difficulty": "Beginner",
+      "imageUrl": [
+        "/exercises/Bench_Press_-_With_Bands/0.jpg",
+        "/exercises/Bench_Press_-_With_Bands/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "Using a flat bench secure a band under the leg of the bench that is nearest to your head.",
+        "Once the band is secure, grab it by both handles and lie down on the bench.",
+        "Extend your arms so that you are holding the band handles in front of you at shoulder width.",
+        "Once at shoulder width, rotate your wrists forward so that the palms of your hands are facing away from you. This will be your starting position.",
+        "Bring down the handles slowly until your elbow forms a 90 degree angle. Keep full control at all times.",
+        "As you breathe out, bring the handles up using your pectoral muscles. Lock your arms in the contracted position, squeeze your chest, hold for a second and then start coming down slowly. Tip: It should take at least twice as long to go down than to come up.",
+        "Repeat the movement for the prescribed amount of repetitions of your training program."
+      ]
+    },
+    {
+      "id": "calf-raises---with-bands",
+      "name": "Calf Raises - With Bands",
+      "type": "Strength",
+      "muscleGroup": "Legs",
+      "equipment": "Resistance Band",
+      "difficulty": "Beginner",
+      "imageUrl": [
+        "/exercises/Calf_Raises_-_With_Bands/0.jpg",
+        "/exercises/Calf_Raises_-_With_Bands/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "Grab an exercise band and stand on it with your toes making sure that the length of the band between the foot and the arms is the same for both sides.",
+        "While holding the handles of the band, raise the arms to the side of your head as if you were getting ready to perform a shoulder press. The palms should be facing forward with the elbows bent and to the sides. This movement will create tension on the band. This will be your starting position.",
+        "Keeping the hands by your shoulder, stand up on your toes as you exhale and contract the calves hard at the top of the movement.",
+        "After a one second contraction, slowly go back down to the starting position.",
+        "Repeat for the recommended amount of repetitions."
+      ]
+    },
+    {
+      "id": "cross-over---with-bands",
+      "name": "Cross Over - With Bands",
+      "type": "Strength",
+      "muscleGroup": "Chest",
+      "equipment": "Resistance Band",
+      "difficulty": "Beginner",
+      "imageUrl": [
+        "/exercises/Cross_Over_-_With_Bands/0.jpg",
+        "/exercises/Cross_Over_-_With_Bands/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "Secure an exercise band around a stationary post.",
+        "While facing away from the post, grab the handles on both ends of the band and step forward enough to create tension on the band.",
+        "Raise your arms to the sides, parallel to the floor, perpendicular to your torso (your torso and the arms should resemble the letter \"T\") and with the palms facing forward. Have them extended with a slight bend at the elbows. This will be your starting position.",
+        "While keeping your arms straight, bring them across your chest in a semicircular motion to the front as you exhale and flex your pecs. Hold the contraction for a second.",
+        "Slowly return to the starting position as you inhale.",
+        "Perform for the recommended amount of repetitions."
+      ]
+    },
+    {
+      "id": "external-rotation-with-band",
+      "name": "External Rotation with Band",
+      "type": "Strength",
+      "muscleGroup": "Shoulders",
+      "equipment": "Resistance Band",
+      "difficulty": "Beginner",
+      "imageUrl": [
+        "/exercises/External_Rotation_with_Band/0.jpg",
+        "/exercises/External_Rotation_with_Band/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "Choke the band around a post. The band should be at the same height as your elbow. Stand with your left side to the band a couple of feet away.",
+        "Grasp the end of the band with your right hand, and keep your elbow pressed firmly to your side. We recommend you hold a pad or foam roll in place with your elbow to keep it firmly in position.",
+        "With your upper arm in position, your elbow should be flexed to 90 degrees with your hand reaching across the front of your torso. This will be your starting position.",
+        "Execute the movement by rotating your arm in a backhand motion, keeping your elbow in place.",
+        "Continue as far as you are able, pause, and then return to the starting position."
+      ]
+    },
+    {
+      "id": "hip-extension-with-bands",
+      "name": "Hip Extension with Bands",
+      "type": "Strength",
+      "muscleGroup": "Legs",
+      "equipment": "Resistance Band",
+      "difficulty": "Beginner",
+      "imageUrl": [
+        "/exercises/Hip_Extension_with_Bands/0.jpg",
+        "/exercises/Hip_Extension_with_Bands/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "Secure one end of the band to the lower portion of a post and attach the other to one ankle.",
+        "Facing the attachment point of the band, hold on to the column to stabilize yourself.",
+        "Keeping your head and your chest up, move the resisted leg back as far as you can while keeping the knee straight.",
+        "Return the leg to the starting position."
+      ]
+    },
+    {
+      "id": "hip-flexion-with-band",
+      "name": "Hip Flexion with Band",
+      "type": "Strength",
+      "muscleGroup": "Legs",
+      "equipment": "Resistance Band",
+      "difficulty": "Beginner",
+      "imageUrl": [
+        "/exercises/Hip_Flexion_with_Band/0.jpg",
+        "/exercises/Hip_Flexion_with_Band/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "Secure one end of the band to the lower portion of a post and attach the other to one ankle.",
+        "Face away from the attachment point of the band.",
+        "Keeping your head and your chest up, raise your knee up to 90 degrees and pause.",
+        "Return the leg to the starting position."
+      ]
+    },
+    {
+      "id": "hip-lift-with-band",
+      "name": "Hip Lift with Band",
+      "type": "Powerlifting",
+      "muscleGroup": "Legs",
+      "equipment": "Resistance Band",
+      "difficulty": "Beginner",
+      "imageUrl": [
+        "/exercises/Hip_Lift_with_Band/0.jpg",
+        "/exercises/Hip_Lift_with_Band/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "After choosing a suitable band, lay down in the middle of the rack, after securing the band on either side of you. If your rack doesn't have pegs, the band can be secured using heavy dumbbells or similar objects, just ensure they won't move.",
+        "Adjust your position so that the band is directly over your hips. Bend your knees and place your feet flat on the floor. Your hands can be on the floor or holding the band in position.",
+        "Keeping your shoulders on the ground, drive through your heels to raise your hips, pushing into the band as high as you can.",
+        "Pause at the top of the motion, and return to the starting position."
+      ]
+    },
+    {
+      "id": "internal-rotation-with-band",
+      "name": "Internal Rotation with Band",
+      "type": "Strength",
+      "muscleGroup": "Shoulders",
+      "equipment": "Resistance Band",
+      "difficulty": "Beginner",
+      "imageUrl": [
+        "/exercises/Internal_Rotation_with_Band/0.jpg",
+        "/exercises/Internal_Rotation_with_Band/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "Choke the band around a post. The band should be at the same height as your elbow. Stand with your right side to the band a couple of feet away.",
+        "Grasp the end of the band with your right hand, and keep your elbow pressed firmly to your side. We recommend you hold a pad or foam roll in place with your elbow to keep it firmly in position.",
+        "With your upper arm in position, your elbow should be flexed to 90 degrees with your hand reaching away from your torso. This will be your starting position.",
+        "Execute the movement by rotating your arm in a forehand motion, keeping your elbow in place.",
+        "Continue as far as you are able, pause, and then return to the starting position."
+      ]
+    },
+    {
+      "id": "lateral-raise---with-bands",
+      "name": "Lateral Raise - With Bands",
+      "type": "Strength",
+      "muscleGroup": "Shoulders",
+      "equipment": "Resistance Band",
+      "difficulty": "Beginner",
+      "imageUrl": [
+        "/exercises/Lateral_Raise_-_With_Bands/0.jpg",
+        "/exercises/Lateral_Raise_-_With_Bands/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "To begin, stand on an exercise band so that tension begins at arm's length. Grasp the handles using a pronated (palms facing your thighs) grip that is slightly less than shoulder width. The handles should be resting on the sides of your thighs. Your arms should be extended with a slight bend at the elbows and your back should be straight. This will be your starting position.",
+        "Use your side shoulders to lift the handles to the sides as you exhale. Continue to lift the handles until they are slightly above parallel. Tip: As you lift the handles, slightly tilt the hand as if you were pouring water and keep your arms extended. Also, keep your torso stationary and pause for a second at the top of the movement.",
+        "Lower the handles back down slowly to the starting position. Inhale as you perform this portion of the movement.",
+        "Repeat for the recommended amount of repetitions."
+      ]
+    },
+    {
+      "id": "monster-walk",
+      "name": "Monster Walk",
+      "type": "Strength",
+      "muscleGroup": "Legs",
+      "equipment": "Resistance Band",
+      "difficulty": "Beginner",
+      "imageUrl": [
+        "/exercises/Monster_Walk/0.jpg",
+        "/exercises/Monster_Walk/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "Place a band around both ankles and another around both knees. There should be enough tension that they are tight when your feet are shoulder width apart.",
+        "To begin, take short steps forward alternating your left and right foot.",
+        "After several steps, do just the opposite and walk backward to where you started."
+      ]
+    },
+    {
+      "id": "shoulder-press---with-bands",
+      "name": "Shoulder Press - With Bands",
+      "type": "Strength",
+      "muscleGroup": "Shoulders",
+      "equipment": "Resistance Band",
+      "difficulty": "Beginner",
+      "imageUrl": [
+        "/exercises/Shoulder_Press_-_With_Bands/0.jpg",
+        "/exercises/Shoulder_Press_-_With_Bands/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "To begin, stand on an exercise band so that tension begins at arm's length. Grasp the handles and lift them so that the hands are at shoulder height at each side.",
+        "Rotate the wrists so that the palms of your hands are facing forward. Your elbows should be bent, with the upper arms and forearms in line to the torso. This is your starting position.",
+        "As you exhale, lift the handles up until your arms are fully extended overhead."
+      ]
+    },
+    {
+      "id": "speed-band-overhead-triceps",
+      "name": "Speed Band Overhead Triceps",
+      "type": "Strength",
+      "muscleGroup": "Arms",
+      "equipment": "Resistance Band",
+      "difficulty": "Beginner",
+      "imageUrl": [
+        "/exercises/Speed_Band_Overhead_Triceps/0.jpg",
+        "/exercises/Speed_Band_Overhead_Triceps/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "For this exercise anchor a band to the ground. We used an incline bench and anchored the band to the base, standing over the bench. Alternatively, this could be performed standing on the band.",
+        "To begin, pull the band behind your head, holding it with a pronated grip and your elbows up. This will be your starting position.",
+        "To perform the movement, extend through the elbow to to straighten your arms, ensuring that you keep your upper arm in place.",
+        "Pause, and then return to the starting position."
+      ]
+    },
+    {
+      "id": "squats---with-bands",
+      "name": "Squats - With Bands",
+      "type": "Strength",
+      "muscleGroup": "Legs",
+      "equipment": "Resistance Band",
+      "difficulty": "Beginner",
+      "imageUrl": [
+        "/exercises/Squats_-_With_Bands/0.jpg",
+        "/exercises/Squats_-_With_Bands/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "To start out, make sure that the exercise band is at an even split between both the left and right side of the body. To do this, use your hands to grab both sides of the band and place both feet in the middle of the band. Your feet should be shoulder width apart from each other.",
+        "When holding the bands, they should be the same height on each side. You should be using a pronated grip (palms facing forward) and have the handles of the bands next to your face for this exercise. This is the starting position.",
+        "Slowly start to bend the knees and lower the legs so that your thighs are parallel to the floor while exhaling.",
+        "Use the heel of your feet to push your body up to the starting position as you exhale.",
+        "Repeat for the recommended amount of repetitions."
+      ]
+    },
+    {
+      "id": "upright-row---with-bands",
+      "name": "Upright Row - With Bands",
+      "type": "Strength",
+      "muscleGroup": "Back",
+      "equipment": "Resistance Band",
+      "difficulty": "Beginner",
+      "imageUrl": [
+        "/exercises/Upright_Row_-_With_Bands/0.jpg",
+        "/exercises/Upright_Row_-_With_Bands/1.jpg"
+      ],
+      "executionType": "reps",
+      "instructions": [
+        "To begin, stand on an exercise band so that tension begins at arm's length. Grasp the handles using a pronated (palms facing your thighs) grip that is slightly less than shoulder width. The handles should be resting on top of your thighs. Your arms should be extended with a slight bend at the elbows and your back should be straight. This will be your starting position.",
+        "Use your side shoulders to lift the handles as you exhale. The handles should be close to the body as you move them up. Continue to lift the handles until they nearly touches your chin. Tip: Your elbows should drive the motion. As you lift the handles, your elbows should always be higher than your forearms. Also, keep your torso stationary and pause for a second at the top of the movement.",
+        "Lower the handles back down slowly to the starting position. Inhale as you perform this portion of the movement.",
+        "Repeat for the recommended amount of repetitions."
+      ]
     }
   ]
 }

@@ -30,7 +30,7 @@ const mapEquipmentToTarget = (sourceEquipment?: string): string => {
     "kettlebells": "Kettlebell",
     "machine": "Machine",
     "cable": "Machine", 
-    "pull up bar": "Pull Up Bar"
+    "pull-up bar": "Pull-Up Bar"
   };
 
   const normalizedSource = sourceEquipment.toLowerCase().trim();

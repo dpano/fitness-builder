@@ -373,31 +373,26 @@
     "id": "Alternating_Deltoid_Raise"
   },
   {
+    "id": "Alternating_Floor_Press",
     "name": "Alternating Floor Press",
-    "force": "push",
-    "level": "beginner",
-    "mechanic": "compound",
+    "category": "strength",
     "equipment": "kettlebells",
+    "level": "beginner",
+    "force": "push",
     "primaryMuscles": [
       "chest"
     ],
-    "secondaryMuscles": [
-      "abdominals",
-      "shoulders",
-      "triceps"
-    ],
+    "executionType": "reps",
     "instructions": [
       "Lie on the floor with two kettlebells next to your shoulders.",
       "Position one in place on your chest and then the other, gripping the kettlebells on the handle with the palms facing forward.",
       "Extend both arms, so that the kettlebells are being held above your chest. Lower one kettlebell, bringing it to your chest and turn the wrist in the direction of the locked out kettlebell.",
       "Raise the kettlebell and repeat on the opposite side."
     ],
-    "category": "strength",
     "images": [
       "Alternating_Floor_Press/0.jpg",
       "Alternating_Floor_Press/1.jpg"
-    ],
-    "id": "Alternating_Floor_Press"
+    ]
   },
   {
     "name": "Alternating Hang Clean",
@@ -904,6 +899,7 @@
     "primaryMuscles": [
       "lats"
     ],
+    "executionType": "reps",
     "instructions": [
       "Choke the band around the center of the pullup bar. You can use different bands to provide varying levels of assistance.",
       "Pull the end of the band down, and place one bent knee into the loop, ensuring it won't slip out. Take a medium to wide grip on the bar. This will be your starting position.",
@@ -14486,18 +14482,16 @@
     "id": "Pull_Through"
   },
   {
+    "id": "Pullups",
     "name": "Pullups",
-    "force": "pull",
+    "category": "strength",
+    "equipment": "pull-up bar",
     "level": "beginner",
-    "mechanic": "compound",
-    "equipment": "bodyweight",
+    "force": "pull",
     "primaryMuscles": [
       "lats"
     ],
-    "secondaryMuscles": [
-      "biceps",
-      "middle back"
-    ],
+    "executionType": "reps",
     "instructions": [
       "Grab the pull-up bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than your shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
       "As you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.",
@@ -14505,12 +14499,10 @@
       "After a second on the contracted position, start to inhale and slowly lower your torso back to the starting position when your arms are fully extended and the lats are fully stretched.",
       "Repeat this motion for the prescribed amount of repetitions."
     ],
-    "category": "strength",
     "images": [
       "Pullups/0.jpg",
       "Pullups/1.jpg"
-    ],
-    "id": "Pullups"
+    ]
   },
   {
     "name": "Push-Up Wide",
@@ -15557,29 +15549,25 @@
     "id": "Ring_Dips"
   },
   {
+    "id": "Rocket_Jump",
     "name": "Rocket Jump",
-    "force": "push",
-    "level": "beginner",
-    "mechanic": "compound",
+    "category": "plyometrics",
     "equipment": "bodyweight",
+    "level": "beginner",
+    "force": "push",
     "primaryMuscles": [
       "quadriceps"
     ],
-    "secondaryMuscles": [
-      "calves",
-      "hamstrings"
-    ],
+    "executionType": "reps",
     "instructions": [
       "Begin in a relaxed stance with your feet shoulder width apart and hold your arms close to the body.",
       "To initiate the move, squat down halfway and explode back up as high as possible.",
       "Fully extend your entire body, reaching overhead as far as possible. As you land, absorb your impact through the legs."
     ],
-    "category": "plyometrics",
     "images": [
       "Rocket_Jump/0.jpg",
       "Rocket_Jump/1.jpg"
-    ],
-    "id": "Rocket_Jump"
+    ]
   },
   {
     "name": "Rocking Standing Calf Raise",
@@ -15609,19 +15597,16 @@
     "id": "Rocking_Standing_Calf_Raise"
   },
   {
+    "id": "Rocky_Pull-Ups_Pulldowns",
     "name": "Rocky Pull-Ups/Pulldowns",
-    "force": "pull",
+    "category": "strength",
+    "equipment": "pull-up bar",
     "level": "intermediate",
-    "mechanic": "compound",
-    "equipment": "other",
+    "force": "pull",
     "primaryMuscles": [
       "lats"
     ],
-    "secondaryMuscles": [
-      "biceps",
-      "middle back",
-      "shoulders"
-    ],
+    "executionType": "reps",
     "instructions": [
       "Grab the pull-up bar with the palms facing forward using a wide grip.",
       "As you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.",
@@ -15630,12 +15615,10 @@
       "Now repeat the same movements as described above except this time your torso will remain straight as you go up and the bar will touch the back of the neck instead of the upper chest. Tip: Use the head to lean forward slightly as it will help you properly execute this portion of the exercise.",
       "Once you have lowered yourself back down to the starting position, repeat the exercise for the prescribed amount of repetitions in your program."
     ],
-    "category": "strength",
     "images": [
       "Rocky_Pull-Ups_Pulldowns/0.jpg",
       "Rocky_Pull-Ups_Pulldowns/1.jpg"
-    ],
-    "id": "Rocky_Pull-Ups_Pulldowns"
+    ]
   },
   {
     "name": "Romanian Deadlift",
@@ -15956,29 +15939,25 @@
     "id": "Sandbag_Load"
   },
   {
+    "id": "Scapular_Pull-Up",
     "name": "Scapular Pull-Up",
-    "force": "pull",
+    "category": "strength",
+    "equipment": "pull-up bar",
     "level": "beginner",
-    "mechanic": "isolation",
-    "equipment": null,
+    "force": "pull",
     "primaryMuscles": [
       "traps"
     ],
-    "secondaryMuscles": [
-      "lats",
-      "middle back"
-    ],
+    "executionType": "reps",
     "instructions": [
       "Take a pronated grip on a pull-up bar.",
       "From a hanging position, raise yourself a few inches without using your arms. Do this by depressing your shoulder girdle in a reverse shrugging motion.",
       "Pause at the completion of the movement, and then slowly return to the starting position before performing more repetitions."
     ],
-    "category": "strength",
     "images": [
       "Scapular_Pull-Up/0.jpg",
       "Scapular_Pull-Up/1.jpg"
-    ],
-    "id": "Scapular_Pull-Up"
+    ]
   },
   {
     "name": "Scissor Kick",
@@ -22234,19 +22213,16 @@
     "id": "Wide-Grip_Pulldown_Behind_The_Neck"
   },
   {
+    "id": "Wide-Grip_Rear_Pull-Up",
     "name": "Wide-Grip Rear Pull-Up",
-    "force": "pull",
+    "category": "strength",
+    "equipment": "pull-up bar",
     "level": "intermediate",
-    "mechanic": "compound",
-    "equipment": "bodyweight",
+    "force": "pull",
     "primaryMuscles": [
       "lats"
     ],
-    "secondaryMuscles": [
-      "biceps",
-      "middle back",
-      "shoulders"
-    ],
+    "executionType": "reps",
     "instructions": [
       "Grab the pull-up bar with the palms facing forward using a wide grip.",
       "As you have both arms extended in front of you holding the bar, bring your torso forward and head so that there is an imaginary line from the pull-up bar to the back of your neck. This is your starting position.",
@@ -22254,12 +22230,10 @@
       "After a second on the contracted position, start to inhale and slowly lower your torso back to the starting position when your arms are fully extended and the lats are fully stretched.",
       "Repeat this motion for the prescribed amount of repetitions."
     ],
-    "category": "strength",
     "images": [
       "Wide-Grip_Rear_Pull-Up/0.jpg",
       "Wide-Grip_Rear_Pull-Up/1.jpg"
-    ],
-    "id": "Wide-Grip_Rear_Pull-Up"
+    ]
   },
   {
     "name": "Wide-Grip Standing Barbell Curl",
