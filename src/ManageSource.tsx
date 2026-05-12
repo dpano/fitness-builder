@@ -73,9 +73,10 @@ function ManageSource() {
   const [selectedLevel, setSelectedLevel] = useState('');
   const [selectedEquipment, setSelectedEquipment] = useState('');
   const [selectedForce, setSelectedForce] = useState('');
-  
-  // --- NEW: Target Status Filter State ---
   const [targetFilter, setTargetFilter] = useState(''); 
+  
+  // --- NEW: Dropdown State ---
+  const [coachNoteFilter, setCoachNoteFilter] = useState('');
   
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
 
@@ -139,16 +140,21 @@ function ManageSource() {
       const matchesEquipment = selectedEquipment === '' || exercise.equipment === selectedEquipment;
       const matchesForce = selectedForce === '' || exercise.force === selectedForce;
       
-      // --- NEW: Target Status Logic ---
       const targetFormatId = exercise.id.toLowerCase().replace(/_/g, '-');
       const isInTarget = targetIds.has(targetFormatId);
       const matchesTargetStatus = targetFilter === '' || 
                                   (targetFilter === 'in_target' && isInTarget) || 
                                   (targetFilter === 'not_in_target' && !isInTarget);
 
-      return matchesSearch && matchesMuscle && matchesLevel && matchesEquipment && matchesForce && matchesTargetStatus;
+      // --- NEW: Dropdown Filter Logic ---
+      const hasNote = exercise.coachNote && exercise.coachNote.trim().length > 0;
+      const matchesCoachNote = coachNoteFilter === '' || 
+                               (coachNoteFilter === 'with_note' && hasNote) || 
+                               (coachNoteFilter === 'without_note' && !hasNote);
+
+      return matchesSearch && matchesMuscle && matchesLevel && matchesEquipment && matchesForce && matchesTargetStatus && matchesCoachNote;
     });
-  }, [exercises, searchTerm, selectedMuscle, selectedLevel, selectedEquipment, selectedForce, targetFilter, targetIds]);
+  }, [exercises, searchTerm, selectedMuscle, selectedLevel, selectedEquipment, selectedForce, targetFilter, targetIds, coachNoteFilter]);
 
   const toggleSelection = (id: string) => {
     const newSelectedIds = new Set(selectedIds);
@@ -157,7 +163,6 @@ function ManageSource() {
     setSelectedIds(newSelectedIds);
   };
 
-  // --- NEW: Select All Filtered Logic ---
   const handleSelectAllFiltered = () => {
     const filteredIds = filteredExercises.map(ex => ex.id);
     const areAllSelected = filteredIds.every(id => selectedIds.has(id));
@@ -165,10 +170,8 @@ function ManageSource() {
     const newSelectedIds = new Set(selectedIds);
     
     if (areAllSelected) {
-      // Deselect all currently filtered items
       filteredIds.forEach(id => newSelectedIds.delete(id));
     } else {
-      // Select all currently filtered items
       filteredIds.forEach(id => newSelectedIds.add(id));
     }
     
@@ -357,7 +360,6 @@ function ManageSource() {
     });
   }, [filteredExercises, targetIds, selectedIds]);
 
-  // Check if all filtered are selected for the button state
   const areAllFilteredSelected = filteredExercises.length > 0 && filteredExercises.every(ex => selectedIds.has(ex.id));
 
   return (
@@ -387,11 +389,17 @@ function ManageSource() {
           <option value="">All Equipment</option>
           {filterOptions.equipments.map(eq => <option key={eq} value={eq}>{eq}</option>)}
         </select>
-        {/* --- NEW: Target Status Dropdown --- */}
         <select value={targetFilter} onChange={(e) => setTargetFilter(e.target.value)} style={{ padding: '8px' }}>
           <option value="">All Sync Statuses</option>
           <option value="in_target">In Target 🎯</option>
           <option value="not_in_target">Not In Target</option>
+        </select>
+        
+        {/* --- NEW: Dropdown for Coach Notes --- */}
+        <select value={coachNoteFilter} onChange={(e) => setCoachNoteFilter(e.target.value)} style={{ padding: '8px' }}>
+          <option value="">All Coach Notes</option>
+          <option value="with_note">With Coach Note 📝</option>
+          <option value="without_note">Without Coach Note</option>
         </select>
       </div>
 
@@ -399,7 +407,6 @@ function ManageSource() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
           <h3 style={{ margin: 0 }}>Current Exercises ({filteredExercises.length})</h3>
           
-          {/* --- NEW: Select All Filtered Button --- */}
           {filteredExercises.length > 0 && (
             <button 
               onClick={handleSelectAllFiltered}

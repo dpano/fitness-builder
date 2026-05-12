@@ -1,5 +1,5 @@
 {
-  "version": "1.5",
+  "version": "2.0",
   "exercises": [
     {
       "id": "arm-circles",
@@ -421,7 +421,8 @@
         "/exercises/Side_Laterals_to_Front_Raise/0.jpg",
         "/exercises/Side_Laterals_to_Front_Raise/1.jpg"
       ],
-      "executionType": "Reps"
+      "executionType": "Reps",
+      "coachNote": "Keep the movement controlled and deliberate, avoiding any swinging to isolate your shoulders."
     },
     {
       "id": "dumbbell-goblet-squat",
@@ -439,7 +440,8 @@
         "/exercises/Goblet_Squat/0.jpg",
         "/exercises/Goblet_Squat/1.jpg"
       ],
-      "executionType": "Reps"
+      "executionType": "Reps",
+      "coachNote": "Drive through your heels and keep your chest upright, allowing your elbows to track inside your knees."
     },
     {
       "id": "dumbbell-hammer-curl",
@@ -457,7 +459,8 @@
         "/exercises/Alternate_Hammer_Curl/0.jpg",
         "/exercises/Alternate_Hammer_Curl/1.jpg"
       ],
-      "executionType": "Reps"
+      "executionType": "Reps",
+      "coachNote": "Keep your elbows pinned to your sides and focus on a strong, controlled squeeze in your forearms and biceps."
     },
     {
       "id": "dumbbell-lateral-raise",
@@ -475,7 +478,8 @@
         "/exercises/Side_Lateral_Raise/0.jpg",
         "/exercises/Side_Lateral_Raise/1.jpg"
       ],
-      "executionType": "Reps"
+      "executionType": "Reps",
+      "coachNote": "Lead with your elbows and raise the dumbbells only to shoulder height, maintaining tension in your deltoids."
     },
     {
       "id": "dumbbell-lunges",
@@ -521,7 +525,8 @@
         "/exercises/Dumbbell_Shoulder_Press/0.jpg",
         "/exercises/Dumbbell_Shoulder_Press/1.jpg"
       ],
-      "executionType": "Reps"
+      "executionType": "Reps",
+      "coachNote": "Press the dumbbells straight overhead with conviction, exhaling as you drive upwards and keeping your core tight."
     },
     {
       "id": "dumbbell-row",
@@ -539,7 +544,8 @@
         "/exercises/Bent_Over_Two-Dumbbell_Row/0.jpg",
         "/exercises/Bent_Over_Two-Dumbbell_Row/1.jpg"
       ],
-      "executionType": "Reps"
+      "executionType": "Reps",
+      "coachNote": "Pull the dumbbell towards your hip, squeezing your shoulder blade at the top to fully engage your back muscles."
     },
     {
       "id": "dumbbell-russian-twist",
@@ -557,7 +563,8 @@
         "/exercises/Russian_Twist/0.jpg",
         "/exercises/Russian_Twist/1.jpg"
       ],
-      "executionType": "Reps"
+      "executionType": "Reps",
+      "coachNote": "Rotate from your torso, not just your arms, keeping your core engaged and feet stable for an effective twist."
     },
     {
       "id": "dumbbell-skull-crushers",
@@ -574,7 +581,8 @@
       "imageUrl": [
         "/exercises/Dumbbell_Skull_Crushers/0.jpg"
       ],
-      "executionType": "Reps"
+      "executionType": "Reps",
+      "coachNote": "Keep your elbows pointed towards the ceiling and control the weight's descent carefully to protect your joints."
     },
     {
       "id": "dumbbell-step-ups",
@@ -619,7 +627,8 @@
       "imageUrl": [
         "/exercises/Dumbbell_Swings/0.webp"
       ],
-      "executionType": "Reps"
+      "executionType": "Reps",
+      "coachNote": "Power the swing with your hips and glutes, allowing the dumbbell to float, not be lifted, with your arms."
     },
     {
       "id": "dumbbell-thrusters",
@@ -636,7 +645,8 @@
       "imageUrl": [
         "/exercises/Dumbbell_Thrusters/0.jpg"
       ],
-      "executionType": "Reps"
+      "executionType": "Reps",
+      "coachNote": "Explode from the bottom of your squat directly into an overhead press, using your leg drive for momentum."
     },
     {
       "id": "dumbbell-triceps-extension",
@@ -654,7 +664,8 @@
         "/exercises/Decline_Dumbbell_Triceps_Extension/0.jpg",
         "/exercises/Decline_Dumbbell_Triceps_Extension/1.jpg"
       ],
-      "executionType": "Reps"
+      "executionType": "Reps",
+      "coachNote": "Focus on isolating the triceps and maintaining a strong mind-muscle connection as you extend your arms."
     },
     {
       "id": "flutter-kicks",
@@ -699,7 +710,8 @@
         "/exercises/Bodyweight_Walking_Lunge/0.jpg",
         "/exercises/Bodyweight_Walking_Lunge/1.jpg"
       ],
-      "executionType": "Reps"
+      "executionType": "Reps",
+      "coachNote": "Step forward with control, ensuring your front knee stays directly over your ankle and your core remains stable."
     },
     {
       "id": "glute-bridge",
@@ -717,7 +729,8 @@
         "/exercises/Barbell_Glute_Bridge/0.jpg",
         "/exercises/Barbell_Glute_Bridge/1.jpg"
       ],
-      "executionType": "Reps"
+      "executionType": "Reps",
+      "coachNote": "Drive through your heels and squeeze your glutes at the top, lifting your hips until your body forms a straight line."
     },
     {
       "id": "hamstring-stretch",
@@ -757,7 +770,8 @@
         "/exercises/Hops_On_The_Spot/0.png",
         "/exercises/Hops_On_The_Spot/1.png"
       ],
-      "executionType": "Reps"
+      "executionType": "Reps",
+      "coachNote": "Stay light on the balls of your feet and keep your movements quick and bouncy to maintain intensity."
     },
     {
       "id": "jumping-jacks",
@@ -774,7 +788,8 @@
         "/exercises/Star_Jump/0.jpg",
         "/exercises/Star_Jump/1.jpg"
       ],
-      "executionType": "Time"
+      "executionType": "Time",
+      "coachNote": "Maintain a steady rhythm and focus on controlled, full-body coordination, breathing consistently."
     },
     {
       "id": "knee-to-chest",
@@ -792,7 +807,8 @@
         "/exercises/One_Knee_To_Chest/0.jpg",
         "/exercises/One_Knee_To_Chest/1.jpg"
       ],
-      "executionType": "Time"
+      "executionType": "Time",
+      "coachNote": "Gently pull your knee towards your chest, using your breath to deepen the stretch and release tension."
     },
     {
       "id": "leg-raises",
@@ -809,7 +825,8 @@
       ],
       "imageUrl": [
         "/exercises/leg-raises/1777825961024_0.jpg"
-      ]
+      ],
+      "coachNote": "Keep your lower back pressed firmly into the ground throughout the movement to protect your spine and engage your core."
     },
     {
       "id": "leg-swings",
@@ -827,7 +844,8 @@
         "/exercises/Front_Leg_Raises/0.jpg",
         "/exercises/Front_Leg_Raises/1.jpg"
       ],
-      "executionType": "Time"
+      "executionType": "Time",
+      "coachNote": "Use smooth, controlled motions to gently warm up your hips and improve your range of motion."
     },
     {
       "id": "mountain-climbers",
@@ -868,7 +886,8 @@
       "imageUrl": [
         "/exercises/Neck_Rotations/0.jpg"
       ],
-      "executionType": "Reps"
+      "executionType": "Reps",
+      "coachNote": "Move slowly and gently, listening to your body to release any stiffness in your neck."
     },
     {
       "id": "neck-tilts",
@@ -885,7 +904,8 @@
         "/exercises/Side_Neck_Stretch/0.jpg",
         "/exercises/Side_Neck_Stretch/1.jpg"
       ],
-      "executionType": "Reps"
+      "executionType": "Reps",
+      "coachNote": "Perform these tilts with care, feeling a gentle stretch without forcing any movement."
     },
     {
       "id": "pike-push-up",
@@ -902,7 +922,8 @@
       "imageUrl": [
         "/exercises/Pike_Pushup/0.jpg"
       ],
-      "executionType": "Reps"
+      "executionType": "Reps",
+      "coachNote": "Focus on driving through your shoulders and keeping your core engaged to lift your body with control."
     },
     {
       "id": "plank",
@@ -942,7 +963,8 @@
         "/exercises/Pushups/0.jpg",
         "/exercises/Pushups/1.jpg"
       ],
-      "executionType": "Reps"
+      "executionType": "Reps",
+      "coachNote": "Keep your body in a straight line from head to heels, engaging your core and squeezing your glutes."
     },
     {
       "id": "reverse-lunge",
@@ -960,7 +982,8 @@
         "/exercises/Crossover_Reverse_Lunge/0.jpg",
         "/exercises/Crossover_Reverse_Lunge/1.jpg"
       ],
-      "executionType": "Reps"
+      "executionType": "Reps",
+      "coachNote": "Step directly back with control, maintaining balance and keeping your front knee stable over your ankle."
     },
     {
       "id": "shoulder-rotations",
@@ -977,7 +1000,8 @@
         "/exercises/Shoulder_Circles/0.jpg",
         "/exercises/Shoulder_Circles/1.jpg"
       ],
-      "executionType": "Reps"
+      "executionType": "Reps",
+      "coachNote": "Perform smooth, deliberate circles to warm up your shoulder joints and improve mobility."
     },
     {
       "id": "side-plank",
@@ -994,7 +1018,8 @@
       "imageUrl": [
         "/exercises/Side_Plank/0.jpg"
       ],
-      "executionType": "Time"
+      "executionType": "Time",
+      "coachNote": "Maintain a rigid straight line from your head to your heels, powerfully engaging your obliques for stability."
     },
     {
       "id": "side-to-side-hops",
@@ -1011,7 +1036,8 @@
         "/exercises/Lateral_Cone_Hops/0.jpg",
         "/exercises/Lateral_Cone_Hops/1.jpg"
       ],
-      "executionType": "Reps"
+      "executionType": "Reps",
+      "coachNote": "Stay light on your feet and focus on quick, agile movements, landing softly to protect your joints."
     },
     {
       "id": "single-hip-rotations",
@@ -1029,7 +1055,8 @@
         "/exercises/Standing_Hip_Circles/0.jpg",
         "/exercises/Standing_Hip_Circles/1.jpg"
       ],
-      "executionType": "Reps"
+      "executionType": "Reps",
+      "coachNote": "Isolate the movement to your hip joint, focusing on a fluid, controlled rotation to enhance mobility."
     },
     {
       "id": "single-leg-glute-bridge",
@@ -1073,7 +1100,8 @@
         "/exercises/Single-Leg_Hop_Progression/0.jpg",
         "/exercises/Single-Leg_Hop_Progression/1.jpg"
       ],
-      "executionType": "Reps"
+      "executionType": "Reps",
+      "coachNote": "Focus on stability and controlled landings to strengthen your ankle and leg stabilizing muscles."
     },
     {
       "id": "standing-quad-stretch",
@@ -1091,7 +1119,8 @@
         "/exercises/Quad_Stretch/0.jpg",
         "/exercises/Quad_Stretch/1.jpg"
       ],
-      "executionType": "Time"
+      "executionType": "Time",
+      "coachNote": "Gently pull your heel towards your glute, keeping your knees together and feeling the stretch along the front of your thigh."
     },
     {
       "id": "superman",
@@ -1135,7 +1164,8 @@
         "/exercises/Torso_Rotation/0.jpg",
         "/exercises/Torso_Rotation/1.jpg"
       ],
-      "executionType": "Reps"
+      "executionType": "Reps",
+      "coachNote": "Control the rotation from your core, avoiding momentum and focusing on a gentle stretch through your mid-back."
     },
     {
       "id": "wide-grip-push-up",
@@ -1152,7 +1182,8 @@
         "/exercises/Push-Up_Wide/0.jpg",
         "/exercises/Push-Up_Wide/1.jpg"
       ],
-      "executionType": "Reps"
+      "executionType": "Reps",
+      "coachNote": "Lower with control to feel a deep stretch in your chest, then powerfully push back up from the floor."
     },
     {
       "id": "air-bike",

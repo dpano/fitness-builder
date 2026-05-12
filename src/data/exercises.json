@@ -21,7 +21,8 @@
       "3_4_Sit-Up/0.jpg",
       "3_4_Sit-Up/1.jpg"
     ],
-    "id": "3_4_Sit-Up"
+    "id": "3_4_Sit-Up",
+    "coachNote": "Focus on controlled movement and really squeeze your abs at the top for a powerful contraction!"
   },
   {
     "name": "90/90 Hamstring",
@@ -191,7 +192,8 @@
       "Air_Bike/0.jpg",
       "Air_Bike/1.jpg"
     ],
-    "id": "Air_Bike"
+    "id": "Air_Bike",
+    "coachNote": "Focus on bringing your elbow towards the opposite knee with control, maintaining a steady pace and keeping your lower back pressed into the floor to truly engage your core."
   },
   {
     "name": "All Fours Quad Stretch",
@@ -215,7 +217,8 @@
       "All_Fours_Quad_Stretch/0.jpg",
       "All_Fours_Quad_Stretch/1.jpg"
     ],
-    "id": "All_Fours_Quad_Stretch"
+    "id": "All_Fours_Quad_Stretch",
+    "coachNote": "Breathe deeply into the stretch, allowing your quad to gently lengthen with each exhale."
   },
   {
     "name": "Alternate Hammer Curl",
@@ -242,7 +245,8 @@
       "Alternate_Hammer_Curl/0.jpg",
       "Alternate_Hammer_Curl/1.jpg"
     ],
-    "id": "Alternate_Hammer_Curl"
+    "id": "Alternate_Hammer_Curl",
+    "coachNote": "Keep your elbow tucked in and focus on a controlled curl, really squeezing the bicep and brachialis at the top."
   },
   {
     "name": "Alternate Heel Touchers",
@@ -266,7 +270,8 @@
       "Alternate_Heel_Touchers/0.jpg",
       "Alternate_Heel_Touchers/1.jpg"
     ],
-    "id": "Alternate_Heel_Touchers"
+    "id": "Alternate_Heel_Touchers",
+    "coachNote": "Engage your obliques by reaching towards your heel with each side, keeping your core tight and neck relaxed."
   },
   {
     "name": "Alternate Incline Dumbbell Curl",
@@ -614,7 +619,8 @@
       "Arm_Circles/0.jpg",
       "Arm_Circles/1.jpg"
     ],
-    "id": "Arm_Circles"
+    "id": "Arm_Circles",
+    "coachNote": "Maintain a smooth, controlled motion, focusing on the rotation from your shoulders rather than swinging your arms."
   },
   {
     "name": "Arnold Dumbbell Press",
@@ -664,7 +670,8 @@
       "Around_The_Worlds/0.jpg",
       "Around_The_Worlds/1.jpg"
     ],
-    "id": "Around_The_Worlds"
+    "id": "Around_The_Worlds",
+    "coachNote": "Control the eccentric phase as you lower the dumbbells to fully stretch and engage your chest muscles."
   },
   {
     "name": "Atlas Stone Trainer",
@@ -785,7 +792,8 @@
       "Back_Flyes_-_With_Bands/0.jpg",
       "Back_Flyes_-_With_Bands/1.jpg"
     ],
-    "id": "Back_Flyes_-_With_Bands"
+    "id": "Back_Flyes_-_With_Bands",
+    "coachNote": "Initiate the movement by squeezing your shoulder blades together, keeping your arms slightly bent and core engaged."
   },
   {
     "name": "Backward Drag",
@@ -909,7 +917,8 @@
     "images": [
       "Band_Assisted_Pull-Up/0.jpg",
       "Band_Assisted_Pull-Up/1.jpg"
-    ]
+    ],
+    "coachNote": "Even with assistance, focus on pulling with your lats and controlling the descent, aiming for a full range of motion."
   },
   {
     "name": "Band Good Morning",
@@ -934,7 +943,8 @@
       "Band_Good_Morning/0.jpg",
       "Band_Good_Morning/1.jpg"
     ],
-    "id": "Band_Good_Morning"
+    "id": "Band_Good_Morning",
+    "coachNote": "Hinge at your hips, keeping a long, flat back, and feel the stretch in your hamstrings before returning to the start."
   },
   {
     "name": "Band Good Morning (Pull Through)",
@@ -959,7 +969,8 @@
       "Band_Good_Morning_Pull_Through/0.jpg",
       "Band_Good_Morning_Pull_Through/1.jpg"
     ],
-    "id": "Band_Good_Morning_Pull_Through"
+    "id": "Band_Good_Morning_Pull_Through",
+    "coachNote": "Explosively drive your hips forward to engage your glutes, ensuring your lower back remains stable throughout the movement."
   },
   {
     "name": "Band Hip Adductions",
@@ -984,7 +995,8 @@
       "Band_Hip_Adductions/0.jpg",
       "Band_Hip_Adductions/1.jpg"
     ],
-    "id": "Band_Hip_Adductions"
+    "id": "Band_Hip_Adductions",
+    "coachNote": "Focus on squeezing your inner thigh to pull the band, controlling the movement both on the way in and out."
   },
   {
     "name": "Band Pull Apart",
@@ -1010,7 +1022,8 @@
       "Band_Pull_Apart/0.jpg",
       "Band_Pull_Apart/1.jpg"
     ],
-    "id": "Band_Pull_Apart"
+    "id": "Band_Pull_Apart",
+    "coachNote": "Keep your core tight and think about pulling the band apart by retracting your shoulder blades, activating your upper back."
   },
   {
     "name": "Band Skull Crusher",
@@ -1032,7 +1045,8 @@
       "Band_Skull_Crusher/0.jpg",
       "Band_Skull_Crusher/1.jpg"
     ],
-    "id": "Band_Skull_Crusher"
+    "id": "Band_Skull_Crusher",
+    "coachNote": "Keep your elbows pointing forward and stable, focusing on a deep stretch in the triceps at the bottom and a powerful contraction at the top."
   },
   {
     "name": "Barbell Ab Rollout",
@@ -1919,7 +1933,8 @@
       "Bench_Press_-_With_Bands/0.jpg",
       "Bench_Press_-_With_Bands/1.jpg"
     ],
-    "id": "Bench_Press_-_With_Bands"
+    "id": "Bench_Press_-_With_Bands",
+    "coachNote": "Focus on driving through your heels and exploding upward against the band resistance for powerful chest activation."
   },
   {
     "name": "Bench Press with Chains",
@@ -2055,7 +2070,8 @@
       "Bent-Knee_Hip_Raise/0.jpg",
       "Bent-Knee_Hip_Raise/1.jpg"
     ],
-    "id": "Bent-Knee_Hip_Raise"
+    "id": "Bent-Knee_Hip_Raise",
+    "coachNote": "Lift your hips by engaging your lower abdominals, not swinging your legs, and slowly lower with control."
   },
   {
     "name": "Bent Over Barbell Row",
@@ -2377,7 +2393,8 @@
       "Body-Up/0.jpg",
       "Body-Up/1.jpg"
     ],
-    "id": "Body-Up"
+    "id": "Body-Up",
+    "coachNote": "Focus on driving through your triceps and maintaining core stability as you press your body upwards."
   },
   {
     "name": "Body Tricep Press",
@@ -2479,7 +2496,8 @@
       "Bodyweight_Squat/0.jpg",
       "Bodyweight_Squat/1.jpg"
     ],
-    "id": "Bodyweight_Squat"
+    "id": "Bodyweight_Squat",
+    "coachNote": "Keep your chest up and drive through your heels, envisioning sitting back into a chair to protect your knees and engage your glutes."
   },
   {
     "name": "Bodyweight Walking Lunge",
@@ -3573,7 +3591,8 @@
       "Calf_Raises_-_With_Bands/0.jpg",
       "Calf_Raises_-_With_Bands/1.jpg"
     ],
-    "id": "Calf_Raises_-_With_Bands"
+    "id": "Calf_Raises_-_With_Bands",
+    "coachNote": "Achieve a full range of motion by lowering your heels as much as possible, then powerfully rising onto your toes and squeezing your calves."
   },
   {
     "name": "Calf Stretch Elbows Against Wall",
@@ -4097,7 +4116,8 @@
       "Childs_Pose/0.jpg",
       "Childs_Pose/1.jpg"
     ],
-    "id": "Childs_Pose"
+    "id": "Childs_Pose",
+    "coachNote": "Relax into this restorative pose, focusing on deep, calming breaths to release tension in your lower back and hips."
   },
   {
     "name": "Chin-Up",
@@ -4762,7 +4782,8 @@
       "Cross_Body_Hammer_Curl/0.jpg",
       "Cross_Body_Hammer_Curl/1.jpg"
     ],
-    "id": "Cross_Body_Hammer_Curl"
+    "id": "Cross_Body_Hammer_Curl",
+    "coachNote": "Maintain a controlled motion, focusing on the contraction in your biceps and brachialis as you curl across your body."
   },
   {
     "name": "Cross Over - With Bands",
@@ -4790,7 +4811,8 @@
       "Cross_Over_-_With_Bands/0.jpg",
       "Cross_Over_-_With_Bands/1.jpg"
     ],
-    "id": "Cross_Over_-_With_Bands"
+    "id": "Cross_Over_-_With_Bands",
+    "coachNote": "Cross your hands strongly at the bottom of the movement to get a complete squeeze in your chest, then control the release."
   },
   {
     "name": "Crossover Reverse Lunge",
@@ -5794,7 +5816,8 @@
       "Dumbbell_Bench_Press/0.jpg",
       "Dumbbell_Bench_Press/1.jpg"
     ],
-    "id": "Dumbbell_Bench_Press"
+    "id": "Dumbbell_Bench_Press",
+    "coachNote": "Lower the dumbbells with control to a comfortable stretch in your chest, then powerfully press them up, keeping your shoulders stable and engaged."
   },
   {
     "name": "Dumbbell Bench Press with Neutral Grip",
@@ -5820,7 +5843,8 @@
       "Dumbbell_Bench_Press_with_Neutral_Grip/0.jpg",
       "Dumbbell_Bench_Press_with_Neutral_Grip/1.jpg"
     ],
-    "id": "Dumbbell_Bench_Press_with_Neutral_Grip"
+    "id": "Dumbbell_Bench_Press_with_Neutral_Grip",
+    "coachNote": "Keep your elbows tucked slightly and press the dumbbells directly up, maintaining that neutral grip for optimal chest and tricep engagement."
   },
   {
     "name": "Dumbbell Bicep Curl",
@@ -5845,7 +5869,8 @@
       "Dumbbell_Bicep_Curl/0.jpg",
       "Dumbbell_Bicep_Curl/1.jpg"
     ],
-    "id": "Dumbbell_Bicep_Curl"
+    "id": "Dumbbell_Bicep_Curl",
+    "coachNote": "Squeeze at the top of each curl and control the eccentric (lowering) phase to maximize bicep growth."
   },
   {
     "name": "Dumbbell Clean",
@@ -5902,7 +5927,8 @@
       "Dumbbell_Floor_Press/0.jpg",
       "Dumbbell_Floor_Press/1.jpg"
     ],
-    "id": "Dumbbell_Floor_Press"
+    "id": "Dumbbell_Floor_Press",
+    "coachNote": "Brace your core and drive through your heels, pressing the dumbbells straight up while keeping your elbows tucked to protect your shoulders and isolate your triceps."
   },
   {
     "name": "Dumbbell Flyes",
@@ -5926,7 +5952,8 @@
       "Dumbbell_Flyes/0.jpg",
       "Dumbbell_Flyes/1.jpg"
     ],
-    "id": "Dumbbell_Flyes"
+    "id": "Dumbbell_Flyes",
+    "coachNote": "Maintain a slight bend in your elbows and open your chest wide, feeling the stretch across your pecs at the bottom of the movement."
   },
   {
     "name": "Dumbbell Incline Row",
@@ -6007,7 +6034,8 @@
       "Dumbbell_Lunges/0.jpg",
       "Dumbbell_Lunges/1.jpg"
     ],
-    "id": "Dumbbell_Lunges"
+    "id": "Dumbbell_Lunges",
+    "coachNote": "Step forward with control, keeping your front knee aligned over your ankle and your back knee hovering just above the floor for deep quad and glute work."
   },
   {
     "name": "Dumbbell Lying One-Arm Rear Lateral Raise",
@@ -6362,7 +6390,8 @@
       "Dumbbell_Shoulder_Press/0.jpg",
       "Dumbbell_Shoulder_Press/1.jpg"
     ],
-    "id": "Dumbbell_Shoulder_Press"
+    "id": "Dumbbell_Shoulder_Press",
+    "coachNote": "Press overhead with intention, keeping your core tight and avoiding excessive arching in your back to protect your spine and engage your shoulders fully."
   },
   {
     "name": "Dumbbell Shrug",
@@ -6493,7 +6522,8 @@
       "Dumbbell_Step_Ups/0.jpg",
       "Dumbbell_Step_Ups/1.jpg"
     ],
-    "id": "Dumbbell_Step_Ups"
+    "id": "Dumbbell_Step_Ups",
+    "coachNote": "Drive through the heel of your stepping foot, focusing on controlling the descent to build powerful leg strength and stability."
   },
   {
     "name": "Dumbbell Tricep Extension -Pronated Grip",
@@ -6880,7 +6910,8 @@
       "External_Rotation_with_Band/0.jpg",
       "External_Rotation_with_Band/1.jpg"
     ],
-    "id": "External_Rotation_with_Band"
+    "id": "External_Rotation_with_Band",
+    "coachNote": "Keep your elbow tucked and initiate the movement from your shoulder, focusing on slow and controlled rotation to strengthen your rotator cuff."
   },
   {
     "name": "External Rotation with Cable",
@@ -7206,7 +7237,8 @@
       "Flutter_Kicks/0.jpg",
       "Flutter_Kicks/1.jpg"
     ],
-    "id": "Flutter_Kicks"
+    "id": "Flutter_Kicks",
+    "coachNote": "Keep your lower back pressed into the floor and perform small, controlled kicks, breathing deeply to engage your core effectively."
   },
   {
     "name": "Foot-SMR",
@@ -7312,7 +7344,8 @@
       "Freehand_Jump_Squat/0.jpg",
       "Freehand_Jump_Squat/1.jpg"
     ],
-    "id": "Freehand_Jump_Squat"
+    "id": "Freehand_Jump_Squat",
+    "coachNote": "Explode powerfully through your heels to maximize vertical height, and remember to land softly with bent knees to absorb impact."
   },
   {
     "name": "Frog Hops",
@@ -7527,7 +7560,8 @@
       "Front_Dumbbell_Raise/0.jpg",
       "Front_Dumbbell_Raise/1.jpg"
     ],
-    "id": "Front_Dumbbell_Raise"
+    "id": "Front_Dumbbell_Raise",
+    "coachNote": "Control the raise and lower, avoiding momentum, to really isolate your front deltoids and build defined shoulders."
   },
   {
     "name": "Front Incline Dumbbell Raise",
@@ -7950,7 +7984,8 @@
       "Groiners/0.jpg",
       "Groiners/1.jpg"
     ],
-    "id": "Groiners"
+    "id": "Groiners",
+    "coachNote": "Push your hips back and maintain a straight spine as you explode forward, stretching your adductors and improving hip mobility."
   },
   {
     "name": "Hack Squat",
@@ -8077,7 +8112,8 @@
       "Hamstring_Stretch/0.jpg",
       "Hamstring_Stretch/1.jpg"
     ],
-    "id": "Hamstring_Stretch"
+    "id": "Hamstring_Stretch",
+    "coachNote": "Gently lean into the stretch from your hips, keeping your back straight and breathing deeply to lengthen those hamstrings effectively."
   },
   {
     "name": "Handstand Push-Ups",
@@ -8429,7 +8465,8 @@
       "Hip_Extension_with_Bands/0.jpg",
       "Hip_Extension_with_Bands/1.jpg"
     ],
-    "id": "Hip_Extension_with_Bands"
+    "id": "Hip_Extension_with_Bands",
+    "coachNote": "Squeeze your glutes powerfully at the top of each extension, focusing on that mind-muscle connection for maximum activation."
   },
   {
     "name": "Hip Flexion with Band",
@@ -8452,7 +8489,8 @@
       "Hip_Flexion_with_Band/0.jpg",
       "Hip_Flexion_with_Band/1.jpg"
     ],
-    "id": "Hip_Flexion_with_Band"
+    "id": "Hip_Flexion_with_Band",
+    "coachNote": "Engage your lower abs and slowly bring your knee towards your chest, controlling the movement against the band for strong hip flexors."
   },
   {
     "name": "Hip Lift with Band",
@@ -8478,7 +8516,8 @@
       "Hip_Lift_with_Band/0.jpg",
       "Hip_Lift_with_Band/1.jpg"
     ],
-    "id": "Hip_Lift_with_Band"
+    "id": "Hip_Lift_with_Band",
+    "coachNote": "Drive through your heels and squeeze your glutes at the top, lifting your hips high while maintaining tension in the band to sculpt and strengthen."
   },
   {
     "name": "Hug A Ball",
@@ -8992,7 +9031,8 @@
       "Incline_Push-Up/0.jpg",
       "Incline_Push-Up/1.jpg"
     ],
-    "id": "Incline_Push-Up"
+    "id": "Incline_Push-Up",
+    "coachNote": "Keep your core tight and your body in a straight line from head to heels, driving through your hands to effectively work your upper chest."
   },
   {
     "name": "Incline Push-Up Close-Grip",
@@ -9195,7 +9235,8 @@
       "Internal_Rotation_with_Band/0.jpg",
       "Internal_Rotation_with_Band/1.jpg"
     ],
-    "id": "Internal_Rotation_with_Band"
+    "id": "Internal_Rotation_with_Band",
+    "coachNote": "Maintain a steady elbow position and focus on a slow, controlled internal rotation to target and strengthen your rotator cuff."
   },
   {
     "name": "Inverted Row",
@@ -9272,7 +9313,8 @@
       "Iron_Cross/0.jpg",
       "Iron_Cross/1.jpg"
     ],
-    "id": "Iron_Cross"
+    "id": "Iron_Cross",
+    "coachNote": "Perform this movement slowly and with control, allowing your body to gently open up and improve shoulder mobility and flexibility."
   },
   {
     "name": "Iron Crosses (stretch)",
@@ -10081,7 +10123,8 @@
       "Knee_Circles/0.jpg",
       "Knee_Circles/1.jpg"
     ],
-    "id": "Knee_Circles"
+    "id": "Knee_Circles",
+    "coachNote": "Move through the full range of motion with controlled circles, gently lubricating your knee joints and improving flexibility."
   },
   {
     "name": "Knee/Hip Raise On Parallel Bars",
@@ -10449,7 +10492,8 @@
       "Lateral_Bound/0.jpg",
       "Lateral_Bound/1.jpg"
     ],
-    "id": "Lateral_Bound"
+    "id": "Lateral_Bound",
+    "coachNote": "Focus on an explosive push-off and a soft, controlled landing to maximize power and absorb impact effectively."
   },
   {
     "name": "Lateral Box Jump",
@@ -10531,7 +10575,8 @@
       "Lateral_Raise_-_With_Bands/0.jpg",
       "Lateral_Raise_-_With_Bands/1.jpg"
     ],
-    "id": "Lateral_Raise_-_With_Bands"
+    "id": "Lateral_Raise_-_With_Bands",
+    "coachNote": "Lead with your elbows and maintain a slight bend, feeling the burn directly in your shoulders as you lift."
   },
   {
     "name": "Latissimus Dorsi-SMR",
@@ -12048,7 +12093,8 @@
       "Monster_Walk/0.jpg",
       "Monster_Walk/1.jpg"
     ],
-    "id": "Monster_Walk"
+    "id": "Monster_Walk",
+    "coachNote": "Keep consistent tension on the band and take small, deliberate steps to truly engage your hip abductors."
   },
   {
     "name": "Mountain Climbers",
@@ -12073,7 +12119,8 @@
       "Mountain_Climbers/0.jpg",
       "Mountain_Climbers/1.jpg"
     ],
-    "id": "Mountain_Climbers"
+    "id": "Mountain_Climbers",
+    "coachNote": "Maintain a strong plank position with a tight core, driving your knees to your chest with controlled speed."
   },
   {
     "name": "Moving Claw Series",
@@ -13923,7 +13970,8 @@
       "Plank/0.jpg",
       "Plank/1.jpg"
     ],
-    "id": "Plank"
+    "id": "Plank",
+    "coachNote": "Engage your entire core, maintain a straight line from head to heels, and breathe deeply to hold strong."
   },
   {
     "name": "Plate Pinch",
@@ -14502,7 +14550,8 @@
     "images": [
       "Pullups/0.jpg",
       "Pullups/1.jpg"
-    ]
+    ],
+    "coachNote": "Initiate the pull by depressing your shoulder blades and squeeze your lats as you bring your chest towards the bar."
   },
   {
     "name": "Push-Up Wide",
@@ -15567,7 +15616,8 @@
     "images": [
       "Rocket_Jump/0.jpg",
       "Rocket_Jump/1.jpg"
-    ]
+    ],
+    "coachNote": "Explode upwards from a deep squat, driving through your heels and fully extending for maximum height."
   },
   {
     "name": "Rocking Standing Calf Raise",
@@ -15618,7 +15668,8 @@
     "images": [
       "Rocky_Pull-Ups_Pulldowns/0.jpg",
       "Rocky_Pull-Ups_Pulldowns/1.jpg"
-    ]
+    ],
+    "coachNote": "Concentrate on a powerful, controlled squeeze at the peak of each rep to intensely work your lats and back."
   },
   {
     "name": "Romanian Deadlift",
@@ -15957,7 +16008,8 @@
     "images": [
       "Scapular_Pull-Up/0.jpg",
       "Scapular_Pull-Up/1.jpg"
-    ]
+    ],
+    "coachNote": "Focus on initiating the movement by depressing and retracting your shoulder blades, feeling the connection in your upper back."
   },
   {
     "name": "Scissor Kick",
@@ -16007,7 +16059,8 @@
       "Scissors_Jump/0.jpg",
       "Scissors_Jump/1.jpg"
     ],
-    "id": "Scissors_Jump"
+    "id": "Scissors_Jump",
+    "coachNote": "Maintain a stable core and land softly with bent knees, quickly alternating your leg positions for agility."
   },
   {
     "name": "Seated Band Hamstring Curl",
@@ -16383,7 +16436,8 @@
     "images": [
       "Seated_Dumbbell_Palms-Down_Wrist_Curl/0.jpg",
       "Seated_Dumbbell_Palms-Down_Wrist_Curl/1.jpg"
-    ]
+    ],
+    "coachNote": "Use a controlled, full range of motion and focus on squeezing your forearms at the top of each curl."
   },
   {
     "id": "Seated_Dumbbell_Palms-Up_Wrist_Curl",
@@ -16407,7 +16461,8 @@
     "images": [
       "Seated_Dumbbell_Palms-Up_Wrist_Curl/0.jpg",
       "Seated_Dumbbell_Palms-Up_Wrist_Curl/1.jpg"
-    ]
+    ],
+    "coachNote": "Keep your forearms supported and focus on a deliberate, strong contraction through the wrist to build forearm strength."
   },
   {
     "name": "Seated Dumbbell Press",
@@ -16504,7 +16559,8 @@
       "Seated_Front_Deltoid/0.jpg",
       "Seated_Front_Deltoid/1.jpg"
     ],
-    "id": "Seated_Front_Deltoid"
+    "id": "Seated_Front_Deltoid",
+    "coachNote": "Control the movement on both the way up and the way down, feeling the steady engagement in your front shoulders."
   },
   {
     "name": "Seated Glute",
@@ -16996,7 +17052,8 @@
       "Shoulder_Press_-_With_Bands/0.jpg",
       "Shoulder_Press_-_With_Bands/1.jpg"
     ],
-    "id": "Shoulder_Press_-_With_Bands"
+    "id": "Shoulder_Press_-_With_Bands",
+    "coachNote": "Drive the bands straight up overhead with control, keeping your core braced and elbows slightly forward."
   },
   {
     "name": "Shoulder Raise",
@@ -17658,7 +17715,8 @@
       "Single_Leg_Glute_Bridge/0.jpg",
       "Single_Leg_Glute_Bridge/1.jpg"
     ],
-    "id": "Single_Leg_Glute_Bridge"
+    "id": "Single_Leg_Glute_Bridge",
+    "coachNote": "Push through your heel and squeeze your glute at the top, maintaining a stable hip alignment throughout the movement."
   },
   {
     "name": "Single Leg Push-off",
@@ -18655,7 +18713,8 @@
       "Speed_Band_Overhead_Triceps/0.jpg",
       "Speed_Band_Overhead_Triceps/1.jpg"
     ],
-    "id": "Speed_Band_Overhead_Triceps"
+    "id": "Speed_Band_Overhead_Triceps",
+    "coachNote": "Keep your elbows close to your head and fully extend your arms, squeezing your triceps hard at the top of each rep."
   },
   {
     "name": "Speed Box Squat",
@@ -18908,7 +18967,8 @@
       "Split_Jump/0.jpg",
       "Split_Jump/1.jpg"
     ],
-    "id": "Split_Jump"
+    "id": "Split_Jump",
+    "coachNote": "Land softly and absorb the impact with your legs, maintaining good balance and core engagement for each rapid change."
   },
   {
     "name": "Split Snatch",
@@ -19142,7 +19202,8 @@
       "Squats_-_With_Bands/0.jpg",
       "Squats_-_With_Bands/1.jpg"
     ],
-    "id": "Squats_-_With_Bands"
+    "id": "Squats_-_With_Bands",
+    "coachNote": "Drive your knees out against the band, keeping your chest up and core tight to maximize glute and quad activation."
   },
   {
     "name": "Stairmaster",
@@ -19886,7 +19947,8 @@
       "Standing_Long_Jump/0.jpg",
       "Standing_Long_Jump/1.jpg"
     ],
-    "id": "Standing_Long_Jump"
+    "id": "Standing_Long_Jump",
+    "coachNote": "Generate power from your hips and legs, swinging your arms forward forcefully for maximum distance on your jump."
   },
   {
     "name": "Standing Low-Pulley Deltoid Raise",
@@ -20340,7 +20402,8 @@
       "Star_Jump/0.jpg",
       "Star_Jump/1.jpg"
     ],
-    "id": "Star_Jump"
+    "id": "Star_Jump",
+    "coachNote": "Explode upwards and outwards with full body extension, reaching for the sky while maintaining a strong core."
   },
   {
     "name": "Step-up with Knee Raise",
@@ -20365,7 +20428,8 @@
       "Step-up_with_Knee_Raise/0.jpg",
       "Step-up_with_Knee_Raise/1.jpg"
     ],
-    "id": "Step-up_with_Knee_Raise"
+    "id": "Step-up_with_Knee_Raise",
+    "coachNote": "Step up with purpose, driving your knee high and squeezing your glute powerfully at the top of the movement."
   },
   {
     "name": "Step Mill",
@@ -20525,7 +20589,8 @@
       "Straight-Arm_Dumbbell_Pullover/0.jpg",
       "Straight-Arm_Dumbbell_Pullover/1.jpg"
     ],
-    "id": "Straight-Arm_Dumbbell_Pullover"
+    "id": "Straight-Arm_Dumbbell_Pullover",
+    "coachNote": "Keep a slight bend in your elbows and really stretch your chest and lats at the bottom of the movement for a deep engagement."
   },
   {
     "name": "Straight-Arm Pulldown",
@@ -20749,7 +20814,8 @@
       "Superman/0.jpg",
       "Superman/1.jpg"
     ],
-    "id": "Superman"
+    "id": "Superman",
+    "coachNote": "Focus on squeezing your glutes and lower back simultaneously, lifting with control, not momentum, to strengthen your posterior chain."
   },
   {
     "name": "Supine Chest Throw",
@@ -21703,7 +21769,8 @@
       "Upright_Row_-_With_Bands/0.jpg",
       "Upright_Row_-_With_Bands/1.jpg"
     ],
-    "id": "Upright_Row_-_With_Bands"
+    "id": "Upright_Row_-_With_Bands",
+    "coachNote": "Lead with your elbows, pulling the band up towards your chin while keeping your core tight and shoulders down."
   },
   {
     "name": "Upward Stretch",
@@ -22233,7 +22300,8 @@
     "images": [
       "Wide-Grip_Rear_Pull-Up/0.jpg",
       "Wide-Grip_Rear_Pull-Up/1.jpg"
-    ]
+    ],
+    "coachNote": "Focus on pulling your chest towards the bar and squeezing your shoulder blades together to maximize lat and upper back engagement."
   },
   {
     "name": "Wide-Grip Standing Barbell Curl",
@@ -22409,7 +22477,8 @@
       "Wrist_Circles/0.jpg",
       "Wrist_Circles/1.jpg"
     ],
-    "id": "Wrist_Circles"
+    "id": "Wrist_Circles",
+    "coachNote": "Perform slow, controlled circles in both directions to improve mobility and gently warm up your wrists."
   },
   {
     "name": "Wrist Roller",

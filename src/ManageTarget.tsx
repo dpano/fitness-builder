@@ -5,11 +5,8 @@ interface TargetExercise {
   name: string;
   type: string;
   muscleGroup: string;
-  
-  // --- NEW: Detailed arrays carried over from Source ---
   primaryMuscles?: string[];
   secondaryMuscles?: string[];
-  
   equipment: string;
   difficulty: string;
   imageUrl: string[];
@@ -37,10 +34,13 @@ function ManageTarget() {
   const [selectedDifficulty, setSelectedDifficulty] = useState('');
   const [selectedEquipment, setSelectedEquipment] = useState('');
   const [selectedType, setSelectedType] = useState('');
+  
+  // --- NEW: Dropdown State ---
+  const [coachNoteFilter, setCoachNoteFilter] = useState('');
 
   const [formData, setFormData] = useState({
     id: '', name: '', type: 'Strength', muscleGroup: 'Full Body', 
-    primaryMuscles: '', secondaryMuscles: '', // <-- Added to form state
+    primaryMuscles: '', secondaryMuscles: '', 
     equipment: 'Bodyweight', difficulty: 'Beginner', executionType: 'Reps', 
     instructions: '', coachNote: '', imageUrl: [] as string[]
   });
@@ -73,15 +73,36 @@ function ManageTarget() {
       const matchesEquipment = selectedEquipment === '' || ex.equipment === selectedEquipment;
       const matchesDifficulty = selectedDifficulty === '' || ex.difficulty === selectedDifficulty;
       const matchesType = selectedType === '' || ex.type === selectedType;
+      
+      // --- NEW: Dropdown Filter Logic ---
+      const hasNote = ex.coachNote && ex.coachNote.trim().length > 0;
+      const matchesCoachNote = coachNoteFilter === '' || 
+                               (coachNoteFilter === 'with_note' && hasNote) || 
+                               (coachNoteFilter === 'without_note' && !hasNote);
 
-      return matchesSearch && matchesMuscle && matchesEquipment && matchesDifficulty && matchesType;
+      return matchesSearch && matchesMuscle && matchesEquipment && matchesDifficulty && matchesType && matchesCoachNote;
     });
-  }, [exercises, searchTerm, selectedMuscle, selectedEquipment, selectedDifficulty, selectedType]);
+  }, [exercises, searchTerm, selectedMuscle, selectedEquipment, selectedDifficulty, selectedType, coachNoteFilter]);
 
   const toggleSelection = (id: string) => {
     const newSelectedIds = new Set(selectedIds);
     if (newSelectedIds.has(id)) newSelectedIds.delete(id);
     else newSelectedIds.add(id);
+    setSelectedIds(newSelectedIds);
+  };
+
+  const handleSelectAllFiltered = () => {
+    const filteredIds = filteredExercises.map(ex => ex.id);
+    const areAllSelected = filteredIds.every(id => selectedIds.has(id));
+
+    const newSelectedIds = new Set(selectedIds);
+    
+    if (areAllSelected) {
+      filteredIds.forEach(id => newSelectedIds.delete(id));
+    } else {
+      filteredIds.forEach(id => newSelectedIds.add(id));
+    }
+    
     setSelectedIds(newSelectedIds);
   };
 
@@ -151,11 +172,8 @@ function ManageTarget() {
     setFormData({
       id: exercise.id, name: exercise.name, type: exercise.type || 'Strength',
       muscleGroup: exercise.muscleGroup || 'Full Body', 
-      
-      // Load existing detailed arrays into comma separated strings for the form
       primaryMuscles: exercise.primaryMuscles ? exercise.primaryMuscles.join(', ') : '',
       secondaryMuscles: exercise.secondaryMuscles ? exercise.secondaryMuscles.join(', ') : '',
-      
       equipment: exercise.equipment || 'Bodyweight', difficulty: exercise.difficulty || 'Beginner', 
       executionType: exercise.executionType || 'Reps',
       instructions: exercise.instructions ? exercise.instructions.join('\n') : '',
@@ -172,10 +190,8 @@ function ManageTarget() {
 
     const exerciseToSave = {
       ...formData,
-      // Parse the comma separated strings back into proper arrays
       primaryMuscles: formData.primaryMuscles.split(',').map(item => item.trim()).filter(Boolean),
       secondaryMuscles: formData.secondaryMuscles.split(',').map(item => item.trim()).filter(Boolean),
-      
       instructions: formData.instructions.split('\n').map(item => item.trim()).filter(Boolean),
       newImages: base64Files,
     };
@@ -233,6 +249,8 @@ function ManageTarget() {
     );
   };
 
+  const areAllFilteredSelected = filteredExercises.length > 0 && filteredExercises.every(ex => selectedIds.has(ex.id));
+
   if (isLoading) return <div style={{ padding: '20px', textAlign: 'center' }}>Loading target library...</div>;
 
   return (
@@ -269,10 +287,29 @@ function ManageTarget() {
           <option value="">All Equipment</option>
           {EQUIPMENT.map(e => <option key={e} value={e}>{e}</option>)}
         </select>
+        
+        {/* --- NEW: Coach Note Dropdown --- */}
+        <select value={coachNoteFilter} onChange={(e) => setCoachNoteFilter(e.target.value)} style={{ padding: '8px' }}>
+          <option value="">All Coach Notes</option>
+          <option value="with_note">With Coach Note 📝</option>
+          <option value="without_note">Without Coach Note</option>
+        </select>
       </div>
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-        <h3 style={{ marginTop: '5px' }}>Exercise List ({filteredExercises.length} matches)</h3>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+          <h3 style={{ margin: 0 }}>Exercise List ({filteredExercises.length} matches)</h3>
+          
+          {filteredExercises.length > 0 && (
+            <button 
+              onClick={handleSelectAllFiltered}
+              style={{ padding: '4px 8px', fontSize: '0.85em', backgroundColor: areAllFilteredSelected ? '#e0e0e0' : '#4CAF50', color: areAllFilteredSelected ? '#333' : 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}
+            >
+              {areAllFilteredSelected ? 'Deselect All' : 'Select All Filtered'}
+            </button>
+          )}
+        </div>
+
         <button 
           onClick={handleGenerateAINotes} disabled={selectedIds.size === 0 || isGeneratingAI}
           style={{ padding: '8px 15px', backgroundColor: selectedIds.size > 0 ? '#673ab7' : '#ccc', color: 'white', border: 'none', borderRadius: '4px', cursor: selectedIds.size > 0 ? 'pointer' : 'not-allowed' }}
@@ -295,13 +332,10 @@ function ManageTarget() {
                     <span style={{ marginRight: '10px' }}>⭐ {exercise.difficulty}</span>
                     <span>🔄 {exercise.type}</span>
                   </div>
-                  
-                  {/* --- NEW: Display detailed arrays underneath the broad group --- */}
                   <div style={{ fontSize: '0.85em', color: '#555', marginTop: '4px' }}>
                      Primary: {exercise.primaryMuscles?.join(', ') || 'N/A'} 
                      {exercise.secondaryMuscles && exercise.secondaryMuscles.length > 0 && ` | Secondary: ${exercise.secondaryMuscles.join(', ')}`}
                   </div>
-
                   {exercise.coachNote && (
                     <div style={{ marginTop: '8px', fontSize: '0.9em', color: '#4a148c', backgroundColor: '#f3e5f5', padding: '6px 10px', borderRadius: '4px', fontStyle: 'italic' }}>
                       💡 {exercise.coachNote}
@@ -374,7 +408,6 @@ function ManageTarget() {
                 </div>
               </div>
 
-              {/* --- NEW: Primary and Secondary manual inputs for Target --- */}
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px', marginBottom: '15px' }}>
                  <div><label style={{ display: 'block', fontSize: '0.9em', fontWeight: 'bold' }}>Primary Muscles (comma separated)</label><input name="primaryMuscles" value={formData.primaryMuscles} onChange={handleChange} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }} /></div>
                  <div><label style={{ display: 'block', fontSize: '0.9em', fontWeight: 'bold' }}>Secondary Muscles (comma separated)</label><input name="secondaryMuscles" value={formData.secondaryMuscles} onChange={handleChange} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }} /></div>
