@@ -10,10 +10,11 @@ interface TargetExercise {
   imageUrl: string[];
   executionType: string;
   instructions: string[];
+  coachNote?: string;
 }
 
 const MUSCLE_GROUPS = ["Chest", "Back", "Shoulders", "Arms", "Legs", "Core", "Full Body"];
-const EQUIPMENT = ["Dumbbell", "Barbell", "Kettlebell", "Machine", "Bodyweight", "Resistance Band", "Pull-Up Bar"];
+const EQUIPMENT = ["Dumbbell", "Barbell", "Kettlebell", "Machine", "Bodyweight", "Resistance Band", "Pull Up Bar"];
 const DIFFICULTIES = ["Beginner", "Intermediate", "Advanced"];
 const TYPES = ["Strength", "Cardio", "Warmup", "Cooldown"];
 const EXECUTION_TYPES = ["Reps", "Time"];
@@ -22,8 +23,10 @@ function ManageTarget() {
   const [exercises, setExercises] = useState<TargetExercise[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isEditing, setIsEditing] = useState(false);
+  
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [isGeneratingAI, setIsGeneratingAI] = useState(false);
 
-  // --- NEW: Filter States ---
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedMuscle, setSelectedMuscle] = useState('');
   const [selectedDifficulty, setSelectedDifficulty] = useState('');
@@ -33,7 +36,7 @@ function ManageTarget() {
   const [formData, setFormData] = useState({
     id: '', name: '', type: 'Strength', muscleGroup: 'Full Body', 
     equipment: 'Bodyweight', difficulty: 'Beginner', executionType: 'Reps', 
-    instructions: '', imageUrl: [] as string[]
+    instructions: '', coachNote: '', imageUrl: [] as string[]
   });
 
   const [newImages, setNewImages] = useState<{ file: File; preview: string }[]>([]);
@@ -57,7 +60,6 @@ function ManageTarget() {
     }
   };
 
-  // --- NEW: Filter Logic ---
   const filteredExercises = useMemo(() => {
     return exercises.filter((ex) => {
       const matchesSearch = ex.name.toLowerCase().includes(searchTerm.toLowerCase());
@@ -69,6 +71,49 @@ function ManageTarget() {
       return matchesSearch && matchesMuscle && matchesEquipment && matchesDifficulty && matchesType;
     });
   }, [exercises, searchTerm, selectedMuscle, selectedEquipment, selectedDifficulty, selectedType]);
+
+  const toggleSelection = (id: string) => {
+    const newSelectedIds = new Set(selectedIds);
+    if (newSelectedIds.has(id)) newSelectedIds.delete(id);
+    else newSelectedIds.add(id);
+    setSelectedIds(newSelectedIds);
+  };
+
+  const handleGenerateAINotes = async () => {
+    const selectedExercises = exercises.filter(ex => selectedIds.has(ex.id));
+    if (selectedExercises.length === 0) return;
+
+    setIsGeneratingAI(true);
+    try {
+      const response = await fetch('/api/generate-notes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ exercises: selectedExercises }),
+      });
+
+      const data = await response.json();
+      
+      if (response.ok && data.decoratedExercises) {
+        for (const updatedEx of data.decoratedExercises) {
+          await fetch(`/api/target?id=${updatedEx.id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(updatedEx),
+          });
+        }
+        alert(`Successfully generated notes for ${selectedExercises.length} exercises!`);
+        setSelectedIds(new Set()); 
+        fetchTargetExercises(); 
+      } else {
+        alert("Failed to generate notes: " + (data.error || "Unknown error"));
+      }
+    } catch (error) {
+      console.error(error);
+      alert("Network error connecting to AI.");
+    } finally {
+      setIsGeneratingAI(false);
+    }
+  };
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -95,7 +140,6 @@ function ManageTarget() {
 
   const removeNewImage = (indexToRemove: number) => {
     setNewImages(prev => {
-      // Fixed the typo here from ToRemove to indexToRemove
       URL.revokeObjectURL(prev[indexToRemove].preview);
       return prev.filter((_, index) => index !== indexToRemove);
     });
@@ -107,6 +151,7 @@ function ManageTarget() {
       muscleGroup: exercise.muscleGroup || 'Full Body', equipment: exercise.equipment || 'Bodyweight',
       difficulty: exercise.difficulty || 'Beginner', executionType: exercise.executionType || 'Reps',
       instructions: exercise.instructions ? exercise.instructions.join('\n') : '',
+      coachNote: exercise.coachNote || '',
       imageUrl: exercise.imageUrl || []
     });
     newImages.forEach(img => URL.revokeObjectURL(img.preview));
@@ -138,7 +183,7 @@ function ManageTarget() {
   };
 
   const resetForm = () => {
-    setFormData({ id: '', name: '', type: 'Strength', muscleGroup: 'Full Body', equipment: 'Bodyweight', difficulty: 'Beginner', executionType: 'Reps', instructions: '', imageUrl: [] });
+    setFormData({ id: '', name: '', type: 'Strength', muscleGroup: 'Full Body', equipment: 'Bodyweight', difficulty: 'Beginner', executionType: 'Reps', instructions: '', coachNote: '', imageUrl: [] });
     newImages.forEach(img => URL.revokeObjectURL(img.preview));
     setNewImages([]);
     setIsEditing(false);
@@ -202,7 +247,6 @@ function ManageTarget() {
         </div>
       )}
 
-      {/* --- NEW: FILTERS SECTION --- */}
       <div style={{ display: 'flex', gap: '10px', marginBottom: '20px', flexWrap: 'wrap', backgroundColor: '#f9f9f9', padding: '15px', borderRadius: '5px', border: '1px solid #ddd' }}>
         <input 
           type="text" placeholder="Search by name..." value={searchTerm} 
@@ -226,18 +270,41 @@ function ManageTarget() {
         </select>
       </div>
 
-      <div style={{ border: '1px solid #eee', padding: '10px', borderRadius: '5px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
         <h3 style={{ marginTop: '5px' }}>Exercise List ({filteredExercises.length} matches)</h3>
+        <button 
+          onClick={handleGenerateAINotes} 
+          disabled={selectedIds.size === 0 || isGeneratingAI}
+          style={{ padding: '8px 15px', backgroundColor: selectedIds.size > 0 ? '#673ab7' : '#ccc', color: 'white', border: 'none', borderRadius: '4px', cursor: selectedIds.size > 0 ? 'pointer' : 'not-allowed' }}
+        >
+          {isGeneratingAI ? '🤖 Generating...' : `🤖 Generate Coach Notes (${selectedIds.size})`}
+        </button>
+      </div>
+
+      <div style={{ border: '1px solid #eee', padding: '10px', borderRadius: '5px' }}>
         {filteredExercises.length === 0 ? <p>No exercises match your filters.</p> : (
           filteredExercises.map((exercise) => (
             <div key={exercise.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #ddd', padding: '15px 0' }}>
-              <div>
-                <div style={{ fontSize: '1.1em', fontWeight: 'bold' }}>{exercise.name}</div>
-                <div style={{ fontSize: '0.85em', color: '#666', marginTop: '4px' }}>
-                  <span style={{ marginRight: '10px' }}>💪 {exercise.muscleGroup}</span>
-                  <span style={{ marginRight: '10px' }}>🏋️‍♂️ {exercise.equipment}</span>
-                  <span style={{ marginRight: '10px' }}>⭐ {exercise.difficulty}</span>
-                  <span>🔄 {exercise.type}</span>
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '15px' }}>
+                <input 
+                  type="checkbox" 
+                  checked={selectedIds.has(exercise.id)} 
+                  onChange={() => toggleSelection(exercise.id)} 
+                  style={{ cursor: 'pointer', transform: 'scale(1.2)', marginTop: '5px' }}
+                />
+                <div>
+                  <div style={{ fontSize: '1.1em', fontWeight: 'bold' }}>{exercise.name}</div>
+                  <div style={{ fontSize: '0.85em', color: '#666', marginTop: '4px' }}>
+                    <span style={{ marginRight: '10px' }}>💪 {exercise.muscleGroup}</span>
+                    <span style={{ marginRight: '10px' }}>🏋️‍♂️ {exercise.equipment}</span>
+                    <span style={{ marginRight: '10px' }}>⭐ {exercise.difficulty}</span>
+                    <span>🔄 {exercise.type}</span>
+                  </div>
+                  {exercise.coachNote && (
+                    <div style={{ marginTop: '8px', fontSize: '0.9em', color: '#4a148c', backgroundColor: '#f3e5f5', padding: '6px 10px', borderRadius: '4px', fontStyle: 'italic' }}>
+                      💡 {exercise.coachNote}
+                    </div>
+                  )}
                 </div>
               </div>
               <div>
@@ -318,12 +385,17 @@ function ManageTarget() {
                 </div>
               </div>
 
-              <div style={{ marginBottom: '20px' }}>
+              <div style={{ marginBottom: '15px' }}>
                 <label style={{ display: 'block', fontSize: '0.9em', marginBottom: '4px', fontWeight: 'bold' }}>Instructions (One step per line)</label>
                 <textarea 
                   name="instructions" value={formData.instructions} onChange={handleChange} 
                   style={{ width: '100%', padding: '8px', minHeight: '100px', fontFamily: 'inherit', borderRadius: '4px', border: '1px solid #ccc', boxSizing: 'border-box' }} 
                 />
+              </div>
+
+              <div style={{ marginBottom: '15px' }}>
+                <label style={{ display: 'block', fontSize: '0.9em', fontWeight: 'bold', color: '#673ab7' }}>Coach Note (AI or Manual)</label>
+                <textarea name="coachNote" value={formData.coachNote} onChange={handleChange} placeholder="Keep your core tight!" style={{ width: '100%', padding: '8px', minHeight: '60px', fontFamily: 'inherit', borderRadius: '4px', border: '1px solid #673ab7', backgroundColor: '#f3e5f5', boxSizing: 'border-box' }} />
               </div>
 
               <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end', marginTop: '20px' }}>

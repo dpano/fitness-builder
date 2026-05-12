@@ -8,34 +8,24 @@ interface Exercise {
   level: string;
   force?: string;
   primaryMuscles?: string[];
-  executionType?: string; // <-- Added execution type
+  executionType?: string;
   images?: string[];
   instructions?: string[];
+  coachNote?: string;
 }
-// Target Enum Options: "Dumbbell", "Barbell", "Kettlebell", "Machine", "Bodyweight", "Resistance Band", "Pull Up Bar"
 
 const mapEquipmentToTarget = (sourceEquipment?: string): string => {
-  if (!sourceEquipment) return "Bodyweight"; // Safe default
+  if (!sourceEquipment) return "Bodyweight";
 
   const mapper: Record<string, string> = {
-    "dumbbell": "Dumbbell",
-    "dumbbells": "Dumbbell", 
-    "bodyweight": "Bodyweight",
-    "body only": "Bodyweight", 
-    "bands": "Resistance Band",
-    "band": "Resistance Band",
-    "resistance band": "Resistance Band",
-    "barbell": "Barbell",
-    "kettlebell": "Kettlebell",
-    "kettlebells": "Kettlebell",
-    "machine": "Machine",
-    "cable": "Machine", 
-    "pull-up bar": "Pull-Up Bar"
+    "dumbbell": "Dumbbell", "dumbbells": "Dumbbell", 
+    "bodyweight": "Bodyweight", "body only": "Bodyweight", 
+    "bands": "Resistance Band", "band": "Resistance Band", "resistance band": "Resistance Band",
+    "barbell": "Barbell", "kettlebell": "Kettlebell", "kettlebells": "Kettlebell",
+    "machine": "Machine", "cable": "Machine", "pull up bar": "Pull Up Bar"
   };
 
   const normalizedSource = sourceEquipment.toLowerCase().trim();
-  
-  // Return the mapped equipment, or default to "Bodyweight" if it's completely unrecognized
   return mapper[normalizedSource] || "Bodyweight"; 
 };
 
@@ -68,8 +58,9 @@ const formatExerciseForExport = (source: Exercise) => {
     imageUrl: source.images 
       ? source.images.map((imgPath) => `/exercises/${imgPath}`)
       : [],
-    executionType: source.executionType || "reps", // <-- Now passes the dynamic value!
-    instructions: source.instructions || []
+    executionType: source.executionType || "Reps", 
+    instructions: source.instructions || [],
+    coachNote: source.coachNote || ""
   };
 };
 
@@ -78,6 +69,7 @@ function ManageSource() {
   const [targetIds, setTargetIds] = useState<Set<string>>(new Set());
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
+  const [isGeneratingAI, setIsGeneratingAI] = useState(false);
   
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedMuscle, setSelectedMuscle] = useState('');
@@ -86,9 +78,8 @@ function ManageSource() {
   const [selectedForce, setSelectedForce] = useState('');
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
 
-  // Added executionType to state, defaulting to 'Reps'
   const [formData, setFormData] = useState({
-    id: '', name: '', category: '', equipment: '', level: '', force: '', primaryMuscles: '', executionType: 'reps', instructions: '', images: [] as string[] 
+    id: '', name: '', category: '', equipment: '', level: '', force: '', primaryMuscles: '', executionType: 'Reps', instructions: '', coachNote: '', images: [] as string[] 
   });
   const [newImages, setNewImages] = useState<{ file: File; preview: string }[]>([]);
 
@@ -153,6 +144,42 @@ function ManageSource() {
     if (newSelectedIds.has(id)) newSelectedIds.delete(id);
     else newSelectedIds.add(id);
     setSelectedIds(newSelectedIds);
+  };
+
+  const handleGenerateAINotes = async () => {
+    const selectedExercises = exercises.filter(ex => selectedIds.has(ex.id));
+    if (selectedExercises.length === 0) return;
+
+    setIsGeneratingAI(true);
+    try {
+      const response = await fetch('/api/generate-notes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ exercises: selectedExercises }),
+      });
+
+      const data = await response.json();
+      
+      if (response.ok && data.decoratedExercises) {
+        for (const updatedEx of data.decoratedExercises) {
+          await fetch(`/api/exercises?id=${updatedEx.id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(updatedEx),
+          });
+        }
+        alert(`Successfully generated notes for ${selectedExercises.length} exercises!`);
+        setSelectedIds(new Set()); 
+        fetchExercises(); 
+      } else {
+        alert("Failed to generate notes: " + (data.error || "Unknown error"));
+      }
+    } catch (error) {
+      console.error(error);
+      alert("Network error connecting to AI.");
+    } finally {
+      setIsGeneratingAI(false);
+    }
   };
 
   const handleAddToTarget = async () => {
@@ -238,16 +265,14 @@ function ManageSource() {
     }
   };
 
-  // --- NEW: Open Add Modal ---
   const handleAddNew = () => {
-    setFormData({ id: '', name: '', category: '', equipment: '', level: '', force: '', primaryMuscles: '', executionType: 'Reps', instructions: '', images: [] });
+    setFormData({ id: '', name: '', category: '', equipment: '', level: '', force: '', primaryMuscles: '', executionType: 'Reps', instructions: '', coachNote: '', images: [] });
     newImages.forEach(img => URL.revokeObjectURL(img.preview));
     setNewImages([]);
     setIsEditing(false);
     setIsModalOpen(true);
   };
 
-  // --- NEW: Open Edit Modal ---
   const handleEdit = (exercise: Exercise) => {
     setFormData({
       id: exercise.id,
@@ -257,8 +282,9 @@ function ManageSource() {
       level: exercise.level,
       force: exercise.force || '',
       primaryMuscles: exercise.primaryMuscles ? exercise.primaryMuscles.join(', ') : '',
-      executionType: exercise.executionType || 'reps', // <-- Load existing or default to Reps
+      executionType: exercise.executionType || 'Reps', 
       instructions: exercise.instructions ? exercise.instructions.join('\n') : '',
+      coachNote: exercise.coachNote || '',
       images: exercise.images || [] 
     });
     newImages.forEach(img => URL.revokeObjectURL(img.preview));
@@ -277,9 +303,8 @@ function ManageSource() {
     }
   };
 
-  // --- NEW: Close Modal on Reset ---
   const resetForm = () => {
-    setFormData({ id: '', name: '', category: '', equipment: '', level: '', force: '', primaryMuscles: '', executionType: 'Reps', instructions: '', images: [] });
+    setFormData({ id: '', name: '', category: '', equipment: '', level: '', force: '', primaryMuscles: '', executionType: 'Reps', instructions: '', coachNote: '', images: [] });
     newImages.forEach(img => URL.revokeObjectURL(img.preview));
     setNewImages([]);
     setIsEditing(false);
@@ -295,14 +320,24 @@ function ManageSource() {
       return (
         <div key={exercise.id} style={{ 
           display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-          borderBottom: '1px solid #ddd', padding: '10px',
+          borderBottom: '1px solid #ddd', padding: '15px 10px',
           backgroundColor: isInTarget ? '#e8f5e9' : 'transparent', borderRadius: '4px', marginBottom: '5px'
         }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-            <input type="checkbox" checked={selectedIds.has(exercise.id)} onChange={() => toggleSelection(exercise.id)} style={{ cursor: 'pointer', transform: 'scale(1.2)' }} />
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '15px' }}>
+            <input 
+              type="checkbox" 
+              checked={selectedIds.has(exercise.id)} 
+              onChange={() => toggleSelection(exercise.id)} 
+              style={{ cursor: 'pointer', transform: 'scale(1.2)', marginTop: '5px' }} 
+            />
             <div>
               <strong>{exercise.name}</strong> - {exercise.category}
               {isInTarget && <span style={{ marginLeft: '10px', fontSize: '0.8em', backgroundColor: '#4CAF50', color: 'white', padding: '2px 6px', borderRadius: '10px' }}>In Target 🎯</span>}
+              {exercise.coachNote && (
+                <div style={{ marginTop: '8px', fontSize: '0.9em', color: '#4a148c', backgroundColor: '#f3e5f5', padding: '6px 10px', borderRadius: '4px', fontStyle: 'italic' }}>
+                  💡 {exercise.coachNote}
+                </div>
+              )}
             </div>
           </div>
           <div>
@@ -323,7 +358,6 @@ function ManageSource() {
         </button>
       </div>
 
-      {/* --- FILTERS SECTION --- */}
       <div style={{ display: 'flex', gap: '10px', marginBottom: '20px', flexWrap: 'wrap', backgroundColor: '#f9f9f9', padding: '15px', borderRadius: '5px', border: '1px solid #ddd' }}>
         <input type="text" placeholder="Search..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} style={{ flex: '1 1 150px', padding: '8px' }} />
         <select value={selectedMuscle} onChange={(e) => setSelectedMuscle(e.target.value)} style={{ padding: '8px', textTransform: 'capitalize' }}>
@@ -344,22 +378,30 @@ function ManageSource() {
         </select>
       </div>
 
-      {/* --- LIST ACTIONS --- */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-        <h3>Current Exercises ({filteredExercises.length})</h3>
-        <button 
-          onClick={handleAddToTarget} disabled={selectedIds.size === 0}
-          style={{ padding: '10px 15px', backgroundColor: selectedIds.size > 0 ? '#4CAF50' : '#ccc', color: 'white', border: 'none', borderRadius: '4px', cursor: selectedIds.size > 0 ? 'pointer' : 'not-allowed' }}
-        >
-          Add Selected to Target ({selectedIds.size})
-        </button>
+        <h3 style={{ marginTop: '5px' }}>Current Exercises ({filteredExercises.length})</h3>
+        
+        <div style={{ display: 'flex', gap: '10px' }}>
+          <button 
+            onClick={handleGenerateAINotes} 
+            disabled={selectedIds.size === 0 || isGeneratingAI}
+            style={{ padding: '10px 15px', backgroundColor: selectedIds.size > 0 ? '#673ab7' : '#ccc', color: 'white', border: 'none', borderRadius: '4px', cursor: selectedIds.size > 0 ? 'pointer' : 'not-allowed' }}
+          >
+            {isGeneratingAI ? '🤖 Generating...' : `🤖 Generate Coach Notes (${selectedIds.size})`}
+          </button>
+          <button 
+            onClick={handleAddToTarget} disabled={selectedIds.size === 0}
+            style={{ padding: '10px 15px', backgroundColor: selectedIds.size > 0 ? '#4CAF50' : '#ccc', color: 'white', border: 'none', borderRadius: '4px', cursor: selectedIds.size > 0 ? 'pointer' : 'not-allowed' }}
+          >
+            Add Selected to Target ({selectedIds.size})
+          </button>
+        </div>
       </div>
 
       <div style={{ border: '1px solid #eee', padding: '10px', borderRadius: '5px', maxHeight: '600px', overflowY: 'auto' }}>
         {renderedExerciseList}
       </div>
 
-      {/* --- THE MODAL OVERLAY --- */}
       {isModalOpen && (
         <div style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', backgroundColor: 'rgba(0,0,0,0.6)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000, padding: '20px', boxSizing: 'border-box' }}>
           <div style={{ backgroundColor: '#fff', padding: '30px', borderRadius: '8px', width: '100%', maxWidth: '700px', maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 4px 20px rgba(0,0,0,0.2)' }}>
@@ -377,12 +419,11 @@ function ManageSource() {
                 <div><label style={{ display: 'block', fontSize: '0.9em', fontWeight: 'bold' }}>Force</label><input name="force" value={formData.force} onChange={handleChange} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }} /></div>
                 <div><label style={{ display: 'block', fontSize: '0.9em', fontWeight: 'bold' }}>Muscles (comma separated)</label><input name="primaryMuscles" value={formData.primaryMuscles} onChange={handleChange} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }} /></div>
                 
-                {/* --- NEW EXECUTION TYPE DROPDOWN --- */}
                 <div>
                   <label style={{ display: 'block', fontSize: '0.9em', fontWeight: 'bold' }}>Execution Type</label>
                   <select name="executionType" value={formData.executionType} onChange={handleChange} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }}>
-                    <option value="Reps">reps</option>
-                    <option value="Time">time</option>
+                    <option value="Reps">Reps</option>
+                    <option value="Time">Time</option>
                   </select>
                 </div>
               </div>
@@ -390,6 +431,11 @@ function ManageSource() {
               <div style={{ marginBottom: '15px' }}>
                 <label style={{ display: 'block', fontSize: '0.9em', fontWeight: 'bold' }}>Instructions (One per line)</label>
                 <textarea name="instructions" value={formData.instructions} onChange={handleChange} style={{ width: '100%', padding: '8px', minHeight: '80px', fontFamily: 'inherit', borderRadius: '4px', border: '1px solid #ccc', boxSizing: 'border-box' }} />
+              </div>
+
+              <div style={{ marginBottom: '15px' }}>
+                <label style={{ display: 'block', fontSize: '0.9em', fontWeight: 'bold', color: '#673ab7' }}>Coach Note (AI or Manual)</label>
+                <textarea name="coachNote" value={formData.coachNote} onChange={handleChange} placeholder="Keep your core tight!" style={{ width: '100%', padding: '8px', minHeight: '60px', fontFamily: 'inherit', borderRadius: '4px', border: '1px solid #673ab7', backgroundColor: '#f3e5f5', boxSizing: 'border-box' }} />
               </div>
 
               <div style={{ marginBottom: '20px', padding: '10px', backgroundColor: '#f9f9f9', borderRadius: '4px' }}>
