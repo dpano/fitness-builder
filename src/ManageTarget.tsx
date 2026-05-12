@@ -5,6 +5,11 @@ interface TargetExercise {
   name: string;
   type: string;
   muscleGroup: string;
+  
+  // --- NEW: Detailed arrays carried over from Source ---
+  primaryMuscles?: string[];
+  secondaryMuscles?: string[];
+  
   equipment: string;
   difficulty: string;
   imageUrl: string[];
@@ -35,6 +40,7 @@ function ManageTarget() {
 
   const [formData, setFormData] = useState({
     id: '', name: '', type: 'Strength', muscleGroup: 'Full Body', 
+    primaryMuscles: '', secondaryMuscles: '', // <-- Added to form state
     equipment: 'Bodyweight', difficulty: 'Beginner', executionType: 'Reps', 
     instructions: '', coachNote: '', imageUrl: [] as string[]
   });
@@ -86,18 +92,15 @@ function ManageTarget() {
     setIsGeneratingAI(true);
     try {
       const response = await fetch('/api/generate-notes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ exercises: selectedExercises }),
       });
 
       const data = await response.json();
-      
       if (response.ok && data.decoratedExercises) {
         for (const updatedEx of data.decoratedExercises) {
           await fetch(`/api/target?id=${updatedEx.id}`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
+            method: 'PUT', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(updatedEx),
           });
         }
@@ -108,8 +111,7 @@ function ManageTarget() {
         alert("Failed to generate notes: " + (data.error || "Unknown error"));
       }
     } catch (error) {
-      console.error(error);
-      alert("Network error connecting to AI.");
+      console.error(error); alert("Network error connecting to AI.");
     } finally {
       setIsGeneratingAI(false);
     }
@@ -148,11 +150,16 @@ function ManageTarget() {
   const handleEdit = (exercise: TargetExercise) => {
     setFormData({
       id: exercise.id, name: exercise.name, type: exercise.type || 'Strength',
-      muscleGroup: exercise.muscleGroup || 'Full Body', equipment: exercise.equipment || 'Bodyweight',
-      difficulty: exercise.difficulty || 'Beginner', executionType: exercise.executionType || 'Reps',
+      muscleGroup: exercise.muscleGroup || 'Full Body', 
+      
+      // Load existing detailed arrays into comma separated strings for the form
+      primaryMuscles: exercise.primaryMuscles ? exercise.primaryMuscles.join(', ') : '',
+      secondaryMuscles: exercise.secondaryMuscles ? exercise.secondaryMuscles.join(', ') : '',
+      
+      equipment: exercise.equipment || 'Bodyweight', difficulty: exercise.difficulty || 'Beginner', 
+      executionType: exercise.executionType || 'Reps',
       instructions: exercise.instructions ? exercise.instructions.join('\n') : '',
-      coachNote: exercise.coachNote || '',
-      imageUrl: exercise.imageUrl || []
+      coachNote: exercise.coachNote || '', imageUrl: exercise.imageUrl || []
     });
     newImages.forEach(img => URL.revokeObjectURL(img.preview));
     setNewImages([]); 
@@ -165,28 +172,27 @@ function ManageTarget() {
 
     const exerciseToSave = {
       ...formData,
+      // Parse the comma separated strings back into proper arrays
+      primaryMuscles: formData.primaryMuscles.split(',').map(item => item.trim()).filter(Boolean),
+      secondaryMuscles: formData.secondaryMuscles.split(',').map(item => item.trim()).filter(Boolean),
+      
       instructions: formData.instructions.split('\n').map(item => item.trim()).filter(Boolean),
       newImages: base64Files,
     };
 
     try {
       if (isEditing) {
-        await fetch(`/api/target?id=${formData.id}`, {
-          method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(exerciseToSave),
-        });
+        await fetch(`/api/target?id=${formData.id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(exerciseToSave) });
       }
       resetForm();
       fetchTargetExercises();
-    } catch (error) {
-      console.error("Could not save target exercise", error);
-    }
+    } catch (error) { console.error("Could not save target exercise", error); }
   };
 
   const resetForm = () => {
-    setFormData({ id: '', name: '', type: 'Strength', muscleGroup: 'Full Body', equipment: 'Bodyweight', difficulty: 'Beginner', executionType: 'Reps', instructions: '', coachNote: '', imageUrl: [] });
+    setFormData({ id: '', name: '', type: 'Strength', muscleGroup: 'Full Body', primaryMuscles: '', secondaryMuscles: '', equipment: 'Bodyweight', difficulty: 'Beginner', executionType: 'Reps', instructions: '', coachNote: '', imageUrl: [] });
     newImages.forEach(img => URL.revokeObjectURL(img.preview));
-    setNewImages([]);
-    setIsEditing(false);
+    setNewImages([]); setIsEditing(false);
   };
 
   const handleDelete = async (id: string) => {
@@ -194,9 +200,7 @@ function ManageTarget() {
     try {
       await fetch(`/api/target?id=${id}`, { method: 'DELETE' });
       fetchTargetExercises();
-    } catch (error) {
-      console.error("Could not delete exercise", error);
-    }
+    } catch (error) { console.error("Could not delete exercise", error); }
   };
 
   const stats = useMemo(() => {
@@ -248,10 +252,7 @@ function ManageTarget() {
       )}
 
       <div style={{ display: 'flex', gap: '10px', marginBottom: '20px', flexWrap: 'wrap', backgroundColor: '#f9f9f9', padding: '15px', borderRadius: '5px', border: '1px solid #ddd' }}>
-        <input 
-          type="text" placeholder="Search by name..." value={searchTerm} 
-          onChange={(e) => setSearchTerm(e.target.value)} style={{ flex: '1 1 150px', padding: '8px' }} 
-        />
+        <input type="text" placeholder="Search by name..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} style={{ flex: '1 1 150px', padding: '8px' }} />
         <select value={selectedMuscle} onChange={(e) => setSelectedMuscle(e.target.value)} style={{ padding: '8px', textTransform: 'capitalize' }}>
           <option value="">All Muscles</option>
           {MUSCLE_GROUPS.map(m => <option key={m} value={m}>{m}</option>)}
@@ -273,8 +274,7 @@ function ManageTarget() {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
         <h3 style={{ marginTop: '5px' }}>Exercise List ({filteredExercises.length} matches)</h3>
         <button 
-          onClick={handleGenerateAINotes} 
-          disabled={selectedIds.size === 0 || isGeneratingAI}
+          onClick={handleGenerateAINotes} disabled={selectedIds.size === 0 || isGeneratingAI}
           style={{ padding: '8px 15px', backgroundColor: selectedIds.size > 0 ? '#673ab7' : '#ccc', color: 'white', border: 'none', borderRadius: '4px', cursor: selectedIds.size > 0 ? 'pointer' : 'not-allowed' }}
         >
           {isGeneratingAI ? '🤖 Generating...' : `🤖 Generate Coach Notes (${selectedIds.size})`}
@@ -286,20 +286,22 @@ function ManageTarget() {
           filteredExercises.map((exercise) => (
             <div key={exercise.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #ddd', padding: '15px 0' }}>
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: '15px' }}>
-                <input 
-                  type="checkbox" 
-                  checked={selectedIds.has(exercise.id)} 
-                  onChange={() => toggleSelection(exercise.id)} 
-                  style={{ cursor: 'pointer', transform: 'scale(1.2)', marginTop: '5px' }}
-                />
+                <input type="checkbox" checked={selectedIds.has(exercise.id)} onChange={() => toggleSelection(exercise.id)} style={{ cursor: 'pointer', transform: 'scale(1.2)', marginTop: '5px' }} />
                 <div>
                   <div style={{ fontSize: '1.1em', fontWeight: 'bold' }}>{exercise.name}</div>
                   <div style={{ fontSize: '0.85em', color: '#666', marginTop: '4px' }}>
-                    <span style={{ marginRight: '10px' }}>💪 {exercise.muscleGroup}</span>
+                    <span style={{ marginRight: '10px', fontWeight: 'bold', color: '#2E7D32' }}>{exercise.muscleGroup}</span>
                     <span style={{ marginRight: '10px' }}>🏋️‍♂️ {exercise.equipment}</span>
                     <span style={{ marginRight: '10px' }}>⭐ {exercise.difficulty}</span>
                     <span>🔄 {exercise.type}</span>
                   </div>
+                  
+                  {/* --- NEW: Display detailed arrays underneath the broad group --- */}
+                  <div style={{ fontSize: '0.85em', color: '#555', marginTop: '4px' }}>
+                     Primary: {exercise.primaryMuscles?.join(', ') || 'N/A'} 
+                     {exercise.secondaryMuscles && exercise.secondaryMuscles.length > 0 && ` | Secondary: ${exercise.secondaryMuscles.join(', ')}`}
+                  </div>
+
                   {exercise.coachNote && (
                     <div style={{ marginTop: '8px', fontSize: '0.9em', color: '#4a148c', backgroundColor: '#f3e5f5', padding: '6px 10px', borderRadius: '4px', fontStyle: 'italic' }}>
                       💡 {exercise.coachNote}
@@ -328,12 +330,7 @@ function ManageTarget() {
               <div style={{ display: 'flex', gap: '15px', flexWrap: 'wrap' }}>
                 {formData.imageUrl.map((path, idx) => (
                   <div key={`existing-${idx}`} style={{ position: 'relative' }}>
-                    <img 
-                      src={path} 
-                      alt="exercise" 
-                      style={{ width: '80px', height: '80px', objectFit: 'cover', borderRadius: '4px', border: '1px solid #ccc' }} 
-                      onError={(e: any) => e.target.src = 'https://via.placeholder.com/80?text=Error'}
-                    />
+                    <img src={path} alt="exercise" style={{ width: '80px', height: '80px', objectFit: 'cover', borderRadius: '4px', border: '1px solid #ccc' }} onError={(e: any) => e.target.src = 'https://via.placeholder.com/80?text=Error'} />
                     <button type="button" onClick={() => removeExistingImage(idx)} style={{ position: 'absolute', top: -5, right: -5, background: 'red', color: 'white', border: 'none', borderRadius: '50%', width: '24px', height: '24px', cursor: 'pointer' }}>✕</button>
                   </div>
                 ))}
@@ -349,48 +346,43 @@ function ManageTarget() {
 
             <form onSubmit={handleSubmit}>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px', marginBottom: '15px' }}>
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.9em', marginBottom: '4px', fontWeight: 'bold' }}>Name</label>
-                  <input required name="name" value={formData.name} onChange={handleChange} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }} />
-                </div>
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.9em', marginBottom: '4px', fontWeight: 'bold' }}>Muscle Group</label>
+                <div><label style={{ display: 'block', fontSize: '0.9em', marginBottom: '4px', fontWeight: 'bold' }}>Name</label><input required name="name" value={formData.name} onChange={handleChange} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }} /></div>
+                <div><label style={{ display: 'block', fontSize: '0.9em', marginBottom: '4px', fontWeight: 'bold' }}>Broad Muscle Group</label>
                   <select name="muscleGroup" value={formData.muscleGroup} onChange={handleChange} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }}>
                     {MUSCLE_GROUPS.map(m => <option key={m} value={m}>{m}</option>)}
                   </select>
                 </div>
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.9em', marginBottom: '4px', fontWeight: 'bold' }}>Equipment</label>
+                <div><label style={{ display: 'block', fontSize: '0.9em', marginBottom: '4px', fontWeight: 'bold' }}>Equipment</label>
                   <select name="equipment" value={formData.equipment} onChange={handleChange} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }}>
                     {EQUIPMENT.map(e => <option key={e} value={e}>{e}</option>)}
                   </select>
                 </div>
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.9em', marginBottom: '4px', fontWeight: 'bold' }}>Difficulty</label>
+                <div><label style={{ display: 'block', fontSize: '0.9em', marginBottom: '4px', fontWeight: 'bold' }}>Difficulty</label>
                   <select name="difficulty" value={formData.difficulty} onChange={handleChange} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }}>
                     {DIFFICULTIES.map(d => <option key={d} value={d}>{d}</option>)}
                   </select>
                 </div>
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.9em', marginBottom: '4px', fontWeight: 'bold' }}>Type</label>
+                <div><label style={{ display: 'block', fontSize: '0.9em', marginBottom: '4px', fontWeight: 'bold' }}>Type</label>
                   <select name="type" value={formData.type} onChange={handleChange} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }}>
                     {TYPES.map(t => <option key={t} value={t}>{t}</option>)}
                   </select>
                 </div>
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.9em', marginBottom: '4px', fontWeight: 'bold' }}>Execution Type</label>
+                <div><label style={{ display: 'block', fontSize: '0.9em', marginBottom: '4px', fontWeight: 'bold' }}>Execution Type</label>
                   <select name="executionType" value={formData.executionType} onChange={handleChange} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }}>
                     {EXECUTION_TYPES.map(e => <option key={e} value={e}>{e}</option>)}
                   </select>
                 </div>
               </div>
 
+              {/* --- NEW: Primary and Secondary manual inputs for Target --- */}
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px', marginBottom: '15px' }}>
+                 <div><label style={{ display: 'block', fontSize: '0.9em', fontWeight: 'bold' }}>Primary Muscles (comma separated)</label><input name="primaryMuscles" value={formData.primaryMuscles} onChange={handleChange} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }} /></div>
+                 <div><label style={{ display: 'block', fontSize: '0.9em', fontWeight: 'bold' }}>Secondary Muscles (comma separated)</label><input name="secondaryMuscles" value={formData.secondaryMuscles} onChange={handleChange} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }} /></div>
+              </div>
+
               <div style={{ marginBottom: '15px' }}>
                 <label style={{ display: 'block', fontSize: '0.9em', marginBottom: '4px', fontWeight: 'bold' }}>Instructions (One step per line)</label>
-                <textarea 
-                  name="instructions" value={formData.instructions} onChange={handleChange} 
-                  style={{ width: '100%', padding: '8px', minHeight: '100px', fontFamily: 'inherit', borderRadius: '4px', border: '1px solid #ccc', boxSizing: 'border-box' }} 
-                />
+                <textarea name="instructions" value={formData.instructions} onChange={handleChange} style={{ width: '100%', padding: '8px', minHeight: '100px', fontFamily: 'inherit', borderRadius: '4px', border: '1px solid #ccc', boxSizing: 'border-box' }} />
               </div>
 
               <div style={{ marginBottom: '15px' }}>
@@ -399,12 +391,8 @@ function ManageTarget() {
               </div>
 
               <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end', marginTop: '20px' }}>
-                <button type="button" onClick={resetForm} style={{ padding: '10px 20px', cursor: 'pointer', backgroundColor: '#e0e0e0', border: 'none', borderRadius: '4px', fontWeight: 'bold' }}>
-                  Cancel
-                </button>
-                <button type="submit" style={{ padding: '10px 20px', backgroundColor: '#4CAF50', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}>
-                  Save Changes
-                </button>
+                <button type="button" onClick={resetForm} style={{ padding: '10px 20px', cursor: 'pointer', backgroundColor: '#e0e0e0', border: 'none', borderRadius: '4px', fontWeight: 'bold' }}>Cancel</button>
+                <button type="submit" style={{ padding: '10px 20px', backgroundColor: '#4CAF50', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}>Save Changes</button>
               </div>
             </form>
           </div>

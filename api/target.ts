@@ -20,15 +20,12 @@ const writeTarget = (data: any) => {
   fs.writeFileSync(targetFilePath, JSON.stringify(data, null, 2), "utf8");
 };
 
-// --- NEW: Helper function to process Target Library base64 images ---
 const processTargetImages = (exerciseId: string, imagesToKeep: string[], newImagesBase64: string[]) => {
   const finalImages = [...(imagesToKeep || [])];
 
   if (newImagesBase64 && newImagesBase64.length > 0) {
     const dirPath = path.join(process.cwd(), "public", "exercises", exerciseId);
-    if (!fs.existsSync(dirPath)) {
-      fs.mkdirSync(dirPath, { recursive: true });
-    }
+    if (!fs.existsSync(dirPath)) fs.mkdirSync(dirPath, { recursive: true });
 
     newImagesBase64.forEach((base64Str, index) => {
       const matches = base64Str.match(/^data:([A-Za-z-+\/]+);base64,(.+)$/);
@@ -39,15 +36,11 @@ const processTargetImages = (exerciseId: string, imagesToKeep: string[], newImag
 
         const fileName = `${Date.now()}_${index}.${ext}`;
         const filePath = path.join(dirPath, fileName);
-        
         fs.writeFileSync(filePath, new Uint8Array(buffer));
-        
-        // Target library uses absolute paths starting with /exercises/
         finalImages.push(`/exercises/${exerciseId}/${fileName}`);
       }
     });
   }
-
   return finalImages;
 };
 
@@ -61,41 +54,45 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(200).json(library);
     }
 
+    // --- UPDATED: POST now overwrites existing exercises (Upsert) ---
     if (method === "POST") {
       const payload = req.body;
       const library = readTarget();
       if (!library.exercises) library.exercises = [];
       
       if (Array.isArray(payload)) {
-         const newItems = payload.filter(newItem => !library.exercises.some((ex: any) => ex.id === newItem.id));
-         library.exercises.push(...newItems);
+         payload.forEach(newItem => {
+           const existingIndex = library.exercises.findIndex((ex: any) => ex.id === newItem.id);
+           if (existingIndex !== -1) {
+             library.exercises[existingIndex] = newItem; // Overwrite
+           } else {
+             library.exercises.push(newItem); // Insert
+           }
+         });
       } else {
-         if (library.exercises.some((ex: any) => ex.id === payload.id)) {
-           return res.status(400).json({ error: "Exercise already exists." });
+         const existingIndex = library.exercises.findIndex((ex: any) => ex.id === payload.id);
+         if (existingIndex !== -1) {
+           library.exercises[existingIndex] = payload; // Overwrite
+         } else {
+           library.exercises.push(payload); // Insert
          }
-         library.exercises.push(payload);
       }
       
       writeTarget(library);
       return res.status(201).json({ message: "Successfully saved to target library" });
     }
 
-    // --- UPDATED: Process images when updating an existing target exercise ---
     if (method === "PUT") {
       const updatedExercise = req.body;
       const exerciseId = req.query.id as string || updatedExercise.id;
-
       const library = readTarget();
       if (!library.exercises) library.exercises = [];
 
       const index = library.exercises.findIndex((ex: any) => ex.id === exerciseId);
-
-      if (index === -1) {
-        return res.status(404).json({ error: "Exercise not found in target library." });
-      }
+      if (index === -1) return res.status(404).json({ error: "Exercise not found in target library." });
 
       updatedExercise.imageUrl = processTargetImages(exerciseId, updatedExercise.imageUrl, updatedExercise.newImages);
-      delete updatedExercise.newImages; // Clean up payload before saving
+      delete updatedExercise.newImages; 
 
       library.exercises[index] = updatedExercise;
       writeTarget(library);
@@ -108,14 +105,10 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
 
       const library = readTarget();
       if (!library.exercises) library.exercises = [];
-      
       library.exercises = library.exercises.filter((ex: any) => ex.id !== exerciseId);
       
-      // Also delete the target's image folder if it exists
       const dirPath = path.join(process.cwd(), "public", "exercises", exerciseId);
-      if (fs.existsSync(dirPath)) {
-        fs.rmSync(dirPath, { recursive: true, force: true });
-      }
+      if (fs.existsSync(dirPath)) fs.rmSync(dirPath, { recursive: true, force: true });
 
       writeTarget(library);
       return res.status(200).json({ message: "Deleted from target successfully" });

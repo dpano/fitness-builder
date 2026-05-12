@@ -25,7 +25,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     const prompt = `
       You are an expert fitness coach. I will give you a JSON array of exercises. 
-      For each exercise, generate a 'coachNote' (1 short sentence) providing an encouraging, 
+      For each exercise, generate a 'coachNote' (1 sentence) providing an encouraging, 
       pro-tip about form, breathing, or motivation.
       
       Input Exercises:

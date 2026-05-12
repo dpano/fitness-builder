@@ -8,6 +8,7 @@ interface Exercise {
   level: string;
   force?: string;
   primaryMuscles?: string[];
+  secondaryMuscles?: string[];
   executionType?: string;
   images?: string[];
   instructions?: string[];
@@ -16,7 +17,6 @@ interface Exercise {
 
 const mapEquipmentToTarget = (sourceEquipment?: string): string => {
   if (!sourceEquipment) return "Bodyweight";
-
   const mapper: Record<string, string> = {
     "dumbbell": "Dumbbell", "dumbbells": "Dumbbell", 
     "bodyweight": "Bodyweight", "body only": "Bodyweight", 
@@ -24,9 +24,7 @@ const mapEquipmentToTarget = (sourceEquipment?: string): string => {
     "barbell": "Barbell", "kettlebell": "Kettlebell", "kettlebells": "Kettlebell",
     "machine": "Machine", "cable": "Machine", "pull up bar": "Pull Up Bar"
   };
-
-  const normalizedSource = sourceEquipment.toLowerCase().trim();
-  return mapper[normalizedSource] || "Bodyweight"; 
+  return mapper[sourceEquipment.toLowerCase().trim()] || "Bodyweight"; 
 };
 
 const mapMuscleToGroup = (sourceMuscle?: string): string => {
@@ -51,13 +49,12 @@ const formatExerciseForExport = (source: Exercise) => {
     name: source.name,
     type: capitalize(source.category),
     muscleGroup: source.primaryMuscles && source.primaryMuscles.length > 0 
-      ? mapMuscleToGroup(source.primaryMuscles[0]) 
-      : "Full Body",
+      ? mapMuscleToGroup(source.primaryMuscles[0]) : "Full Body",
+    primaryMuscles: source.primaryMuscles || [],
+    secondaryMuscles: source.secondaryMuscles || [],
     equipment: mapEquipmentToTarget(source.equipment),
     difficulty: capitalize(source.level),
-    imageUrl: source.images 
-      ? source.images.map((imgPath) => `/exercises/${imgPath}`)
-      : [],
+    imageUrl: source.images ? source.images.map((imgPath) => `/exercises/${imgPath}`) : [],
     executionType: source.executionType || "Reps", 
     instructions: source.instructions || [],
     coachNote: source.coachNote || ""
@@ -76,10 +73,16 @@ function ManageSource() {
   const [selectedLevel, setSelectedLevel] = useState('');
   const [selectedEquipment, setSelectedEquipment] = useState('');
   const [selectedForce, setSelectedForce] = useState('');
+  
+  // --- NEW: Target Status Filter State ---
+  const [targetFilter, setTargetFilter] = useState(''); 
+  
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
 
   const [formData, setFormData] = useState({
-    id: '', name: '', category: '', equipment: '', level: '', force: '', primaryMuscles: '', executionType: 'Reps', instructions: '', coachNote: '', images: [] as string[] 
+    id: '', name: '', category: '', equipment: '', level: '', force: '', 
+    primaryMuscles: '', secondaryMuscles: '', 
+    executionType: 'Reps', instructions: '', coachNote: '', images: [] as string[] 
   });
   const [newImages, setNewImages] = useState<{ file: File; preview: string }[]>([]);
 
@@ -135,14 +138,40 @@ function ManageSource() {
       const matchesLevel = selectedLevel === '' || exercise.level === selectedLevel;
       const matchesEquipment = selectedEquipment === '' || exercise.equipment === selectedEquipment;
       const matchesForce = selectedForce === '' || exercise.force === selectedForce;
-      return matchesSearch && matchesMuscle && matchesLevel && matchesEquipment && matchesForce;
+      
+      // --- NEW: Target Status Logic ---
+      const targetFormatId = exercise.id.toLowerCase().replace(/_/g, '-');
+      const isInTarget = targetIds.has(targetFormatId);
+      const matchesTargetStatus = targetFilter === '' || 
+                                  (targetFilter === 'in_target' && isInTarget) || 
+                                  (targetFilter === 'not_in_target' && !isInTarget);
+
+      return matchesSearch && matchesMuscle && matchesLevel && matchesEquipment && matchesForce && matchesTargetStatus;
     });
-  }, [exercises, searchTerm, selectedMuscle, selectedLevel, selectedEquipment, selectedForce]);
+  }, [exercises, searchTerm, selectedMuscle, selectedLevel, selectedEquipment, selectedForce, targetFilter, targetIds]);
 
   const toggleSelection = (id: string) => {
     const newSelectedIds = new Set(selectedIds);
     if (newSelectedIds.has(id)) newSelectedIds.delete(id);
     else newSelectedIds.add(id);
+    setSelectedIds(newSelectedIds);
+  };
+
+  // --- NEW: Select All Filtered Logic ---
+  const handleSelectAllFiltered = () => {
+    const filteredIds = filteredExercises.map(ex => ex.id);
+    const areAllSelected = filteredIds.every(id => selectedIds.has(id));
+
+    const newSelectedIds = new Set(selectedIds);
+    
+    if (areAllSelected) {
+      // Deselect all currently filtered items
+      filteredIds.forEach(id => newSelectedIds.delete(id));
+    } else {
+      // Select all currently filtered items
+      filteredIds.forEach(id => newSelectedIds.add(id));
+    }
+    
     setSelectedIds(newSelectedIds);
   };
 
@@ -153,18 +182,15 @@ function ManageSource() {
     setIsGeneratingAI(true);
     try {
       const response = await fetch('/api/generate-notes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ exercises: selectedExercises }),
       });
 
       const data = await response.json();
-      
       if (response.ok && data.decoratedExercises) {
         for (const updatedEx of data.decoratedExercises) {
           await fetch(`/api/exercises?id=${updatedEx.id}`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
+            method: 'PUT', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(updatedEx),
           });
         }
@@ -175,8 +201,7 @@ function ManageSource() {
         alert("Failed to generate notes: " + (data.error || "Unknown error"));
       }
     } catch (error) {
-      console.error(error);
-      alert("Network error connecting to AI.");
+      console.error(error); alert("Network error connecting to AI.");
     } finally {
       setIsGeneratingAI(false);
     }
@@ -188,13 +213,12 @@ function ManageSource() {
 
     try {
       const response = await fetch('/api/target', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formattedExercises),
       });
 
       if (response.ok) {
-        alert(`Successfully added ${formattedExercises.length} exercises to the Target Library!`);
+        alert(`Successfully pushed ${formattedExercises.length} exercises to Target. Existing entries were updated!`);
         setSelectedIds(new Set()); 
         fetchTargetLibrary(); 
       } else {
@@ -243,54 +267,43 @@ function ManageSource() {
     const exerciseToSave = {
       ...formData,
       primaryMuscles: formData.primaryMuscles.split(',').map(item => item.trim()).filter(Boolean),
+      secondaryMuscles: formData.secondaryMuscles.split(',').map(item => item.trim()).filter(Boolean),
       instructions: formData.instructions.split('\n').map(item => item.trim()).filter(Boolean),
       newImages: base64Files, 
     };
 
     try {
       if (isEditing) {
-        await fetch(`/api/exercises?id=${formData.id}`, {
-          method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(exerciseToSave),
-        });
+        await fetch(`/api/exercises?id=${formData.id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(exerciseToSave) });
       } else {
         exerciseToSave.id = formData.name.toLowerCase().replace(/ /g, '_');
-        await fetch('/api/exercises', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(exerciseToSave),
-        });
+        await fetch('/api/exercises', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(exerciseToSave) });
       }
       resetForm();
       fetchExercises();
-    } catch (error) {
-      console.error("Could not save exercise", error);
-    }
+    } catch (error) { console.error("Could not save exercise", error); }
   };
 
   const handleAddNew = () => {
-    setFormData({ id: '', name: '', category: '', equipment: '', level: '', force: '', primaryMuscles: '', executionType: 'Reps', instructions: '', coachNote: '', images: [] });
+    setFormData({ id: '', name: '', category: '', equipment: '', level: '', force: '', primaryMuscles: '', secondaryMuscles: '', executionType: 'Reps', instructions: '', coachNote: '', images: [] });
     newImages.forEach(img => URL.revokeObjectURL(img.preview));
     setNewImages([]);
-    setIsEditing(false);
-    setIsModalOpen(true);
+    setIsEditing(false); setIsModalOpen(true);
   };
 
   const handleEdit = (exercise: Exercise) => {
     setFormData({
-      id: exercise.id,
-      name: exercise.name,
-      category: exercise.category,
-      equipment: exercise.equipment,
-      level: exercise.level,
-      force: exercise.force || '',
+      id: exercise.id, name: exercise.name, category: exercise.category, equipment: exercise.equipment,
+      level: exercise.level, force: exercise.force || '',
       primaryMuscles: exercise.primaryMuscles ? exercise.primaryMuscles.join(', ') : '',
+      secondaryMuscles: exercise.secondaryMuscles ? exercise.secondaryMuscles.join(', ') : '', 
       executionType: exercise.executionType || 'Reps', 
       instructions: exercise.instructions ? exercise.instructions.join('\n') : '',
-      coachNote: exercise.coachNote || '',
-      images: exercise.images || [] 
+      coachNote: exercise.coachNote || '', images: exercise.images || [] 
     });
     newImages.forEach(img => URL.revokeObjectURL(img.preview));
     setNewImages([]); 
-    setIsEditing(true);
-    setIsModalOpen(true);
+    setIsEditing(true); setIsModalOpen(true);
   };
 
   const handleDelete = async (id: string) => {
@@ -298,17 +311,14 @@ function ManageSource() {
     try {
       await fetch(`/api/exercises?id=${id}`, { method: 'DELETE' });
       fetchExercises(); 
-    } catch (error) {
-      console.error("Could not delete exercise", error);
-    }
+    } catch (error) { console.error("Could not delete exercise", error); }
   };
 
   const resetForm = () => {
-    setFormData({ id: '', name: '', category: '', equipment: '', level: '', force: '', primaryMuscles: '', executionType: 'Reps', instructions: '', coachNote: '', images: [] });
+    setFormData({ id: '', name: '', category: '', equipment: '', level: '', force: '', primaryMuscles: '', secondaryMuscles: '', executionType: 'Reps', instructions: '', coachNote: '', images: [] });
     newImages.forEach(img => URL.revokeObjectURL(img.preview));
     setNewImages([]);
-    setIsEditing(false);
-    setIsModalOpen(false);
+    setIsEditing(false); setIsModalOpen(false);
   };
 
   const renderedExerciseList = useMemo(() => {
@@ -319,20 +329,18 @@ function ManageSource() {
 
       return (
         <div key={exercise.id} style={{ 
-          display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-          borderBottom: '1px solid #ddd', padding: '15px 10px',
+          display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #ddd', padding: '15px 10px',
           backgroundColor: isInTarget ? '#e8f5e9' : 'transparent', borderRadius: '4px', marginBottom: '5px'
         }}>
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: '15px' }}>
-            <input 
-              type="checkbox" 
-              checked={selectedIds.has(exercise.id)} 
-              onChange={() => toggleSelection(exercise.id)} 
-              style={{ cursor: 'pointer', transform: 'scale(1.2)', marginTop: '5px' }} 
-            />
+            <input type="checkbox" checked={selectedIds.has(exercise.id)} onChange={() => toggleSelection(exercise.id)} style={{ cursor: 'pointer', transform: 'scale(1.2)', marginTop: '5px' }} />
             <div>
               <strong>{exercise.name}</strong> - {exercise.category}
               {isInTarget && <span style={{ marginLeft: '10px', fontSize: '0.8em', backgroundColor: '#4CAF50', color: 'white', padding: '2px 6px', borderRadius: '10px' }}>In Target 🎯</span>}
+              <div style={{ fontSize: '0.85em', color: '#555', marginTop: '4px' }}>
+                 Primary: {exercise.primaryMuscles?.join(', ') || 'N/A'} 
+                 {exercise.secondaryMuscles && exercise.secondaryMuscles.length > 0 && ` | Secondary: ${exercise.secondaryMuscles.join(', ')}`}
+              </div>
               {exercise.coachNote && (
                 <div style={{ marginTop: '8px', fontSize: '0.9em', color: '#4a148c', backgroundColor: '#f3e5f5', padding: '6px 10px', borderRadius: '4px', fontStyle: 'italic' }}>
                   💡 {exercise.coachNote}
@@ -348,6 +356,9 @@ function ManageSource() {
       );
     });
   }, [filteredExercises, targetIds, selectedIds]);
+
+  // Check if all filtered are selected for the button state
+  const areAllFilteredSelected = filteredExercises.length > 0 && filteredExercises.every(ex => selectedIds.has(ex.id));
 
   return (
     <div style={{ maxWidth: '900px', margin: '0 auto', padding: '20px' }}>
@@ -376,15 +387,32 @@ function ManageSource() {
           <option value="">All Equipment</option>
           {filterOptions.equipments.map(eq => <option key={eq} value={eq}>{eq}</option>)}
         </select>
+        {/* --- NEW: Target Status Dropdown --- */}
+        <select value={targetFilter} onChange={(e) => setTargetFilter(e.target.value)} style={{ padding: '8px' }}>
+          <option value="">All Sync Statuses</option>
+          <option value="in_target">In Target 🎯</option>
+          <option value="not_in_target">Not In Target</option>
+        </select>
       </div>
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-        <h3 style={{ marginTop: '5px' }}>Current Exercises ({filteredExercises.length})</h3>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+          <h3 style={{ margin: 0 }}>Current Exercises ({filteredExercises.length})</h3>
+          
+          {/* --- NEW: Select All Filtered Button --- */}
+          {filteredExercises.length > 0 && (
+            <button 
+              onClick={handleSelectAllFiltered}
+              style={{ padding: '4px 8px', fontSize: '0.85em', backgroundColor: areAllFilteredSelected ? '#e0e0e0' : '#4CAF50', color: areAllFilteredSelected ? '#333' : 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}
+            >
+              {areAllFilteredSelected ? 'Deselect All' : 'Select All Filtered'}
+            </button>
+          )}
+        </div>
         
         <div style={{ display: 'flex', gap: '10px' }}>
           <button 
-            onClick={handleGenerateAINotes} 
-            disabled={selectedIds.size === 0 || isGeneratingAI}
+            onClick={handleGenerateAINotes} disabled={selectedIds.size === 0 || isGeneratingAI}
             style={{ padding: '10px 15px', backgroundColor: selectedIds.size > 0 ? '#673ab7' : '#ccc', color: 'white', border: 'none', borderRadius: '4px', cursor: selectedIds.size > 0 ? 'pointer' : 'not-allowed' }}
           >
             {isGeneratingAI ? '🤖 Generating...' : `🤖 Generate Coach Notes (${selectedIds.size})`}
@@ -417,7 +445,6 @@ function ManageSource() {
                 <div><label style={{ display: 'block', fontSize: '0.9em', fontWeight: 'bold' }}>Equipment</label><input name="equipment" value={formData.equipment} onChange={handleChange} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }} /></div>
                 <div><label style={{ display: 'block', fontSize: '0.9em', fontWeight: 'bold' }}>Level</label><input name="level" value={formData.level} onChange={handleChange} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }} /></div>
                 <div><label style={{ display: 'block', fontSize: '0.9em', fontWeight: 'bold' }}>Force</label><input name="force" value={formData.force} onChange={handleChange} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }} /></div>
-                <div><label style={{ display: 'block', fontSize: '0.9em', fontWeight: 'bold' }}>Muscles (comma separated)</label><input name="primaryMuscles" value={formData.primaryMuscles} onChange={handleChange} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }} /></div>
                 
                 <div>
                   <label style={{ display: 'block', fontSize: '0.9em', fontWeight: 'bold' }}>Execution Type</label>
@@ -426,6 +453,11 @@ function ManageSource() {
                     <option value="Time">Time</option>
                   </select>
                 </div>
+              </div>
+              
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px', marginBottom: '15px' }}>
+                 <div><label style={{ display: 'block', fontSize: '0.9em', fontWeight: 'bold' }}>Primary Muscles (comma separated)</label><input name="primaryMuscles" value={formData.primaryMuscles} onChange={handleChange} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }} /></div>
+                 <div><label style={{ display: 'block', fontSize: '0.9em', fontWeight: 'bold' }}>Secondary Muscles (comma separated)</label><input name="secondaryMuscles" value={formData.secondaryMuscles} onChange={handleChange} style={{ width: '100%', padding: '8px', boxSizing: 'border-box' }} /></div>
               </div>
 
               <div style={{ marginBottom: '15px' }}>
@@ -458,12 +490,8 @@ function ManageSource() {
               </div>
 
               <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end', marginTop: '20px' }}>
-                <button type="button" onClick={resetForm} style={{ padding: '10px 20px', cursor: 'pointer', backgroundColor: '#e0e0e0', border: 'none', borderRadius: '4px', fontWeight: 'bold' }}>
-                  Cancel
-                </button>
-                <button type="submit" style={{ padding: '10px 20px', backgroundColor: '#007BFF', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}>
-                  {isEditing ? 'Save Changes' : 'Create Exercise'}
-                </button>
+                <button type="button" onClick={resetForm} style={{ padding: '10px 20px', cursor: 'pointer', backgroundColor: '#e0e0e0', border: 'none', borderRadius: '4px', fontWeight: 'bold' }}>Cancel</button>
+                <button type="submit" style={{ padding: '10px 20px', backgroundColor: '#007BFF', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}>{isEditing ? 'Save Changes' : 'Create Exercise'}</button>
               </div>
             </form>
           </div>
