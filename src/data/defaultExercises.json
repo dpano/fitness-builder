@@ -14,17 +14,17 @@
       ],
       "equipment": "Bodyweight",
       "difficulty": "Beginner",
-      "imageUrl": [
-        "/exercises/Arm_Circles/0.jpg",
-        "/exercises/Arm_Circles/1.jpg"
-      ],
       "executionType": "Reps",
       "instructions": [
         "Stand up and extend your arms straight out by the sides. The arms should be parallel to the floor and perpendicular (90-degree angle) to your torso. This will be your starting position.",
         "Slowly start to make circles of about 1 foot in diameter with each outstretched arm. Breathe normally as you perform the movement.",
         "Continue the circular motion of the outstretched arms for about ten seconds. Then reverse the movement, going the opposite direction."
       ],
-      "coachNote": "Maintain a smooth, controlled motion, focusing on the rotation from your shoulders rather than swinging your arms."
+      "coachNote": "Focus on controlled, full-range movements to effectively warm up your shoulders and improve mobility. Remember to breathe deeply throughout, linking your breath to the fluidity of your circles.",
+      "imageUrl": [
+        "/exercises/Arm_Circles/0.jpg",
+        "/exercises/Arm_Circles/1.jpg"
+      ]
     },
     {
       "id": "bear-crawl",
@@ -42,7 +42,7 @@
         "/exercises/Bear_Crawl/0.png"
       ],
       "executionType": "Time",
-      "coachNote": "Engage your core and keep your back flat like a tabletop to maximize the full-body benefits of the Bear Crawl."
+      "coachNote": "Keep your core tight and your hips low, moving with intentional control rather than speed. This full-body exercise is fantastic for coordination and stability, so really feel each step."
     },
     {
       "id": "bicycle-crunches",
@@ -60,7 +60,7 @@
         "/exercises/Bicycle_Crunches/0.webp"
       ],
       "executionType": "Reps",
-      "coachNote": "Focus on twisting through your torso to bring your opposite elbow to your knee, truly engaging your obliques."
+      "coachNote": "Engage your obliques by bringing your elbow towards the opposite knee with control, not just momentum. Focus on exhaling as you crunch to maximize your core engagement; you can slow it down for more muscle isolation."
     },
     {
       "id": "bird-dog",
@@ -78,7 +78,7 @@
         "/exercises/Bird_Dog/0.png"
       ],
       "executionType": "Reps",
-      "coachNote": "Move with slow, controlled precision, keeping your core stable and hips level to protect your lower back."
+      "coachNote": "Maintain a neutral spine and move slowly, extending your opposite arm and leg simultaneously while keeping your core stable. This is excellent for spinal stability and balance, so prioritize control over speed."
     },
     {
       "id": "body-twists",
@@ -96,7 +96,7 @@
         "/exercises/Body_Twist/0.jpg"
       ],
       "executionType": "Time",
-      "coachNote": "Keep your core engaged and movements controlled, allowing your breath to guide the twist."
+      "coachNote": "Keep your core engaged and your movements controlled, rotating from your torso rather than just swinging your arms. This improves spinal mobility and core strength; try adding a light weight like a medicine ball for more challenge."
     },
     {
       "id": "bodyweight-squat",
@@ -122,7 +122,7 @@
         "Begin the movement by flexing your knees and hips, sitting back with your hips.",
         "Continue down to full depth if you are able,and quickly reverse the motion until you return to the starting position. As you squat, keep your head and chest up and push your knees out."
       ],
-      "coachNote": "Keep your chest up and drive through your heels, envisioning sitting back into a chair to protect your knees and engage your glutes."
+      "coachNote": "Keep your chest up and drive your knees out, aiming for depth while maintaining a flat back. Focus on pushing through your heels as you stand, activating your glutes and quads effectively."
     },
     {
       "id": "burpees",
@@ -140,7 +140,7 @@
         "/exercises/Burpees/0.webp"
       ],
       "executionType": "Reps",
-      "coachNote": "Explode through each burpee, using your breath to power through the full body movement."
+      "coachNote": "Explode through each phase of the burpee, from the jump to the push-up, maintaining a strong plank position. If you need a modification, step back one leg at a time instead of jumping, or perform an incline push-up."
     },
     {
       "id": "butt-kicks",
@@ -157,7 +157,7 @@
         "/exercises/Butt_Kicks/0.jpg"
       ],
       "executionType": "Time",
-      "coachNote": "Pump your arms and actively bring your heels towards your glutes to engage your hamstrings fully."
+      "coachNote": "Focus on bringing your heels as close to your glutes as possible with each kick, maintaining a quick and consistent tempo. This dynamic warm-up is great for increasing heart rate and stretching your quadriceps."
     },
     {
       "id": "cat-cow",
@@ -175,7 +175,7 @@
         "/exercises/Cat_Cow/0.webp"
       ],
       "executionType": "Time",
-      "coachNote": "Synchronize your movement with your breath, flowing smoothly between the arch and round for spinal mobility."
+      "coachNote": "Synchronize your breath with your movement, inhaling as you drop your belly for 'cow' and exhaling as you arch for 'cat'. This gentle exercise enhances spinal mobility and can relieve back tension."
     },
     {
       "id": "chair-dips",
@@ -194,7 +194,7 @@
         "/exercises/Dips_-_Triceps_Version/1.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Keep your elbows pointing straight back and chest up, focusing on a strong triceps contraction."
+      "coachNote": "Keep your hips close to the chair and control your descent, lowering until your elbows are at about a 90-degree angle. For an easier modification, keep your knees bent; for more challenge, extend your legs."
     },
     {
       "id": "chest-expansions",
@@ -212,7 +212,7 @@
         "/exercises/Chest_Expansions/1.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Inhale deeply as you open your chest, feeling a great stretch across your shoulders and pectorals."
+      "coachNote": "Focus on opening your chest and squeezing your shoulder blades together with each expansion, stretching the pectorals. This is a great exercise for improving posture and increasing chest flexibility."
     },
     {
       "id": "childs-pose",
@@ -238,7 +238,7 @@
         "Lower your buttocks down to sit on your heels. Let your arms drag along the floor as you sit back to stretch your entire spine.",
         "Once you settle onto your heels, bring your hands next to your feet and relax. \"breathe\" into your back. Rest your forehead on the floor. Avoid this position if you have knee problems."
       ],
-      "coachNote": "Relax into this restorative pose, focusing on deep, calming breaths to release tension in your lower back and hips."
+      "coachNote": "Sink deeply into this pose, allowing your forehead to rest on the mat and taking deep, calming breaths into your back. It's a wonderful restorative stretch for your hips, lower back, and shoulders, perfect for relaxation."
     },
     {
       "id": "cobra-stretch",
@@ -256,7 +256,7 @@
         "/exercises/Cobra_Stretch/0.webp"
       ],
       "executionType": "Time",
-      "coachNote": "Gently lift your chest using your back muscles, keeping your shoulders relaxed and neck long."
+      "coachNote": "Gently lift your chest off the floor, keeping your hips down and shoulders relaxed away from your ears. This stretch helps improve spinal flexibility and strengthens the back muscles, remember to breathe smoothly."
     },
     {
       "id": "crunch",
@@ -275,7 +275,7 @@
         "/exercises/Crunches/1.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Exhale as you crunch, focusing on pulling your navel to your spine to protect your neck."
+      "coachNote": "Focus on engaging your core to lift your shoulder blades off the floor, rather than pulling with your neck. Exhale sharply as you crunch up and control the movement back down to protect your spine."
     },
     {
       "id": "diamond-push-up",
@@ -294,7 +294,7 @@
         "/exercises/Push-Ups_-_Close_Triceps_Position/1.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Focus on keeping your elbows tucked in close to your body to maximize triceps engagement."
+      "coachNote": "Keep your elbows tucked in close to your body and your hands forming a diamond shape directly under your chest to maximize triceps engagement. For modification, perform this on an incline or with your knees on the ground."
     },
     {
       "id": "donkey-kicks",
@@ -313,7 +313,7 @@
         "/exercises/Glute_Kickback/1.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Squeeze your glutes powerfully at the top of each kick for maximum muscle activation."
+      "coachNote": "Squeeze your glutes at the top of each kick, avoiding arching your lower back by keeping your core engaged. Focus on controlled movements to really target those glutes effectively."
     },
     {
       "id": "dumbbell-bicep-curl",
@@ -339,7 +339,7 @@
         "Then, inhale and slowly begin to lower the dumbbells back to the starting position.",
         "Repeat for the recommended amount of repetitions."
       ],
-      "coachNote": "Squeeze at the top of each curl and control the eccentric (lowering) phase to maximize bicep growth."
+      "coachNote": "Ensure a full range of motion, fully extending your arms at the bottom and squeezing your biceps at the top. Avoid swinging the dumbbells; if you are, try using lighter weight or performing alternate arm curls."
     },
     {
       "id": "dumbbell-calf-raise",
@@ -358,7 +358,7 @@
         "/exercises/Standing_Dumbbell_Calf_Raise/1.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Achieve a full range of motion by pressing high onto your toes and controlling the descent."
+      "coachNote": "Achieve a full stretch at the bottom and a powerful squeeze at the top of each rep, rising onto the balls of your feet. For an increased challenge, perform these on an elevated surface like a step to enhance the range of motion."
     },
     {
       "id": "dumbbell-deadlift",
@@ -377,7 +377,7 @@
         "/exercises/Stiff-Legged_Dumbbell_Deadlift/1.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Engage your core and maintain a flat back throughout the movement, hinging primarily at your hips."
+      "coachNote": "Maintain a flat back and hinge at your hips, feeling the stretch in your hamstrings as you lower the dumbbells. Drive through your heels to stand up, powerfully squeezing your glutes at the top, or try with a kettlebell for a different grip."
     },
     {
       "id": "dumbbell-floor-press",
@@ -403,7 +403,7 @@
         "Lower the weights until your upper arm comes in contact with the floor. You can tuck your elbows to emphasize triceps size and strength, or to focus on your chest angle your arms to the side.",
         "Pause at the bottom, and then bring the weight together at the top by extending through the elbows."
       ],
-      "coachNote": "Brace your core and drive through your heels, pressing the dumbbells straight up while keeping your elbows tucked to protect your shoulders and isolate your triceps."
+      "coachNote": "Press the dumbbells straight up towards the ceiling, keeping your back flat on the floor to stabilize your shoulders. This variation is great for chest and triceps development, and is often safer for those with shoulder mobility limitations than a full bench press."
     },
     {
       "id": "dumbbell-front-raise",
@@ -422,7 +422,7 @@
         "/exercises/Side_Laterals_to_Front_Raise/1.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Keep the movement controlled and deliberate, avoiding any swinging to isolate your shoulders."
+      "coachNote": "Lift the dumbbells with controlled movement, leading with your shoulders until they are roughly parallel to the floor, avoiding any momentum. Keep a slight bend in your elbows and focus on isolating the front deltoids."
     },
     {
       "id": "dumbbell-goblet-squat",
@@ -441,7 +441,7 @@
         "/exercises/Goblet_Squat/1.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Drive through your heels and keep your chest upright, allowing your elbows to track inside your knees."
+      "coachNote": "Hold the dumbbell close to your chest, keeping your elbows inside your knees as you squat down, maintaining an upright torso. This is an excellent exercise for perfecting your squat form, and can also be done with a kettlebell."
     },
     {
       "id": "dumbbell-hammer-curl",
@@ -460,7 +460,7 @@
         "/exercises/Alternate_Hammer_Curl/1.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Keep your elbows pinned to your sides and focus on a strong, controlled squeeze in your forearms and biceps."
+      "coachNote": "Keep your wrists neutral, with palms facing each other throughout the movement, to target your brachialis and forearms more effectively. Control both the lifting and lowering phases for optimal muscle engagement."
     },
     {
       "id": "dumbbell-lateral-raise",
@@ -479,7 +479,7 @@
         "/exercises/Side_Lateral_Raise/1.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Lead with your elbows and raise the dumbbells only to shoulder height, maintaining tension in your deltoids."
+      "coachNote": "Lead with your elbows, lifting the dumbbells out to the sides until your arms are parallel to the floor, with a slight bend in the elbow. Focus on isolating your side deltoids and avoid shrugging your shoulders."
     },
     {
       "id": "dumbbell-lunges",
@@ -507,7 +507,7 @@
         "Using mainly the heel of your foot, push up and go back to the starting position as you exhale.",
         "Repeat the movement for the recommended amount of repetitions and then perform with the left leg."
       ],
-      "coachNote": "Step forward with control, keeping your front knee aligned over your ankle and your back knee hovering just above the floor for deep quad and glute work."
+      "coachNote": "Step forward or backward, ensuring your front knee stays over your ankle and your back knee gently taps the floor. Maintain a strong, upright posture and control your balance throughout each repetition, or try doing these as bodyweight only."
     },
     {
       "id": "dumbbell-overhead-press",
@@ -526,7 +526,7 @@
         "/exercises/Dumbbell_Shoulder_Press/1.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Press the dumbbells straight overhead with conviction, exhaling as you drive upwards and keeping your core tight."
+      "coachNote": "Engage your core tightly and press the dumbbells directly overhead until your arms are fully extended, maintaining a stable base. This powerful exercise builds shoulder and triceps strength, and can also be done with a barbell for greater load."
     },
     {
       "id": "dumbbell-row",
@@ -545,7 +545,7 @@
         "/exercises/Bent_Over_Two-Dumbbell_Row/1.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Pull the dumbbell towards your hip, squeezing your shoulder blade at the top to fully engage your back muscles."
+      "coachNote": "Keep your back flat and pull the dumbbell towards your hip, squeezing your shoulder blade at the top of the movement. Focus on using your back muscles, not just your arms, and control the eccentric (lowering) phase."
     },
     {
       "id": "dumbbell-russian-twist",
@@ -564,25 +564,7 @@
         "/exercises/Russian_Twist/1.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Rotate from your torso, not just your arms, keeping your core engaged and feet stable for an effective twist."
-    },
-    {
-      "id": "dumbbell-skull-crushers",
-      "name": "Dumbbell Skull Crushers",
-      "muscleGroup": "Arms",
-      "equipment": "Dumbbell",
-      "instructions": [
-        "Lie on your back with dumbbells held straight up over your chest.",
-        "Bend only your elbows to lower the weights toward your ears.",
-        "Push the weights back up to the start."
-      ],
-      "difficulty": "Intermediate",
-      "type": "Strength",
-      "imageUrl": [
-        "/exercises/Dumbbell_Skull_Crushers/0.jpg"
-      ],
-      "executionType": "Reps",
-      "coachNote": "Keep your elbows pointed towards the ceiling and control the weight's descent carefully to protect your joints."
+      "coachNote": "Engage your obliques by rotating your torso and tapping the dumbbell on each side, keeping your core tight and your feet elevated for maximum challenge. Control the twist rather than just swinging, or use a medicine ball for a different feel."
     },
     {
       "id": "dumbbell-step-ups",
@@ -610,7 +592,7 @@
         "Step down with the left leg by flexing the hip and knee of the right leg as you inhale. Return to the original standing position by placing the right foot of to next to the left foot on the initial position.",
         "Repeat with the right leg for the recommended amount of repetitions and then perform with the left leg."
       ],
-      "coachNote": "Drive through the heel of your stepping foot, focusing on controlling the descent to build powerful leg strength and stability."
+      "coachNote": "Drive through the heel of your stepping leg, using your glutes and quads to lift your body onto the box or bench. Control your descent slowly and intentionally to maximize muscle engagement and stability."
     },
     {
       "id": "dumbbell-swing",
@@ -628,7 +610,7 @@
         "/exercises/Dumbbell_Swings/0.webp"
       ],
       "executionType": "Reps",
-      "coachNote": "Power the swing with your hips and glutes, allowing the dumbbell to float, not be lifted, with your arms."
+      "coachNote": "Hinge powerfully at your hips, using your glutes and hamstrings to drive the dumbbell forward, not your arms. Maintain a flat back throughout the swing to protect your lower back and maximize power, or try using a kettlebell."
     },
     {
       "id": "dumbbell-thrusters",
@@ -646,7 +628,7 @@
         "/exercises/Dumbbell_Thrusters/0.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Explode from the bottom of your squat directly into an overhead press, using your leg drive for momentum."
+      "coachNote": "Combine a squat and an overhead press in one fluid movement, using the momentum from your legs to drive the dumbbells overhead. This is a fantastic full-body exercise for power and endurance, so focus on a seamless transition."
     },
     {
       "id": "dumbbell-triceps-extension",
@@ -665,7 +647,7 @@
         "/exercises/Decline_Dumbbell_Triceps_Extension/1.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Focus on isolating the triceps and maintaining a strong mind-muscle connection as you extend your arms."
+      "coachNote": "Keep your elbows tucked close to your head and focus solely on extending and flexing your triceps. Control the weight throughout the entire movement, avoiding any swinging or momentum."
     },
     {
       "id": "flutter-kicks",
@@ -692,7 +674,7 @@
         "Then lower the left leg as you lift the right leg.",
         "Continue alternating in this manner (as though you are doing a flutter kick in water) until you have done the recommended amount of repetitions for each leg. Make sure that you keep a controlled movement at all times. Tip: You will breathe normally as you perform this movement."
       ],
-      "coachNote": "Keep your lower back pressed into the floor and perform small, controlled kicks, breathing deeply to engage your core effectively."
+      "coachNote": "Press your lower back firmly into the floor and perform small, controlled kicks, engaging your core throughout. This exercise effectively targets your lower abs; focus on keeping your movements precise."
     },
     {
       "id": "forward-lunge",
@@ -711,7 +693,7 @@
         "/exercises/Bodyweight_Walking_Lunge/1.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Step forward with control, ensuring your front knee stays directly over your ankle and your core remains stable."
+      "coachNote": "Step forward and lower your hips until both knees are bent at approximately 90-degree angles, ensuring your front knee stays behind your toes. Maintain a stable core and an upright posture to maximize balance and muscle activation."
     },
     {
       "id": "glute-bridge",
@@ -730,7 +712,7 @@
         "/exercises/Barbell_Glute_Bridge/1.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Drive through your heels and squeeze your glutes at the top, lifting your hips until your body forms a straight line."
+      "coachNote": "Drive through your heels to lift your hips off the floor, squeezing your glutes powerfully at the top of the movement. Keep your core engaged to avoid arching your lower back, focusing on that strong glute contraction."
     },
     {
       "id": "hamstring-stretch",
@@ -740,38 +722,50 @@
       "primaryMuscles": [
         "hamstrings"
       ],
-      "secondaryMuscles": [],
+      "secondaryMuscles": [
+        "Glutes",
+        "Calves",
+        "Lower Back"
+      ],
       "equipment": "Bodyweight",
       "difficulty": "Beginner",
-      "imageUrl": [
-        "/exercises/Hamstring_Stretch/0.jpg",
-        "/exercises/Hamstring_Stretch/1.jpg"
-      ],
       "executionType": "Reps",
       "instructions": [
-        "Lie on your back with one leg extended above you, with the hip at ninety degrees. Keep the other leg flat on the floor.",
-        "Loop a belt, band, or rope over the ball of your foot. This will be your starting position.",
-        "Pull on the belt to create tension in the calves and hamstrings. Hold this stretch for 10-30 seconds, and repeat with the other leg."
+        "Stand tall and step one foot forward, keeping that front leg straight with your heel on the ground and toes pointed up.",
+        "Bend your back knee slightly and rest your hands on your thighs for support.",
+        "Hinge forward from your hips, keeping your back completely flat, until you feel a comfortable stretch along the back of your straight leg.",
+        "Hold the position steadily, then switch to the other leg."
       ],
-      "coachNote": "Gently lean into the stretch from your hips, keeping your back straight and breathing deeply to lengthen those hamstrings effectively."
+      "coachNote": "Never bounce while holding a static stretch, as this can cause the muscle to tighten up defensively. Breathe deeply and naturally—try to sink slightly deeper into the stretch every time you exhale. To protect your joints, avoid pressing down directly on the knee of your straight leg; keep your hands resting safely on your thighs instead. ",
+      "imageUrl": [
+        "/exercises/hamstring-stretch/1780682596191_0.webp"
+      ]
     },
     {
       "id": "hops-on-the-spot",
       "name": "Hops On The Spot",
-      "muscleGroup": "Legs",
-      "equipment": "Bodyweight",
-      "instructions": [
-        "Stand with your feet together and hands on your hips.",
-        "Perform small vertical hops on the spot, staying on the balls of your feet."
-      ],
-      "difficulty": "Beginner",
       "type": "Warmup",
+      "muscleGroup": "Legs",
+      "primaryMuscles": [
+        "Calf"
+      ],
+      "secondaryMuscles": [
+        "Quadriceps",
+        "Core"
+      ],
+      "equipment": "Bodyweight",
+      "difficulty": "Beginner",
+      "executionType": "Reps",
+      "instructions": [
+        "Stand straight with your feet close together and hands on your hips.",
+        "Bounce lightly on the balls of your feet, staying in the same spot.",
+        "Land softly on your toes before springing back up."
+      ],
+      "coachNote": "Keep your knees slightly bent to absorb the impact; never lock them out. Breathe fluidly, inhaling through the nose and exhaling through the mouth. If jumping is too stressful on your joints, substitute this with a brisk march in place.",
       "imageUrl": [
         "/exercises/Hops_On_The_Spot/0.png",
         "/exercises/Hops_On_The_Spot/1.png"
-      ],
-      "executionType": "Reps",
-      "coachNote": "Stay light on the balls of your feet and keep your movements quick and bouncy to maintain intensity."
+      ]
     },
     {
       "id": "jumping-jacks",
@@ -789,7 +783,7 @@
         "/exercises/Star_Jump/1.jpg"
       ],
       "executionType": "Time",
-      "coachNote": "Maintain a steady rhythm and focus on controlled, full-body coordination, breathing consistently."
+      "coachNote": "Coordinate your arm and leg movements with light, controlled hops, landing softly on the balls of your feet. This classic cardio exercise gets your heart rate up and warms up your entire body efficiently."
     },
     {
       "id": "knee-to-chest",
@@ -808,7 +802,7 @@
         "/exercises/One_Knee_To_Chest/1.jpg"
       ],
       "executionType": "Time",
-      "coachNote": "Gently pull your knee towards your chest, using your breath to deepen the stretch and release tension."
+      "coachNote": "Gently pull one or both knees towards your chest, allowing your lower back to relax and flatten against the floor. This stretch is excellent for releasing tension in the lower back and hips, so breathe deeply and enjoy it."
     },
     {
       "id": "leg-raises",
@@ -826,7 +820,7 @@
       "imageUrl": [
         "/exercises/leg-raises/1777825961024_0.jpg"
       ],
-      "coachNote": "Keep your lower back pressed firmly into the ground throughout the movement to protect your spine and engage your core."
+      "coachNote": "Keep your lower back pressed firmly into the floor throughout the entire movement, engaging your core as you raise and lower your legs. Control the descent slowly to maximize abdominal engagement and protect your spine."
     },
     {
       "id": "leg-swings",
@@ -845,7 +839,7 @@
         "/exercises/Front_Leg_Raises/1.jpg"
       ],
       "executionType": "Time",
-      "coachNote": "Use smooth, controlled motions to gently warm up your hips and improve your range of motion."
+      "coachNote": "Use controlled momentum to swing your leg forward and backward, gradually increasing your range of motion while maintaining an upright posture. This dynamic stretch is excellent for hip mobility and warming up your leg muscles."
     },
     {
       "id": "mountain-climbers",
@@ -871,7 +865,7 @@
         "Begin in a pushup position, with your weight supported by your hands and toes. Flexing the knee and hip, bring one leg until the knee is approximately under the hip. This will be your starting position.",
         "Explosively reverse the positions of your legs, extending the bent leg until the leg is straight and supported by the toe, and bringing the other foot up with the hip and knee flexed. Repeat in an alternating fashion for 20-30 seconds."
       ],
-      "coachNote": "Maintain a strong plank position with a tight core, driving your knees to your chest with controlled speed."
+      "coachNote": "Drive your knees towards your chest in a quick, alternating rhythm, keeping your hips low and your core tight, just like you're climbing a mountain. Maintain a strong plank position to maximize the core and cardio benefits."
     },
     {
       "id": "neck-rotations",
@@ -887,7 +881,7 @@
         "/exercises/Neck_Rotations/0.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Move slowly and gently, listening to your body to release any stiffness in your neck."
+      "coachNote": "Perform slow and gentle rotations of your head, moving through a comfortable range of motion to release any tension in your neck. Focus on smooth, controlled movements and avoid forcing your head past a comfortable point."
     },
     {
       "id": "neck-tilts",
@@ -905,7 +899,7 @@
         "/exercises/Side_Neck_Stretch/1.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Perform these tilts with care, feeling a gentle stretch without forcing any movement."
+      "coachNote": "Gently tilt your ear towards your shoulder, feeling a stretch along the side of your neck, and hold for a few breaths. Avoid forcing the stretch; instead, let gravity assist and breathe into any tension you feel."
     },
     {
       "id": "pike-push-up",
@@ -923,7 +917,7 @@
         "/exercises/Pike_Pushup/0.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Focus on driving through your shoulders and keeping your core engaged to lift your body with control."
+      "coachNote": "Position your hips high and drive your head towards the floor between your hands, focusing the effort on your shoulders and triceps. To increase the challenge and shoulder activation, elevate your feet on a sturdy surface."
     },
     {
       "id": "plank",
@@ -936,16 +930,15 @@
       "secondaryMuscles": [],
       "equipment": "Bodyweight",
       "difficulty": "Beginner",
-      "imageUrl": [
-        "/exercises/Plank/0.jpg",
-        "/exercises/Plank/1.jpg"
-      ],
       "executionType": "Reps",
       "instructions": [
         "Get into a prone position on the floor, supporting your weight on your toes and your forearms. Your arms are bent and directly below the shoulder.",
         "Keep your body straight at all times, and hold this position as long as possible. To increase difficulty, an arm or leg can be raised."
       ],
-      "coachNote": "Engage your entire core, maintain a straight line from head to heels, and breathe deeply to hold strong."
+      "coachNote": "Maintain a straight line from your head to your heels, engaging your core, glutes, and quads to prevent your hips from sagging or rising too high. Breathe deeply and continuously, focusing on holding that strong, stable position; you can modify by dropping to your knees.",
+      "imageUrl": [
+        "/exercises/plank/1780682178516_0.jpg"
+      ]
     },
     {
       "id": "push-up",
@@ -964,7 +957,7 @@
         "/exercises/Pushups/1.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Keep your body in a straight line from head to heels, engaging your core and squeezing your glutes."
+      "coachNote": "Lower your chest towards the floor, keeping your elbows tucked slightly, and push back up with power, engaging your chest and triceps. If a full push-up is too challenging, try them with your hands on an elevated surface (incline push-ups) or from your knees."
     },
     {
       "id": "reverse-lunge",
@@ -983,7 +976,7 @@
         "/exercises/Crossover_Reverse_Lunge/1.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Step directly back with control, maintaining balance and keeping your front knee stable over your ankle."
+      "coachNote": "Step backward and lower your hips until both knees are bent at approximately 90-degree angles, keeping your front knee aligned over your ankle. This variation can be easier on the knees and helps improve balance and stability."
     },
     {
       "id": "shoulder-rotations",
@@ -1001,7 +994,7 @@
         "/exercises/Shoulder_Circles/1.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Perform smooth, deliberate circles to warm up your shoulder joints and improve mobility."
+      "coachNote": "Perform smooth, controlled circular movements with your shoulders, going both forwards and backwards to improve mobility and warm up the shoulder joint. This is an excellent warm-up to prepare your shoulders for more intense upper body work."
     },
     {
       "id": "side-plank",
@@ -1019,7 +1012,7 @@
         "/exercises/Side_Plank/0.jpg"
       ],
       "executionType": "Time",
-      "coachNote": "Maintain a rigid straight line from your head to your heels, powerfully engaging your obliques for stability."
+      "coachNote": "Form a straight line from your head to your heels, engaging your obliques and lifting your hips high, keeping your body stable. If it's too challenging, you can modify by bending your bottom knee and supporting yourself on your shin."
     },
     {
       "id": "side-to-side-hops",
@@ -1037,7 +1030,7 @@
         "/exercises/Lateral_Cone_Hops/1.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Stay light on your feet and focus on quick, agile movements, landing softly to protect your joints."
+      "coachNote": "Stay light on your feet and use quick, controlled movements to hop from side to side, engaging your core for stability. This dynamic exercise improves agility and coordination while also raising your heart rate."
     },
     {
       "id": "single-hip-rotations",
@@ -1056,7 +1049,7 @@
         "/exercises/Standing_Hip_Circles/1.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Isolate the movement to your hip joint, focusing on a fluid, controlled rotation to enhance mobility."
+      "coachNote": "Perform gentle, controlled circles with your knee, moving your hip through its full range of motion. This helps to lubricate the hip joint and improve flexibility, making it a great warm-up for lower body exercises."
     },
     {
       "id": "single-leg-glute-bridge",
@@ -1082,7 +1075,7 @@
         "Execute the movement by driving through the heel, extending your hip upward and raising your glutes off of the ground.",
         "Extend as far as possible, pause and then return to the starting position."
       ],
-      "coachNote": "Push through your heel and squeeze your glute at the top, maintaining a stable hip alignment throughout the movement."
+      "coachNote": "Drive through the heel of your planted foot to lift your hips, squeezing your glute at the top, while keeping your other leg extended. Maintain hip stability and avoid letting your hips sag or tilt to one side."
     },
     {
       "id": "single-leg-hops",
@@ -1101,26 +1094,27 @@
         "/exercises/Single-Leg_Hop_Progression/1.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Focus on stability and controlled landings to strengthen your ankle and leg stabilizing muscles."
+      "coachNote": "Stay light and agile on the ball of your foot, engaging your core for balance with each hop. This exercise is fantastic for improving ankle stability, leg power, and proprioception."
     },
     {
       "id": "standing-quad-stretch",
       "name": "Standing Quad Stretch",
+      "type": "Cooldown",
       "muscleGroup": "Legs",
+      "primaryMuscles": [],
+      "secondaryMuscles": [],
       "equipment": "Bodyweight",
+      "difficulty": "Beginner",
+      "executionType": "Time",
       "instructions": [
         "Stand on one leg and pull your other heel toward your bottom.",
         "Hold your foot with your hand and keep your knees close together.",
         "Use a wall for balance if you need to."
       ],
-      "difficulty": "Beginner",
-      "type": "Cooldown",
+      "coachNote": "Grab your ankle and gently pull your heel towards your glute, keeping your knees together and maintaining an upright posture. Focus on balancing and feeling the stretch through the front of your thigh, deepening it with your breath.",
       "imageUrl": [
-        "/exercises/Quad_Stretch/0.jpg",
-        "/exercises/Quad_Stretch/1.jpg"
-      ],
-      "executionType": "Time",
-      "coachNote": "Gently pull your heel towards your glute, keeping your knees together and feeling the stretch along the front of your thigh."
+        "/exercises/standing-quad-stretch/1780813263396_0.webp"
+      ]
     },
     {
       "id": "superman",
@@ -1147,7 +1141,7 @@
         "Slowly begin to lower your arms, legs and chest back down to the starting position while inhaling.",
         "Repeat for the recommended amount of repetitions prescribed in your program."
       ],
-      "coachNote": "Focus on squeezing your glutes and lower back simultaneously, lifting with control, not momentum, to strengthen your posterior chain."
+      "coachNote": "Lift your chest and thighs off the floor simultaneously, squeezing your glutes and lower back muscles, but avoid hyperextending your spine. Perform this movement slowly and with control to maximize muscle engagement and build strength in your posterior chain."
     },
     {
       "id": "torso-rotations",
@@ -1165,7 +1159,7 @@
         "/exercises/Torso_Rotation/1.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Control the rotation from your core, avoiding momentum and focusing on a gentle stretch through your mid-back."
+      "coachNote": "Keep your hips stable and engage your core to rotate your torso from side to side, avoiding just swinging your arms. This exercise improves spinal mobility and core rotational strength, crucial for everyday movements."
     },
     {
       "id": "wide-grip-push-up",
@@ -1183,7 +1177,7 @@
         "/exercises/Push-Up_Wide/1.jpg"
       ],
       "executionType": "Reps",
-      "coachNote": "Lower with control to feel a deep stretch in your chest, then powerfully push back up from the floor."
+      "coachNote": "Position your hands wider than shoulder-width apart to emphasize your outer chest muscles as you lower down. Ensure a full range of motion, bringing your chest close to the floor, and modify with an incline if needed."
     },
     {
       "id": "air-bike",
@@ -1209,7 +1203,7 @@
         "Crunch to the opposite side as you cycle your legs and bring closer your left elbow to your right knee and exhale.",
         "Continue alternating in this manner until all of the recommended repetitions for each side have been completed."
       ],
-      "coachNote": "Focus on bringing your elbow towards the opposite knee with control, maintaining a steady pace and keeping your lower back pressed into the floor to truly engage your core."
+      "coachNote": "Focus on engaging your core to bring your elbow towards the opposite knee, mimicking a pedaling motion with your legs. Exhale forcefully as you crunch, making sure your lower back stays pressed into the mat."
     },
     {
       "id": "all-fours-quad-stretch",
@@ -1234,7 +1228,7 @@
         "Use your hand to hold the foot or ankle, keeping the knee fully flexed, stretching the quadriceps and hip flexors.",
         "Focus on extending your hips, thrusting them towards the floor. Hold for 10-20 seconds and then switch sides."
       ],
-      "coachNote": "Breathe deeply into the stretch, allowing your quad to gently lengthen with each exhale."
+      "coachNote": "From an all-fours position, gently bring one foot towards your glute and feel the stretch through your quadriceps. Maintain a neutral spine and breathe deeply into the stretch, avoiding any arching in your lower back."
     },
     {
       "id": "alternate-heel-touchers",
@@ -1259,7 +1253,7 @@
         "Now crunch over your torso forward and up around 3-4 inches to the left side and touch your left heel as you hold the contraction for a second. Exhale while performing this movement and then go back to the starting position as you inhale. Now that both heels have been touched, that is considered 1 repetition.",
         "Continue alternating sides in this manner until all prescribed repetitions are done."
       ],
-      "coachNote": "Engage your obliques by reaching towards your heel with each side, keeping your core tight and neck relaxed."
+      "coachNote": "Lie on your back with knees bent and feet flat, then lift your shoulder blades slightly off the ground while reaching alternately for your heels. Engage your obliques with each reach, keeping the movement controlled and deliberate."
     },
     {
       "id": "bent-knee-hip-raise",
@@ -1284,7 +1278,7 @@
         "Squeeze your abs at the top of the movement for a second and then return to the starting position slowly as you breathe in. Tip: Maintain a controlled motion at all times.",
         "Repeat for the recommended amount of repetitions."
       ],
-      "coachNote": "Lift your hips by engaging your lower abdominals, not swinging your legs, and slowly lower with control."
+      "coachNote": "With your knees bent and feet off the floor, lift your hips towards the ceiling using your lower abs, focusing on a controlled movement. Squeeze at the top and slowly lower your hips back down, avoiding swinging your legs."
     },
     {
       "id": "body-up",
@@ -1311,7 +1305,7 @@
         "Slowly lower your forearms back to the ground by allowing the elbows to flex.",
         "Repeat."
       ],
-      "coachNote": "Focus on driving through your triceps and maintaining core stability as you press your body upwards."
+      "coachNote": "Explode upwards using your upper body and core strength, transitioning from a lying position to sitting or standing. This is a dynamic full-body movement that requires good coordination and power, so focus on a fluid transition."
     },
     {
       "id": "freehand-jump-squat",
@@ -1341,7 +1335,7 @@
         "When you touch the floor again, immediately squat down and jump again.",
         "Repeat for the recommended amount of repetitions."
       ],
-      "coachNote": "Explode powerfully through your heels to maximize vertical height, and remember to land softly with bent knees to absorb impact."
+      "coachNote": "Explode upwards from the bottom of your squat, driving through your heels and landing softly back into a squat position. This plyometric exercise builds explosive power in your glutes and quads, so focus on a powerful launch and soft landing."
     },
     {
       "id": "groiners",
@@ -1364,7 +1358,7 @@
         "Using both legs, jump forward landing with your feet next to your hands. Keep your head up as you do so.",
         "Return to the starting position and immediately repeat the movement, continuing for 10-20 repetitions."
       ],
-      "coachNote": "Push your hips back and maintain a straight spine as you explode forward, stretching your adductors and improving hip mobility."
+      "coachNote": "Perform these as a dynamic warm-up, driving one knee towards your elbow in a plank position, then switching legs rapidly. This movement is excellent for improving hip flexibility and core stability."
     },
     {
       "id": "incline-push-up",
@@ -1390,7 +1384,7 @@
         "Position forefoot back from bench or platform with arms and body straight. Arms should be perpendicular to body. Keeping body straight, lower chest to edge of box or platform by bending arms.",
         "Push body up until arms are extended. Repeat."
       ],
-      "coachNote": "Keep your core tight and your body in a straight line from head to heels, driving through your hands to effectively work your upper chest."
+      "coachNote": "Place your hands on an elevated surface like a bench or sturdy table, which makes the push-up easier and allows you to focus on proper chest engagement. Maintain a straight line from head to heels, lowering your chest towards the edge of your chosen surface."
     },
     {
       "id": "knee-circles",
@@ -1416,7 +1410,7 @@
         "Now move your knees in a circular motion as you breathe normally.",
         "Repeat for the recommended amount of repetitions."
       ],
-      "coachNote": "Move through the full range of motion with controlled circles, gently lubricating your knee joints and improving flexibility."
+      "coachNote": "Gently rotate your knees in circles, either both together or one at a time, to warm up your knee joints and improve mobility. This movement is great for loosening up before squats or other leg exercises."
     },
     {
       "id": "lateral-bound",
@@ -1447,7 +1441,7 @@
         "Upon landing, immediately push off in the opposite direction, returning to your original start position.",
         "Continue back and forth for several repetitions."
       ],
-      "coachNote": "Focus on an explosive push-off and a soft, controlled landing to maximize power and absorb impact effectively."
+      "coachNote": "Explode sideways from one foot, driving off the ground and landing softly on the opposite foot, absorbing the impact like a spring. This exercise builds incredible lateral power and agility, crucial for many sports and dynamic movements."
     },
     {
       "id": "seated-front-deltoid",
@@ -1472,7 +1466,7 @@
         "Keeping your elbows straight, attempt to move your arms to the front, with your partner gently restraining you to prevent any actual movement for 10-20 seconds.",
         "Now, relax your muscles and allow your partner to gently increase the stretch on the shoulders and chest. Hold for 10 to 20 seconds."
       ],
-      "coachNote": "Control the movement on both the way up and the way down, feeling the steady engagement in your front shoulders."
+      "coachNote": "If using light weights or bands, sit tall and focus on isolating your front deltoids, lifting with controlled movement without swinging. This exercise is excellent for targeting the front of your shoulders and can be done effectively even without heavy equipment."
     },
     {
       "id": "step-up-with-knee-raise",
@@ -1498,7 +1492,7 @@
         "Begin the movement by stepping up, putting your left foot on the top of the bench. Extend through the hip and knee of your front leg to stand up on the box. As you stand on the box with your left leg, flex your right knee and hip, bringing your knee as high as you can.",
         "Reverse this motion to step down off the box, and then repeat the sequence on the opposite leg."
       ],
-      "coachNote": "Step up with purpose, driving your knee high and squeezing your glute powerfully at the top of the movement."
+      "coachNote": "Drive through the heel of your stepping foot to stand tall on the box, then powerfully raise your non-working knee towards your chest. Control your descent back down, making this a great exercise for leg strength, balance, and hip flexor activation."
     },
     {
       "id": "wrist-circles",
@@ -1521,7 +1515,7 @@
         "Keeping your entire body stationary except for the wrists, begin to rotate both wrists forward in a circular motion. Tip: Pretend that you are trying to draw circles by using your hands as the brush. Breathe normally as you perform this exercise.",
         "Repeat for the recommended amount of repetitions."
       ],
-      "coachNote": "Perform slow, controlled circles in both directions to improve mobility and gently warm up your wrists."
+      "coachNote": "Gently rotate your wrists in slow, controlled circles, both clockwise and counter-clockwise, to warm up the joints and improve flexibility. This simple mobility drill helps prevent wrist strain and improves grip readiness for various exercises."
     },
     {
       "id": "alternate-hammer-curl",
@@ -1549,7 +1543,7 @@
         "Repeat the movement with the left hand. This equals one repetition.",
         "Continue alternating in this manner for the recommended amount of repetitions."
       ],
-      "coachNote": "Keep your elbow tucked in and focus on a controlled curl, really squeezing the bicep and brachialis at the top."
+      "coachNote": "Keep your wrists neutral, with palms facing each other, and alternate lifting one dumbbell at a time, focusing on controlled movement. This variation allows for continuous tension and a greater focus on the brachialis and forearm muscles."
     },
     {
       "id": "cross-body-hammer-curl",
@@ -1575,7 +1569,7 @@
         "Slowly lower the dumbbell along the same path as you inhale and then repeat the same movement for the left arm.",
         "Continue alternating in this fashion until the recommended amount of repetitions is performed for each arm."
       ],
-      "coachNote": "Maintain a controlled motion, focusing on the contraction in your biceps and brachialis as you curl across your body."
+      "coachNote": "Curl the dumbbell across your body towards the opposite shoulder, keeping your wrist neutral throughout the movement. This targets the brachialis and brachioradialis effectively, adding a unique angle to your bicep training."
     },
     {
       "id": "seated-dumbbell-palms-down-wrist-curl",
@@ -1602,7 +1596,7 @@
         "Repeat for the recommended amount of repetitions.",
         "When finished, simply lower the dumbbells to the floor."
       ],
-      "coachNote": "Use a controlled, full range of motion and focus on squeezing your forearms at the top of each curl."
+      "coachNote": "Rest your forearms on your thighs with palms facing down and slowly curl the dumbbell upwards using only your wrists. This exercise specifically targets the extensor muscles of the forearms, vital for grip strength and wrist stability."
     },
     {
       "id": "seated-dumbbell-palms-up-wrist-curl",
@@ -1629,7 +1623,7 @@
         "Repeat for the recommended amount of repetitions.",
         "When finished, simply lower the dumbbells to the floor."
       ],
-      "coachNote": "Keep your forearms supported and focus on a deliberate, strong contraction through the wrist to build forearm strength."
+      "coachNote": "Rest your forearms on your thighs with palms facing up and slowly curl the dumbbell upwards using only your wrists. This movement isolates the flexor muscles of the forearms, enhancing grip strength and wrist flexion."
     },
     {
       "id": "dumbbell-shoulder-press",
@@ -1657,7 +1651,7 @@
         "Then, after a brief pause at the top contracted position, slowly lower the weights back down to the starting position while inhaling.",
         "Repeat for the recommended amount of repetitions."
       ],
-      "coachNote": "Press overhead with intention, keeping your core tight and avoiding excessive arching in your back to protect your spine and engage your shoulders fully."
+      "coachNote": "Engage your core and press the dumbbells straight overhead with power, ensuring full lockout at the top and a controlled descent. This is a foundational exercise for building strong, well-developed shoulders and can be performed seated or standing."
     },
     {
       "id": "front-dumbbell-raise",
@@ -1681,7 +1675,7 @@
         "Now lower the dumbbell back down slowly to the starting position as you simultaneously lift the right dumbbell.",
         "Continue alternating in this fashion until all of the recommended amount of repetitions have been performed for each arm."
       ],
-      "coachNote": "Control the raise and lower, avoiding momentum, to really isolate your front deltoids and build defined shoulders."
+      "coachNote": "Lift the dumbbells with controlled movement directly in front of you, reaching shoulder height, and avoid swinging. Focus on isolating your anterior deltoids, keeping a slight bend in your elbows throughout the lift."
     },
     {
       "id": "iron-cross",
@@ -1707,7 +1701,7 @@
       ],
       "executionType": "Reps",
       "instructions": [],
-      "coachNote": "Perform this movement slowly and with control, allowing your body to gently open up and improve shoulder mobility and flexibility."
+      "coachNote": "For a safe, modified version, gently open your arms wide to the sides, feeling a stretch in your chest and shoulders, rather than attempting the highly advanced gymnastics move. This can be a great chest and shoulder opener, but always prioritize controlled, gentle movements."
     },
     {
       "id": "band-assisted-pull-up",
@@ -1718,12 +1712,8 @@
         "lats"
       ],
       "secondaryMuscles": [],
-      "equipment": "Bodyweight",
+      "equipment": "Pull-up Bar",
       "difficulty": "Beginner",
-      "imageUrl": [
-        "/exercises/Band_Assisted_Pull-Up/0.jpg",
-        "/exercises/Band_Assisted_Pull-Up/1.jpg"
-      ],
       "executionType": "reps",
       "instructions": [
         "Choke the band around the center of the pullup bar. You can use different bands to provide varying levels of assistance.",
@@ -1731,7 +1721,11 @@
         "Pull yourself upward by contracting the lats as you flex the elbow. The elbow should be driven to your side. Pull to the front, attempting to get your chin over the bar. Avoid swinging or jerking movements.",
         "After a brief pause, return to the starting position."
       ],
-      "coachNote": "Even with assistance, focus on pulling with your lats and controlling the descent, aiming for a full range of motion."
+      "coachNote": "Place a resistance band under your feet or knees to help you complete full-range pull-ups, focusing on pulling your chest towards the bar. The band provides assistance, allowing you to build the necessary strength to eventually perform unassisted pull-ups.",
+      "imageUrl": [
+        "/exercises/Band_Assisted_Pull-Up/0.jpg",
+        "/exercises/Band_Assisted_Pull-Up/1.jpg"
+      ]
     },
     {
       "id": "pullups",
@@ -1742,12 +1736,8 @@
         "lats"
       ],
       "secondaryMuscles": [],
-      "equipment": "Bodyweight",
+      "equipment": "Pull-up Bar",
       "difficulty": "Beginner",
-      "imageUrl": [
-        "/exercises/Pullups/0.jpg",
-        "/exercises/Pullups/1.jpg"
-      ],
       "executionType": "reps",
       "instructions": [
         "Grab the pull-up bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than your shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.",
@@ -1756,7 +1746,11 @@
         "After a second on the contracted position, start to inhale and slowly lower your torso back to the starting position when your arms are fully extended and the lats are fully stretched.",
         "Repeat this motion for the prescribed amount of repetitions."
       ],
-      "coachNote": "Initiate the pull by depressing your shoulder blades and squeeze your lats as you bring your chest towards the bar."
+      "coachNote": "Focus on pulling your chest towards the bar, engaging your lats and upper back, and aim for a full range of motion from a dead hang to a chin-over-bar position. If full pull-ups are challenging, try negative pull-ups (only controlling the descent) or assisted variations.",
+      "imageUrl": [
+        "/exercises/Pullups/0.jpg",
+        "/exercises/Pullups/1.jpg"
+      ]
     },
     {
       "id": "rocky-pull-ups-pulldowns",
@@ -1767,12 +1761,8 @@
         "lats"
       ],
       "secondaryMuscles": [],
-      "equipment": "Bodyweight",
+      "equipment": "Pull-up Bar",
       "difficulty": "Intermediate",
-      "imageUrl": [
-        "/exercises/Rocky_Pull-Ups_Pulldowns/0.jpg",
-        "/exercises/Rocky_Pull-Ups_Pulldowns/1.jpg"
-      ],
       "executionType": "reps",
       "instructions": [
         "Grab the pull-up bar with the palms facing forward using a wide grip.",
@@ -1782,7 +1772,11 @@
         "Now repeat the same movements as described above except this time your torso will remain straight as you go up and the bar will touch the back of the neck instead of the upper chest. Tip: Use the head to lean forward slightly as it will help you properly execute this portion of the exercise.",
         "Once you have lowered yourself back down to the starting position, repeat the exercise for the prescribed amount of repetitions in your program."
       ],
-      "coachNote": "Concentrate on a powerful, controlled squeeze at the peak of each rep to intensely work your lats and back."
+      "coachNote": "Inspired by Rocky Balboa, vary your grip width and hand positioning to challenge your back muscles from different angles during your pull-ups or pulldowns. This approach helps build comprehensive back strength and muscular endurance, just like a true champion.",
+      "imageUrl": [
+        "/exercises/Rocky_Pull-Ups_Pulldowns/0.jpg",
+        "/exercises/Rocky_Pull-Ups_Pulldowns/1.jpg"
+      ]
     },
     {
       "id": "scapular-pull-up",
@@ -1793,19 +1787,19 @@
         "traps"
       ],
       "secondaryMuscles": [],
-      "equipment": "Bodyweight",
+      "equipment": "Pull-up Bar",
       "difficulty": "Beginner",
-      "imageUrl": [
-        "/exercises/Scapular_Pull-Up/0.jpg",
-        "/exercises/Scapular_Pull-Up/1.jpg"
-      ],
       "executionType": "reps",
       "instructions": [
         "Take a pronated grip on a pull-up bar.",
         "From a hanging position, raise yourself a few inches without using your arms. Do this by depressing your shoulder girdle in a reverse shrugging motion.",
         "Pause at the completion of the movement, and then slowly return to the starting position before performing more repetitions."
       ],
-      "coachNote": "Focus on initiating the movement by depressing and retracting your shoulder blades, feeling the connection in your upper back."
+      "coachNote": "Initiate the movement by depressing and retracting your shoulder blades, lifting your body only slightly while keeping your arms straight. This exercise is foundational for building strong pull-ups, as it teaches you to properly engage your lats.",
+      "imageUrl": [
+        "/exercises/Scapular_Pull-Up/0.jpg",
+        "/exercises/Scapular_Pull-Up/1.jpg"
+      ]
     },
     {
       "id": "wide-grip-rear-pull-up",
@@ -1816,12 +1810,8 @@
         "lats"
       ],
       "secondaryMuscles": [],
-      "equipment": "Bodyweight",
+      "equipment": "Pull-up Bar",
       "difficulty": "Intermediate",
-      "imageUrl": [
-        "/exercises/Wide-Grip_Rear_Pull-Up/0.jpg",
-        "/exercises/Wide-Grip_Rear_Pull-Up/1.jpg"
-      ],
       "executionType": "reps",
       "instructions": [
         "Grab the pull-up bar with the palms facing forward using a wide grip.",
@@ -1830,7 +1820,11 @@
         "After a second on the contracted position, start to inhale and slowly lower your torso back to the starting position when your arms are fully extended and the lats are fully stretched.",
         "Repeat this motion for the prescribed amount of repetitions."
       ],
-      "coachNote": "Focus on pulling your chest towards the bar and squeezing your shoulder blades together to maximize lat and upper back engagement."
+      "coachNote": "Use a wide grip and focus on pulling the bar towards the back of your neck (or slightly behind your head if mobility allows), emphasizing your lats. Ensure proper form to protect your shoulders and maximize the stretch and contraction in your back.",
+      "imageUrl": [
+        "/exercises/Wide-Grip_Rear_Pull-Up/0.jpg",
+        "/exercises/Wide-Grip_Rear_Pull-Up/1.jpg"
+      ]
     },
     {
       "id": "around-the-worlds",
@@ -1855,7 +1849,7 @@
         "Now move the dumbbells by creating a semi-circle as you displace them from the initial position to over the head. All of the movement should happen with the arms parallel to the floor at all times. Breathe in as you perform this portion of the movement.",
         "Reverse the movement to return the weight to the starting position as you exhale."
       ],
-      "coachNote": "Control the eccentric phase as you lower the dumbbells to fully stretch and engage your chest muscles."
+      "coachNote": "With light dumbbells, perform large circular motions with your arms, keeping a slight bend in your elbows and engaging your chest and shoulders. Focus on controlled movement and feel the stretch across your chest as you bring the dumbbells together."
     },
     {
       "id": "dumbbell-bench-press",
@@ -1883,7 +1877,7 @@
         "Then, as you breathe out, use your chest to push the dumbbells up. Lock your arms at the top of the lift and squeeze your chest, hold for a second and then begin coming down slowly. Tip: Ideally, lowering the weight should take about twice as long as raising it.",
         "Repeat the movement for the prescribed amount of repetitions of your training program."
       ],
-      "coachNote": "Lower the dumbbells with control to a comfortable stretch in your chest, then powerfully press them up, keeping your shoulders stable and engaged."
+      "coachNote": "Lower the dumbbells slowly to the sides of your chest, keeping your elbows tucked at about a 45-degree angle, then press them powerfully straight up. This exercise provides a greater range of motion and allows for individual arm stabilization compared to a barbell bench press."
     },
     {
       "id": "dumbbell-bench-press-with-neutral-grip",
@@ -1910,7 +1904,7 @@
         "Begin the movement by flexing the elbow, lowering the upper arms to the side. Descend until the dumbbells are to your torso.",
         "Pause, then extend the elbow and return to the starting position."
       ],
-      "coachNote": "Keep your elbows tucked slightly and press the dumbbells directly up, maintaining that neutral grip for optimal chest and tricep engagement."
+      "coachNote": "Keep your palms facing each other throughout the movement, which often feels more natural and puts less strain on your shoulders than a pronated grip. This variation is excellent for chest and triceps development, especially if you have shoulder discomfort with standard presses."
     },
     {
       "id": "dumbbell-flyes",
@@ -1935,7 +1929,7 @@
         "Return your arms back to the starting position as you squeeze your chest muscles and breathe out. Tip: Make sure to use the same arc of motion used to lower the weights.",
         "Hold for a second at the contracted position and repeat the movement for the prescribed amount of repetitions."
       ],
-      "coachNote": "Maintain a slight bend in your elbows and open your chest wide, feeling the stretch across your pecs at the bottom of the movement."
+      "coachNote": "Maintain a slight bend in your elbows and open your arms wide in a controlled arc, feeling the stretch across your chest, then bring the dumbbells back together over your chest. Focus on isolating your pectorals and avoid using your biceps or shoulders to lift the weight."
     },
     {
       "id": "straight-arm-dumbbell-pullover",
@@ -1965,7 +1959,7 @@
         "At that point, bring the dumbbell back to the starting position using the arc through which the weight was lowered and exhale as you perform this movement.",
         "Hold the weight on the initial position for a second and repeat the motion for the prescribed number of repetitions."
       ],
-      "coachNote": "Keep a slight bend in your elbows and really stretch your chest and lats at the bottom of the movement for a deep engagement."
+      "coachNote": "With a slight bend in your elbows, lower the dumbbell behind your head in a controlled arc, feeling the stretch in your chest and lats. This exercise is fantastic for expanding your rib cage and developing both your chest and upper back muscles."
     },
     {
       "id": "rocket-jump",
@@ -1988,7 +1982,7 @@
         "To initiate the move, squat down halfway and explode back up as high as possible.",
         "Fully extend your entire body, reaching overhead as far as possible. As you land, absorb your impact through the legs."
       ],
-      "coachNote": "Explode upwards from a deep squat, driving through your heels and fully extending for maximum height."
+      "coachNote": "Explode upwards with maximum power, reaching your arms overhead as if launching into the sky, and land softly with bent knees. This plyometric movement builds explosive leg power and elevates your heart rate quickly."
     },
     {
       "id": "scissors-jump",
@@ -2015,7 +2009,7 @@
         "As you jump as high as you can, switch the position of your legs, moving your front leg to the back and the rear leg to the front.",
         "As you land, absorb the impact through the legs by adopting the lunge position, and repeat."
       ],
-      "coachNote": "Maintain a stable core and land softly with bent knees, quickly alternating your leg positions for agility."
+      "coachNote": "From a lunge position, jump explosively upwards, switching your leg positions in the air, and land softly back into a lunge with the opposite leg forward. This dynamic exercise improves leg power, coordination, and cardiovascular endurance."
     },
     {
       "id": "split-jump",
@@ -2044,7 +2038,7 @@
         "As you jump, bring your feet together, and move them back to their initial positions as you land.",
         "Absorb the impact by reverting back to the starting position."
       ],
-      "coachNote": "Land softly and absorb the impact with your legs, maintaining good balance and core engagement for each rapid change."
+      "coachNote": "Start in a lunge position and jump explosively, switching your lead leg in the air before landing softly back into a lunge. This plyometric exercise builds power and agility, so focus on a controlled landing to protect your knees."
     },
     {
       "id": "standing-long-jump",
@@ -2072,7 +2066,7 @@
         "Attempt to land with your feet out in front you, reaching as far as possible with your legs.",
         "Measure the distance from your landing point to the starting point and track results."
       ],
-      "coachNote": "Generate power from your hips and legs, swinging your arms forward forcefully for maximum distance on your jump."
+      "coachNote": "Coil your body by bending your knees and swinging your arms back, then explode forward and jump as far as you can, landing softly. This exercise tests and builds explosive horizontal power, crucial for athleticism."
     },
     {
       "id": "star-jump",
@@ -2100,7 +2094,7 @@
         "To initiate the move, squat down halfway and explode back up as high as possible. Fully extend your entire body, spreading your legs and arms away from the body.",
         "As you land, bring your limbs back in and absorb your impact through the legs."
       ],
-      "coachNote": "Explode upwards and outwards with full body extension, reaching for the sky while maintaining a strong core."
+      "coachNote": "Start in a squat position, then explode upwards, spreading your arms and legs wide in a star shape in mid-air, landing softly back into a squat. This full-body plyometric exercise builds explosive power and elevates your heart rate quickly."
     },
     {
       "id": "back-flyes---with-bands",
@@ -2129,7 +2123,7 @@
         "After a pause, go back to the original position as you inhale.",
         "Repeat for the recommended amount of repetitions."
       ],
-      "coachNote": "Initiate the movement by squeezing your shoulder blades together, keeping your arms slightly bent and core engaged."
+      "coachNote": "Hold a resistance band with both hands and pull it apart, squeezing your shoulder blades together to engage your rear deltoids and upper back. Focus on controlled movement and feel the contraction to improve posture and shoulder health."
     },
     {
       "id": "band-good-morning",
@@ -2155,7 +2149,7 @@
         "Keeping your legs straight, extend through the hips to come to a near vertical position.",
         "Ensure that you do not round your back as you go down back to the starting position."
       ],
-      "coachNote": "Hinge at your hips, keeping a long, flat back, and feel the stretch in your hamstrings before returning to the start."
+      "coachNote": "Place a resistance band around your neck or upper back and hinge at your hips, keeping your back flat and feeling a stretch in your hamstrings. This exercise is excellent for strengthening your posterior chain and improving hip hinge mechanics."
     },
     {
       "id": "band-good-morning-pull-through",
@@ -2181,7 +2175,7 @@
         "Begin by bending at the hips, getting your butt back as far as possible. Keep your back flat and bend forward to about 90 degrees. Your knees should be only slightly bent.",
         "Return to the starting position be driving through with the hips to come back to a standing position."
       ],
-      "coachNote": "Explosively drive your hips forward to engage your glutes, ensuring your lower back remains stable throughout the movement."
+      "coachNote": "Anchor a band low and loop it around your hips, then hinge powerfully from your hips, driving them forward and squeezing your glutes at the top. This movement is fantastic for teaching proper hip drive and strengthening the glutes and hamstrings."
     },
     {
       "id": "band-hip-adductions",
@@ -2207,7 +2201,7 @@
         "Return to the starting position and repeat for the desired rep count.",
         "Switch sides."
       ],
-      "coachNote": "Focus on squeezing your inner thigh to pull the band, controlling the movement both on the way in and out."
+      "coachNote": "Loop a resistance band around your ankles or knees and squeeze your legs together, engaging your inner thigh muscles. Focus on a controlled squeeze and release, strengthening often-neglected hip adductors which are vital for knee stability."
     },
     {
       "id": "band-pull-apart",
@@ -2234,7 +2228,7 @@
         "Keep your elbows extended as you perform the movement, bringing the band to your chest. Ensure that you keep your shoulders back during the exercise.",
         "Pause as you complete the movement, returning to the starting position under control."
       ],
-      "coachNote": "Keep your core tight and think about pulling the band apart by retracting your shoulder blades, activating your upper back."
+      "coachNote": "Hold a resistance band with both hands out in front of you, then pull it apart by squeezing your shoulder blades together, focusing on your upper back and rear deltoids. This exercise is superb for improving posture and strengthening the muscles that retract your scapulae."
     },
     {
       "id": "band-skull-crusher",
@@ -2257,7 +2251,7 @@
         "Take hold of the band, raising your elbows so that the upper arm is perpendicular to the floor. With the elbow flexed, the band should be above your head. This will be your starting position.",
         "Extend through the elbow to straighten your arm, keeping your upper arm in place. Pause at the top of the motion, and return to the starting position."
       ],
-      "coachNote": "Keep your elbows pointing forward and stable, focusing on a deep stretch in the triceps at the bottom and a powerful contraction at the top."
+      "coachNote": "Anchor a resistance band high and grab it with both hands, then extend your arms, keeping your elbows fixed, to isolate your triceps. This provides consistent tension throughout the movement, making it great for building triceps endurance and strength."
     },
     {
       "id": "bench-press---with-bands",
@@ -2287,7 +2281,7 @@
         "As you breathe out, bring the handles up using your pectoral muscles. Lock your arms in the contracted position, squeeze your chest, hold for a second and then start coming down slowly. Tip: It should take at least twice as long to go down than to come up.",
         "Repeat the movement for the prescribed amount of repetitions of your training program."
       ],
-      "coachNote": "Focus on driving through your heels and exploding upward against the band resistance for powerful chest activation."
+      "coachNote": "Wrap resistance bands around the barbell and anchor them to the bench or floor to add accommodating resistance, making the top of the lift more challenging. This method helps build explosive power and strengthens your lockout strength, but ensure the bands are securely anchored."
     },
     {
       "id": "calf-raises---with-bands",
@@ -2312,7 +2306,7 @@
         "After a one second contraction, slowly go back down to the starting position.",
         "Repeat for the recommended amount of repetitions."
       ],
-      "coachNote": "Achieve a full range of motion by lowering your heels as much as possible, then powerfully rising onto your toes and squeezing your calves."
+      "coachNote": "Perform calf raises with a resistance band looped around your feet or shoulders to add extra resistance, especially at the peak contraction. Focus on a full range of motion, stretching at the bottom and powerfully squeezing at the top, to effectively target your calves."
     },
     {
       "id": "cross-over---with-bands",
@@ -2341,7 +2335,7 @@
         "Slowly return to the starting position as you inhale.",
         "Perform for the recommended amount of repetitions."
       ],
-      "coachNote": "Cross your hands strongly at the bottom of the movement to get a complete squeeze in your chest, then control the release."
+      "coachNote": "Anchor a resistance band to a stable point and simulate a cable crossover motion, bringing your hands together across your body. Focus on squeezing your chest muscles at the center, feeling the contraction to build strength and definition in your pectorals."
     },
     {
       "id": "external-rotation-with-band",
@@ -2366,7 +2360,7 @@
         "Execute the movement by rotating your arm in a backhand motion, keeping your elbow in place.",
         "Continue as far as you are able, pause, and then return to the starting position."
       ],
-      "coachNote": "Keep your elbow tucked and initiate the movement from your shoulder, focusing on slow and controlled rotation to strengthen your rotator cuff."
+      "coachNote": "Anchor a resistance band at elbow height and, keeping your elbow tucked, rotate your forearm outwards using your shoulder muscles. This slow and controlled movement is essential for strengthening your rotator cuff, which is crucial for shoulder stability and health."
     },
     {
       "id": "hip-extension-with-bands",
@@ -2392,7 +2386,7 @@
         "Keeping your head and your chest up, move the resisted leg back as far as you can while keeping the knee straight.",
         "Return the leg to the starting position."
       ],
-      "coachNote": "Squeeze your glutes powerfully at the top of each extension, focusing on that mind-muscle connection for maximum activation."
+      "coachNote": "Loop a resistance band around your ankles or knees and extend one leg straight back, squeezing your glute at the top of the movement. Focus on controlled activation of your glutes, keeping your core tight to avoid arching your lower back."
     },
     {
       "id": "hip-flexion-with-band",
@@ -2416,7 +2410,7 @@
         "Keeping your head and your chest up, raise your knee up to 90 degrees and pause.",
         "Return the leg to the starting position."
       ],
-      "coachNote": "Engage your lower abs and slowly bring your knee towards your chest, controlling the movement against the band for strong hip flexors."
+      "coachNote": "Anchor a resistance band low and loop it around your foot, then lift your knee towards your chest, engaging your hip flexors. This exercise helps strengthen your hip flexors, important for sprinting and knee drive movements."
     },
     {
       "id": "hip-lift-with-band",
@@ -2443,7 +2437,7 @@
         "Keeping your shoulders on the ground, drive through your heels to raise your hips, pushing into the band as high as you can.",
         "Pause at the top of the motion, and return to the starting position."
       ],
-      "coachNote": "Drive through your heels and squeeze your glutes at the top, lifting your hips high while maintaining tension in the band to sculpt and strengthen."
+      "coachNote": "Loop a resistance band around your knees (above them) and perform a glute bridge, driving through your heels and pushing your knees out against the band. This enhances glute activation and helps strengthen your hip abductors, which are crucial for hip stability."
     },
     {
       "id": "internal-rotation-with-band",
@@ -2468,7 +2462,7 @@
         "Execute the movement by rotating your arm in a forehand motion, keeping your elbow in place.",
         "Continue as far as you are able, pause, and then return to the starting position."
       ],
-      "coachNote": "Maintain a steady elbow position and focus on a slow, controlled internal rotation to target and strengthen your rotator cuff."
+      "coachNote": "Anchor a resistance band at elbow height and, keeping your elbow tucked, rotate your forearm inwards towards your stomach. This controlled movement targets the internal rotators of your shoulder, contributing to overall shoulder stability and strength."
     },
     {
       "id": "lateral-raise---with-bands",
@@ -2492,7 +2486,7 @@
         "Lower the handles back down slowly to the starting position. Inhale as you perform this portion of the movement.",
         "Repeat for the recommended amount of repetitions."
       ],
-      "coachNote": "Lead with your elbows and maintain a slight bend, feeling the burn directly in your shoulders as you lift."
+      "coachNote": "Loop a resistance band under your feet and hold the ends, then lift your arms out to the sides, leading with your elbows, to target your lateral deltoids. The band provides continuous tension, effectively challenging your shoulder muscles throughout the movement."
     },
     {
       "id": "monster-walk",
@@ -2515,7 +2509,7 @@
         "To begin, take short steps forward alternating your left and right foot.",
         "After several steps, do just the opposite and walk backward to where you started."
       ],
-      "coachNote": "Keep consistent tension on the band and take small, deliberate steps to truly engage your hip abductors."
+      "coachNote": "Place a resistance band around your ankles or knees and take small, controlled steps forward and sideways, keeping tension on the band. This exercise is fantastic for activating your glutes and strengthening your hip abductors, which are vital for stability."
     },
     {
       "id": "shoulder-press---with-bands",
@@ -2540,7 +2534,7 @@
         "Rotate the wrists so that the palms of your hands are facing forward. Your elbows should be bent, with the upper arms and forearms in line to the torso. This is your starting position.",
         "As you exhale, lift the handles up until your arms are fully extended overhead."
       ],
-      "coachNote": "Drive the bands straight up overhead with control, keeping your core braced and elbows slightly forward."
+      "coachNote": "Loop a resistance band under your feet and hold the ends, then press your hands overhead with controlled power, engaging your shoulders and triceps. The band offers accommodating resistance, challenging you more at the top of the movement and building overhead strength."
     },
     {
       "id": "speed-band-overhead-triceps",
@@ -2564,7 +2558,7 @@
         "To perform the movement, extend through the elbow to to straighten your arms, ensuring that you keep your upper arm in place.",
         "Pause, and then return to the starting position."
       ],
-      "coachNote": "Keep your elbows close to your head and fully extend your arms, squeezing your triceps hard at the top of each rep."
+      "coachNote": "Anchor a speed band overhead and grasp it with both hands, then perform triceps extensions, keeping your elbows fixed and focusing on an explosive push. This variation emphasizes speed and power in your triceps, making it excellent for athletic performance."
     },
     {
       "id": "squats---with-bands",
@@ -2594,7 +2588,7 @@
         "Use the heel of your feet to push your body up to the starting position as you exhale.",
         "Repeat for the recommended amount of repetitions."
       ],
-      "coachNote": "Drive your knees out against the band, keeping your chest up and core tight to maximize glute and quad activation."
+      "coachNote": "Place a resistance band around your knees (above them) and focus on pushing your knees out against the band as you squat, which strongly activates your glutes. Maintain proper squat form with your chest up and drive through your heels."
     },
     {
       "id": "upright-row---with-bands",
@@ -2620,7 +2614,7 @@
         "Lower the handles back down slowly to the starting position. Inhale as you perform this portion of the movement.",
         "Repeat for the recommended amount of repetitions."
       ],
-      "coachNote": "Lead with your elbows, pulling the band up towards your chin while keeping your core tight and shoulders down."
+      "coachNote": "Stand on a resistance band and pull the ends up towards your chin, leading with your elbows, keeping the band close to your body. Focus on engaging your traps and shoulders, avoiding excessive shrugging to protect your neck."
     },
     {
       "id": "3-4-sit-up",
@@ -2645,7 +2639,88 @@
         "At the top of the contraction your torso should be perpendicular to the ground. Reverse the motion, going only ¾ of the way down.",
         "Repeat for the recommended amount of repetitions."
       ],
-      "coachNote": "Focus on controlled movement and really squeeze your abs at the top for a powerful contraction!"
+      "coachNote": "Instead of a full sit-up, focus on lifting your torso about three-quarters of the way up, really engaging your core to initiate the movement. This partial range of motion can help protect your lower back while still effectively working your abdominal muscles."
+    },
+    {
+      "id": "frog-hops",
+      "name": "Frog Hops",
+      "type": "Stretching",
+      "muscleGroup": "Legs",
+      "primaryMuscles": [
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "calves",
+        "glutes",
+        "hamstrings"
+      ],
+      "equipment": "Bodyweight",
+      "difficulty": "Intermediate",
+      "imageUrl": [
+        "/exercises/Frog_Hops/0.jpg",
+        "/exercises/Frog_Hops/1.jpg"
+      ],
+      "executionType": "Reps",
+      "instructions": [
+        "Stand with your hands behind your head, and squat down keeping your torso upright and your head up. This will be your starting position.",
+        "Jump forward several feet, avoiding jumping unnecessarily high. As your feet contact the ground, absorb the impact through your legs, and jump again. Repeat this action 5-10 times."
+      ],
+      "coachNote": "Keep your core engaged throughout the movement, landing softly with bent knees to absorb impact and protect your joints. For an added challenge, try holding a light dumbbell at your chest or adding a resistance band around your knees."
+    },
+    {
+      "id": "single-leg-lateral-hop",
+      "name": "Single-Leg Lateral Hop",
+      "type": "Plyometrics",
+      "muscleGroup": "Legs",
+      "primaryMuscles": [
+        "quadriceps"
+      ],
+      "secondaryMuscles": [
+        "abductors",
+        "adductors",
+        "calves",
+        "hamstrings"
+      ],
+      "equipment": "Bodyweight",
+      "difficulty": "Beginner",
+      "imageUrl": [
+        "/exercises/Single-Leg_Lateral_Hop/0.jpg",
+        "/exercises/Single-Leg_Lateral_Hop/1.jpg"
+      ],
+      "executionType": "Reps",
+      "instructions": [
+        "Stand to the side of a cone or hurdle. To get into the start position, stand on one leg with your knee slightly bent.",
+        "To begin, execute a counterjump to hop sideways over the cone.",
+        "Land on your jumping leg, and immediately rebound out of it by jumping back to the start position.",
+        "Continue hopping back and forth."
+      ],
+      "coachNote": "Focus on controlled landings, using your glute and quad to stabilize as you absorb the shock on one leg; remember to breathe out as you push off laterally. If you find it too challenging, start with a smaller hop or use a low hurdle for a visual target to clear."
+    },
+    {
+      "id": "alt-chest-expansions",
+      "name": "Alt Chest Expansions",
+      "type": "Stretching",
+      "muscleGroup": "Full Body",
+      "primaryMuscles": [
+        "Latissimus Dorsi",
+        "Deltoids"
+      ],
+      "secondaryMuscles": [
+        "Pectorals",
+        "Triceps"
+      ],
+      "equipment": "Bodyweight",
+      "difficulty": "Beginner",
+      "imageUrl": [
+        "/exercises/alt_chest_expansions/1779604078390_0.png"
+      ],
+      "executionType": "Reps",
+      "instructions": [
+        "Stand with feet shoulder-width apart.",
+        "Raise one arm straight up toward the ceiling while lowering the other arm down by your side.",
+        "Smoothly alternate the positions of your arms, moving them vertically."
+      ],
+      "coachNote": "Focus on lengthening your spine as you reach upward. Avoid arching your lower back as your arm goes up; keep your ribs tucked and your core gently braced."
     }
   ]
 }

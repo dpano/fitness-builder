@@ -7370,7 +7370,8 @@
       "Frog_Hops/0.jpg",
       "Frog_Hops/1.jpg"
     ],
-    "id": "Frog_Hops"
+    "id": "Frog_Hops",
+    "coachNote": "Keep your core engaged throughout the movement, landing softly with bent knees to absorb impact and protect your joints. For an added challenge, try holding a light dumbbell at your chest or adding a resistance band around your knees."
   },
   {
     "name": "Frog Sit-Ups",
@@ -8093,27 +8094,31 @@
     "id": "Hamstring-SMR"
   },
   {
+    "id": "Hamstring_Stretch",
     "name": "Hamstring Stretch",
-    "force": "static",
+    "category": "stretching",
+    "equipment": "Bodyweight",
     "level": "beginner",
-    "mechanic": "isolation",
-    "equipment": null,
+    "force": "static",
     "primaryMuscles": [
       "hamstrings"
     ],
-    "secondaryMuscles": [],
+    "secondaryMuscles": [
+      "Glutes",
+      "Calves",
+      "Lower Back"
+    ],
+    "executionType": "Reps",
     "instructions": [
-      "Lie on your back with one leg extended above you, with the hip at ninety degrees. Keep the other leg flat on the floor.",
-      "Loop a belt, band, or rope over the ball of your foot. This will be your starting position.",
-      "Pull on the belt to create tension in the calves and hamstrings. Hold this stretch for 10-30 seconds, and repeat with the other leg."
+      "Stand tall and step one foot forward, keeping that front leg straight with your heel on the ground and toes pointed up.",
+      "Bend your back knee slightly and rest your hands on your thighs for support.",
+      "Hinge forward from your hips, keeping your back completely flat, until you feel a comfortable stretch along the back of your straight leg.",
+      "Hold the position steadily, then switch to the other leg."
     ],
-    "category": "stretching",
+    "coachNote": "Never bounce while holding a static stretch, as this can cause the muscle to tighten up defensively. Breathe deeply and naturally—try to sink slightly deeper into the stretch every time you exhale. To protect your joints, avoid pressing down directly on the knee of your straight leg; keep your hands resting safely on your thighs instead. ",
     "images": [
-      "Hamstring_Stretch/0.jpg",
-      "Hamstring_Stretch/1.jpg"
-    ],
-    "id": "Hamstring_Stretch",
-    "coachNote": "Gently lean into the stretch from your hips, keeping your back straight and breathing deeply to lengthen those hamstrings effectively."
+      "Hamstring_Stretch/1780812742931_0.webp"
+    ]
   },
   {
     "name": "Handstand Push-Ups",
@@ -17589,7 +17594,8 @@
       "Single-Leg_Lateral_Hop/0.jpg",
       "Single-Leg_Lateral_Hop/1.jpg"
     ],
-    "id": "Single-Leg_Lateral_Hop"
+    "id": "Single-Leg_Lateral_Hop",
+    "coachNote": "Focus on controlled landings, using your glute and quad to stabilize as you absorb the shock on one leg; remember to breathe out as you push off laterally. If you find it too challenging, start with a smaller hop or use a low hurdle for a visual target to clear."
   },
   {
     "name": "Single-Leg Leg Extension",
@@ -22642,5 +22648,54 @@
       "Zottman_Preacher_Curl/1.jpg"
     ],
     "id": "Zottman_Preacher_Curl"
+  },
+  {
+    "id": "hops_on_the_spot",
+    "name": "Hops on the Spot",
+    "category": "Warmup",
+    "equipment": "Bodyweight",
+    "level": "Beginner",
+    "force": "push",
+    "primaryMuscles": [
+      "Calves"
+    ],
+    "secondaryMuscles": [
+      "Quadriceps",
+      "Core"
+    ],
+    "executionType": "Reps",
+    "instructions": [
+      "Stand straight with your feet close together and hands on your hips.",
+      "Bounce lightly on the balls of your feet, staying in the same spot.",
+      "Land softly on your toes before springing back up."
+    ],
+    "coachNote": "Keep your knees slightly bent to absorb the impact; never lock them out. Breathe fluidly, inhaling through the nose and exhaling through the mouth. If jumping is too stressful on your joints, substitute this with a brisk march in place.",
+    "images": []
+  },
+  {
+    "id": "alt_chest_expansions",
+    "name": "Alt Chest Expansions",
+    "category": "Stretching",
+    "equipment": "Bodyweight",
+    "level": "Beginner",
+    "force": "Push",
+    "primaryMuscles": [
+      "Latissimus Dorsi",
+      "Deltoids"
+    ],
+    "secondaryMuscles": [
+      "Pectorals",
+      "Triceps"
+    ],
+    "executionType": "Reps",
+    "instructions": [
+      "Stand with feet shoulder-width apart.",
+      "Raise one arm straight up toward the ceiling while lowering the other arm down by your side.",
+      "Smoothly alternate the positions of your arms, moving them vertically."
+    ],
+    "coachNote": "Focus on lengthening your spine as you reach upward. Avoid arching your lower back as your arm goes up; keep your ribs tucked and your core gently braced.",
+    "images": [
+      "alt_chest_expansions/1779604078390_0.png"
+    ]
   }
 ]

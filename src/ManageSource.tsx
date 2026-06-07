@@ -22,7 +22,7 @@ const mapEquipmentToTarget = (sourceEquipment?: string): string => {
     "bodyweight": "Bodyweight", "body only": "Bodyweight", 
     "bands": "Resistance Band", "band": "Resistance Band", "resistance band": "Resistance Band",
     "barbell": "Barbell", "kettlebell": "Kettlebell", "kettlebells": "Kettlebell",
-    "machine": "Machine", "cable": "Machine", "pull up bar": "Pull Up Bar"
+    "machine": "Machine", "cable": "Machine", "pull up bar": "Pull-up Bar"
   };
   return mapper[sourceEquipment.toLowerCase().trim()] || "Bodyweight"; 
 };
